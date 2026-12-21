@@ -1,0 +1,30 @@
+{
+  "capital_fictif_usdt": 1000,
+  "risque_par_trade_pct": 1.0,
+  "max_positions_ouvertes": 3,
+  "rr_minimum": 1.5,
+  "frais_aller_retour_pct": 0.10,
+  "capital_reel": {
+    "montant": 40.39,
+    "devise": "USDT",
+    "risque_par_trade_pct": 1.0,
+    "max_positions_ouvertes": 3,
+    "perte_max_pct": 10.0,
+    "pause_heures": 24,
+    "symboles": ["BTC", "ETH", "SOL", "XAUUSD", "NAS100", "SPX500"],
+    "note": "Capital reel que Glenden trade lui-meme. L'agent ne fait que calculer des tailles indicatives ; aucun ordre, aucun depot."
+  },
+  "instruments": [
+    {"symbole": "BTC",    "nom": "Bitcoin",        "marche": "crypto", "actif": true},
+    {"symbole": "ETH",    "nom": "Ethereum",       "marche": "crypto", "actif": true},
+    {"symbole": "SOL",    "nom": "Solana",         "marche": "crypto", "actif": true},
+    {"symbole": "XAUUSD", "nom": "Or",             "marche": "forex",  "actif": true},
+    {"symbole": "XAGUSD", "nom": "Argent",         "marche": "forex",  "actif": true},
+    {"symbole": "NAS100", "nom": "Nasdaq 100",     "marche": "forex",  "actif": true},
+    {"symbole": "SPX500", "nom": "S&P 500",        "marche": "forex",  "actif": true},
+    {"symbole": "EURUSD", "nom": "Euro / Dollar",  "marche": "forex",  "actif": true},
+    {"symbole": "USOIL",  "nom": "Petrole WTI",    "marche": "forex",  "actif": true}
+  ],
+  "timeframes_analyse": ["4h", "1d"],
+  "timeframe_suivi": "1h"
+}

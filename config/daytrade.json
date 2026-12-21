@@ -1,0 +1,44 @@
+{
+  "nom": "Day trading : tendance du jour et repli 15 min",
+  "resume": "On fixe le sens de la journée sur les bougies de 4 heures, on le confirme sur les bougies d'1 heure, et on entre sur un petit repli en 15 minutes, seulement pendant les heures où le marché bouge vraiment. Toutes les positions sont fermées le soir : on ne garde rien la nuit.",
+  "fuseau": "Europe/Paris",
+  "symboles": ["BTC", "ETH", "SOL", "XAUUSD", "NAS100", "SPX500"],
+  "sessions": {
+    "crypto":  {"jours": [0, 1, 2, 3, 4, 5, 6], "plages": [["09:00", "12:00"], ["14:30", "19:00"]]},
+    "metaux":  {"jours": [0, 1, 2, 3, 4], "plages": [["09:00", "12:00"], ["14:30", "18:00"]]},
+    "indices": {"jours": [0, 1, 2, 3, 4], "plages": [["15:45", "19:00"]]}
+  },
+  "famille": {"BTC": "crypto", "ETH": "crypto", "SOL": "crypto", "XAUUSD": "metaux", "XAGUSD": "metaux", "NAS100": "indices", "SPX500": "indices"},
+  "fin_nouvelles_entrees": "19:00",
+  "cloture_forcee": "21:45",
+  "fraicheur_max_minutes": {"15m": 20, "1h": 75, "4h": 300},
+  "volatilite_atr_1h_pct": {"crypto": [0.30, 3.0], "metaux": [0.10, 1.5], "indices": [0.10, 1.5]},
+  "setup": {
+    "conditions_obligatoires": [
+      {"id": "sens_4h", "texte": "Sens du jour en 4h : prix et EMA 20 du même côté de l'EMA 50."},
+      {"id": "aligne_1h", "texte": "1h dans le même sens : prix et EMA 20 1h du même côté de l'EMA 50 1h."},
+      {"id": "pas_etire", "texte": "Pas de course après le prix en 15 min : stochastique sous 80 et RSI sous 70 pour un achat (au-dessus de 20 et de 30 pour une vente)."},
+      {"id": "volatilite", "texte": "Le marché bouge assez sans s'affoler : ATR 1h dans la fourchette de sa famille."}
+    ],
+    "conditions_bonus": [
+      {"id": "repli_15m", "texte": "Prix à moins d'un ATR 15 min de l'EMA 20 15 min (petit repli)."},
+      {"id": "elan_15m", "texte": "MACD 15 min dans le sens du trade."},
+      {"id": "elan_1h", "texte": "MACD 1h dans le sens du trade."},
+      {"id": "force_1h", "texte": "ADX 1h d'au moins 20 et dans le sens du trade."},
+      {"id": "rsi_sain", "texte": "RSI 15 min entre 40 et 65 pour un achat, entre 35 et 60 pour une vente."}
+    ],
+    "bonus_minimum": 3,
+    "stop_atr_1h": 1.0,
+    "cible_atr_1h": 2.0,
+    "frais_max_pct_du_risque": 25
+  },
+  "news": {"minutes_avant": 30, "minutes_apres": 30, "agenda_obligatoire": true},
+  "limites_jour": {"trades_max": 3, "pertes_consecutives_max": 2, "perte_max_r": -2.0},
+  "gestion": [
+    "Stop loss posé dès l'entrée, jamais déplacé contre toi.",
+    "À +1R : stop loss ramené au prix d'entrée.",
+    "Si la bougie 1h ferme de l'autre côté de l'EMA 50 1h : sortie, la raison du trade n'est plus vraie.",
+    "À 21:45 (heure de Paris) : tout ce qui est encore ouvert est fermé au prix du marché.",
+    "Journée arrêtée après 3 trades, 2 pertes d'affilée ou -2R cumulés : plus aucune entrée jusqu'au lendemain."
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-20",
+  "scans": [
+    {
+      "symbole": "BTC",
+      "prix": 46605.98,
+      "date": "2026-12-20",
+      "heure": "22:00",
+      "jour": "dimanche",
+      "verdict": "pas de tendance",
+      "sens": null,
+      "age_bougies_min": {
+        "4h": 61,
+        "1h": 61,
+        "15m": 16
+      },
+      "notes": [
+        "4h sans sens clair (prix et EMA 20 de part et d'autre de l'EMA 50) : on ne trade pas ce marche aujourd'hui"
+      ],
+      "evalue_le": "2026-12-20T21:00:36+00:00"
+    },
+    {
+      "symbole": "ETH",
+      "prix": 1545.66,
+      "date": "2026-12-20",
+      "heure": "22:00",
+      "jour": "dimanche",
+      "sens": "long",
+      "verdict": "bloque",
+      "conditions": {
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "repli_15m": true,
+        "elan_15m": true,
+        "elan_1h": false,
+        "force_1h": false,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": true,
+      "bonus": 3,
+      "conditions_manquantes": [],
+      "plan": {
+        "type": "au prix",
+        "entree": 1545.66,
+        "stop": 1530.94,
+        "cible": 1575.11,
+        "ratio": 2.0,
+        "distance_stop_pct": 0.95
+      },
+      "session": "apres 19:00 : plus de nouvelle entree aujourd'hui",
+      "filtres": [
+        "apres 19:00 : plus de nouvelle entree aujourd'hui"
+      ],
+      "atr_1h_pct": 0.95,
+      "age_bougies_min": {
+        "4h": 61,
+        "1h": 61,
+        "15m": 16
+      },
+      "evalue_le": "2026-12-20T21:00:36+00:00"
+    },
+    {
+      "symbole": "SOL",
+      "prix": 60.08,
+      "date": "2026-12-20",
+      "heure": "22:00",
+      "jour": "dimanche",
+      "sens": "long",
+      "verdict": "bloque",
+      "conditions": {
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "repli_15m": true,
+        "elan_15m": true,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": true,
+      "bonus": 5,
+      "conditions_manquantes": [],
+      "plan": {
+        "type": "au prix",
+        "entree": 60.08,
+        "stop": 59.519,
+        "cible": 61.201,
+        "ratio": 2.0,
+        "distance_stop_pct": 0.93
+      },
+      "session": "apres 19:00 : plus de nouvelle entree aujourd'hui",
+      "filtres": [
+        "apres 19:00 : plus de nouvelle entree aujourd'hui"
+      ],
+      "atr_1h_pct": 0.93,
+      "age_bougies_min": {
+        "4h": 61,
+        "1h": 61,
+        "15m": 16
+      },
+      "evalue_le": "2026-12-20T21:00:36+00:00"
+    }
+  ]
+}

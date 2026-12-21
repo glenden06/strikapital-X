@@ -1,0 +1,110 @@
+[
+ {
+  "symbole": "BTC",
+  "biais": "baissier",
+  "conviction": "moyenne",
+  "prix": 46678.95,
+  "niveaux": {
+   "support": 42939,
+   "resistance": 47555,
+   "invalidation": 52303
+  },
+  "action_fictive": "aucune"
+ },
+ {
+  "symbole": "ETH",
+  "biais": "baissier",
+  "conviction": "moyenne",
+  "prix": 1449.49,
+  "niveaux": {
+   "support": 1412,
+   "resistance": 1543,
+   "invalidation": 1600
+  },
+  "action_fictive": "aucune"
+ },
+ {
+  "symbole": "SOL",
+  "biais": "baissier",
+  "conviction": "faible",
+  "prix": 62.16,
+  "niveaux": {
+   "support": 59.83,
+   "resistance": 65.44,
+   "invalidation": 69.9
+  },
+  "action_fictive": "aucune"
+ },
+ {
+  "symbole": "XAUUSD",
+  "biais": "haussier",
+  "conviction": "faible",
+  "prix": 3794.82,
+  "niveaux": {
+   "support": 3734,
+   "resistance": 3827,
+   "invalidation": 3630
+  },
+  "action_fictive": "aucune"
+ },
+ {
+  "symbole": "XAGUSD",
+  "biais": "neutre",
+  "conviction": "faible",
+  "prix": 46.3595,
+  "niveaux": {
+   "support": 44.85,
+   "resistance": 46.76,
+   "invalidation": 44.07
+  },
+  "action_fictive": "aucune"
+ },
+ {
+  "symbole": "NAS100",
+  "biais": "neutre",
+  "conviction": "faible",
+  "prix": 26903.65,
+  "niveaux": {
+   "support": 26827,
+   "resistance": 27160,
+   "invalidation": 27292
+  },
+  "action_fictive": "aucune"
+ },
+ {
+  "symbole": "SPX500",
+  "biais": "baissier",
+  "conviction": "faible",
+  "prix": 7291.85,
+  "niveaux": {
+   "support": 7271,
+   "resistance": 7346,
+   "invalidation": 7457
+  },
+  "action_fictive": "aucune"
+ },
+ {
+  "symbole": "EURUSD",
+  "biais": "baissier",
+  "conviction": "faible",
+  "prix": 1.08271,
+  "niveaux": {
+   "support": 1.0811,
+   "resistance": 1.085,
+   "invalidation": 1.0885
+  },
+  "action_fictive": "aucune"
+ },
+ {
+  "symbole": "USOIL",
+  "biais": "baissier",
+  "conviction": "faible",
+  "prix": 82.445,
+  "niveaux": {
+   "support": 81.33,
+   "resistance": 83.72,
+   "invalidation": 84.82
+  },
+  "action_fictive": "aucune"
+ }
+]

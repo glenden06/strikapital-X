@@ -1,0 +1,166 @@
+{
+  "type": "futures",
+  "date": "2026-12-21",
+  "total": 24,
+  "credibles": [
+    {
+      "id": "68c0082dcb5973127d2c7599",
+      "nom": "ETHPhantom",
+      "trades": 475,
+      "winRate": 72.0,
+      "pnl": 4788.44,
+      "copiers": 166,
+      "k1": false
+    },
+    {
+      "id": "68c00820cb5973127d2c7591",
+      "nom": "WAGMIKing",
+      "trades": 197,
+      "winRate": 64.97,
+      "pnl": 6678.09,
+      "copiers": 159,
+      "k1": false
+    },
+    {
+      "id": "68c00824cb5973127d2c7593",
+      "nom": "TonyCrypto",
+      "trades": 430,
+      "winRate": 44.19,
+      "pnl": 419596.62,
+      "copiers": 95,
+      "k1": true
+    },
+    {
+      "id": "68bfe5accb5973127d2c757a",
+      "nom": "ApeBanana69",
+      "trades": 135,
+      "winRate": 65.93,
+      "pnl": 2004.23,
+      "copiers": 38,
+      "k1": false
+    },
+    {
+      "id": "690541b734c17dfec0fdf15e",
+      "nom": "GhostTrader",
+      "trades": 409,
+      "winRate": 62.1,
+      "pnl": 3503.01,
+      "copiers": 32,
+      "k1": false
+    },
+    {
+      "id": "68c18f73cb5973127d2c7626",
+      "nom": "GhostTrader",
+      "trades": 1863,
+      "winRate": 53.57,
+      "pnl": 3556706.1,
+      "copiers": 25,
+      "k1": true
+    },
+    {
+      "id": "68c00821cb5973127d2c7592",
+      "nom": "DeFiDegen",
+      "trades": 604,
+      "winRate": 57.78,
+      "pnl": 682693.4,
+      "copiers": 24,
+      "k1": true
+    },
+    {
+      "id": "68c47d3a53dd51b6dabda702",
+      "nom": "CnTraderT",
+      "trades": 742,
+      "winRate": 59.57,
+      "pnl": 730676.61,
+      "copiers": 19,
+      "k1": true
+    },
+    {
+      "id": "68bfe5abcb5973127d2c7579",
+      "nom": "Trader 2c7579",
+      "trades": 70,
+      "winRate": 58.57,
+      "pnl": 1993.14,
+      "copiers": 18,
+      "k1": false
+    },
+    {
+      "id": "698b06b939293d92913ced31",
+      "nom": "0xHH",
+      "trades": 607,
+      "winRate": 46.62,
+      "pnl": 2774.48,
+      "copiers": 12,
+      "k1": false
+    },
+    {
+      "id": "68c18f75cb5973127d2c7627",
+      "nom": "GameOver91",
+      "trades": 223,
+      "winRate": 57.85,
+      "pnl": 2141.53,
+      "copiers": 11,
+      "k1": false
+    },
+    {
+      "id": "6905412534c17dfec0fdf15b",
+      "nom": "Trderx223",
+      "trades": 87,
+      "winRate": 57.47,
+      "pnl": 1509.98,
+      "copiers": 3,
+      "k1": false
+    }
+  ],
+  "anomalies": [
+    {
+      "nom": "Constant2",
+      "probleme": "P&L total negatif ou nul"
+    },
+    {
+      "nom": "Contant1",
+      "probleme": "moins de 50 trades"
+    },
+    {
+      "nom": "Liras0",
+      "probleme": "P&L total negatif ou nul"
+    },
+    {
+      "nom": "InvestProTrading",
+      "probleme": "plus de trades gagnants que de trades, winRate incoherent avec gagnants/total, moins de 50 trades"
+    },
+    {
+      "nom": "Judici",
+      "probleme": "winRate incoherent avec gagnants/total"
+    },
+    {
+      "nom": "Fastmoney",
+      "probleme": "moins de 50 trades"
+    },
+    {
+      "nom": "French100x",
+      "probleme": "plus de trades gagnants que de trades, winRate incoherent avec gagnants/total"
+    },
+    {
+      "nom": "钻石手哥",
+      "probleme": "moins de 50 trades"
+    },
+    {
+      "nom": "KillerApe",
+      "probleme": "plus de trades gagnants que de trades, winRate incoherent avec gagnants/total"
+    },
+    {
+      "nom": "Insider812",
+      "probleme": "winRate incoherent avec gagnants/total"
+    },
+    {
+      "nom": "RugHunter",
+      "probleme": "plus de trades gagnants que de trades, winRate incoherent avec gagnants/total"
+    },
+    {
+      "nom": "Anonymous 519495",
+      "probleme": "moins de 50 trades"
+    }
+  ],
+  "note": "MoonX n'expose pas les positions ouvertes de ces traders : aucune confirmation directionnelle possible."
+}

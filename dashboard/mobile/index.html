@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2732%27 fill=%27%237be26a%27/%3E%3Cpath d=%27M20 18l24 28M44 18L20 46%27 stroke=%27%230b0b0b%27 stroke-width=%278%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strikapital X mobile</title>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["notifications"]}</script>
+<meta name="claude:search" content="Application mobile d'analyse de marchés en lecture seule : prix en direct, idées de trades chiffrées, stratégie tendance et repli évaluée en direct, suivi des traders copiables et journal de trading fictif. Une équipe d'agents IA (technique, news, marchés financiers avec signaux d'entrée, stratège) répond aux questions. Interface noire et vert lime aux couleurs de la marque (bougie à la place du i, pastille X), barre d'onglets en bas ; aucun ordre ne peut être passé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5f0,#0b0b0b);--card:light-dark(#ffffff,#151515);--soft:light-dark(#eaf8e5,#17230f);
+--ink:light-dark(#0b0b0b,#f2f1ea);--mut:light-dark(#5e5d56,#a09f97);--line:light-dark(#e4e3dc,#262626);
+--pri:light-dark(#2c8a1f,#7be26a);--prib:#7be26a;--onp:#0b0b0b;--up:light-dark(#2c8a1f,#7be26a);--dn:light-dark(#d3402f,#ff6b5e);
+--upbg:light-dark(#eaf8e5,#15240f);--dnbg:light-dark(#fdece9,#2b1512);--warn:light-dark(#9a5b00,#ffb84d);--warnbg:light-dark(#fff4e2,#2a2113);
+--sh:light-dark(0 1px 2px rgb(16 19 28/.06),0 0 0 transparent)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,h3,.f{font-family:"Space Grotesk",Inter,sans-serif}
+header{background:#0b0b0b;color:#f2f1ea;border-bottom:1px solid #262626;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left))}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:760px;margin:0 auto}
+header h1{margin:0;font:800 25px/1 Manrope,Inter,sans-serif;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.wm{display:inline-flex;align-items:center}
+.cdl{position:relative;display:inline-block;width:5px;height:24px;margin:0 2px;align-self:center}
+.cdl::before{content:"";position:absolute;left:2px;top:-3px;bottom:-3px;width:1.5px;background:#7be26a}
+.cdl::after{content:"";position:absolute;left:0;top:5px;width:5px;height:13px;border-radius:1px;background:#7be26a}
+.xb{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#7be26a;color:#0b0b0b;font:800 18px/1 Manrope,sans-serif}
+#dt{font-size:13px;opacity:.85;text-align:right}
+#live{max-width:760px;margin:4px auto 0;font-size:13px;opacity:.9;display:flex;align-items:center;gap:6px}
+#live i{width:8px;height:8px;border-radius:50%;background:#ffffff50;flex:none}
+#live.on i{background:#7be26a}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+section{display:none;padding:16px max(16px,env(safe-area-inset-left)) 28px;max-width:760px;margin:0 auto}
+section.on{display:block}
+#equipe.on{display:flex;flex-direction:column;height:100%;padding-bottom:0}
+h2{font-size:28px;line-height:1.1;font-weight:700;margin:2px 0 6px}
+h3{font-size:17px;font-weight:600;margin:26px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h3 small{font:500 13px Inter,sans-serif;color:var(--mut)}
+p{margin:0 0 10px}
+.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.hero{background:var(--card);border-radius:18px;padding:16px;border:1px solid var(--line);margin-bottom:14px}
+.hero p{font-size:17px;line-height:1.45;margin:0}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap;background:var(--soft);color:var(--pri)}
+.pill.up{background:var(--upbg);color:var(--up)}.pill.dn{background:var(--dnbg);color:var(--dn)}.pill.gr{background:var(--bg);color:var(--mut)}
+.pill.ok{background:#7be26a;color:#0b0b0b}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 10px}
+.lv div{background:var(--bg);border-radius:12px;padding:8px 10px}
+.lv b{display:block;font:600 16px/1.25 "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+.lv span{font-size:12.5px;color:var(--mut)}
+.rk{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px}
+.rk span{border-radius:10px;padding:6px 10px}.rk .p{background:var(--dnbg);color:var(--dn)}.rk .g{background:var(--upbg);color:var(--up)}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:8px 12px;font-size:14px;margin-top:8px}
+.now{font-size:14px;margin-top:10px}
+details{margin-top:8px;border-top:1px solid var(--line)}
+summary{cursor:pointer;color:var(--pri);font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+details p{font-size:15px}
+.note{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;margin-bottom:10px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 14px}
+.list>div,.list>li{padding:12px 0;border-bottom:1px solid var(--line)}
+.list>:last-child{border-bottom:0}
+ul.list{list-style:none;margin:0}
+ul.list li{font-size:15px}
+.mk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.mk .n{font-weight:700}
+.mk .px{text-align:right;font:600 18px/1.2 "Space Grotesk",sans-serif}
+.mk .ch{text-align:right;font-size:14px;font-weight:600}
+.bar{grid-column:1/-1;position:relative;height:6px;background:var(--bg);border-radius:3px;margin-top:8px}
+.bar i{position:absolute;top:-4px;width:6px;height:14px;border-radius:3px;background:var(--pri)}
+.lab{grid-column:1/-1;display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.card .kpi div{background:var(--bg);border:0}
+.kpi b{display:block;font:700 25px/1.15 "Space Grotesk",sans-serif}
+.kpi span{font-size:13px;color:var(--mut)}
+.gauge{height:10px;background:var(--bg);border-radius:5px;overflow:hidden;margin:10px 0 6px}
+.gauge i{display:block;height:100%;background:var(--dn)}
+.chk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chk span{font-size:12.5px;border-radius:8px;padding:3px 8px;background:var(--bg);color:var(--mut)}
+.chk span.y{background:var(--upbg);color:var(--up)}
+.chk span.o.n{background:var(--dnbg);color:var(--dn)}
+ol.rg{margin:0;padding-left:20px}ol.rg li{margin:6px 0;font-size:15px}
+form.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+input,select,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+button{min-height:44px;border-radius:12px;border:0;background:var(--prib);color:var(--onp);font-weight:700;padding:0 16px;cursor:pointer}
+button.sec{background:var(--soft);color:var(--pri)}
+button:disabled{opacity:.5}
+.full{grid-column:1/-1}
+.budget label{font:600 16px Inter,sans-serif;color:var(--ink)}
+.big{font-size:26px;font-weight:700;color:var(--pri)}
+input[type=range]{width:100%;min-height:44px;padding:0;border:0;background:none;accent-color:var(--prib)}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+.presets button{min-height:36px;padding:0 12px;background:var(--soft);color:var(--pri);font-size:14px}
+.presets button[aria-pressed=true]{background:var(--prib);color:var(--onp)}
+.roles,.sugg{scrollbar-width:none}.roles::-webkit-scrollbar,.sugg::-webkit-scrollbar{display:none}
+.roles{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px}
+.roles button{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:600;font-size:14px;padding:0 12px;display:flex;align-items:center;gap:8px}
+.roles button[aria-pressed=true]{border-color:var(--pri);background:var(--soft);color:var(--pri)}
+.av{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font:700 10px/1 Inter,sans-serif;color:#fff;flex:none}
+.av.t{background:#7be26a;color:#0b0b0b}.av.n{background:#5ec8f2;color:#0b0b0b}.av.s{background:#f5b14a;color:#0b0b0b}.av.c{background:#f2f1ea;color:#0b0b0b}.av.m{background:#b79cf5;color:#0b0b0b}
+#role-info{font-size:13.5px;color:var(--mut);margin:0 0 6px}
+#fil{flex:1;overflow-y:auto;padding-bottom:12px}
+.msg{max-width:90%;margin:10px 0;padding:10px 12px;border-radius:16px;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.moi{margin-left:auto;background:var(--prib);color:var(--onp);border-bottom-right-radius:4px}
+.msg.ia{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg .who{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:4px;white-space:normal}
+.msg.sys{max-width:100%;background:none;color:var(--mut);font-size:13.5px;padding:0 4px;margin:4px 0}
+.sugg{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.sugg button{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500;font-size:14.5px}
+form#ask{display:flex;gap:8px;padding:10px 0 12px;border-top:1px solid var(--line);background:var(--bg)}
+form#ask textarea{flex:1;width:auto;resize:none;height:48px;max-height:140px}
+form#ask button{flex:none}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:var(--mut);text-decoration:none;font-weight:600;font-size:12px}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a.on{color:var(--pri)}
+footer{font-size:13px;color:var(--mut);margin-top:24px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd"><h1 aria-label="Strikapital X"><span class="wm">strikap<span class="cdl" aria-hidden="true"></span>tal</span><span class="xb" aria-hidden="true">X</span></h1><div id="dt"></div></div>
+  <div id="live"><i></i><span id="live-t">Prix du brief, connexion à MoonX…</span></div>
+</header>
+<main>
+  <section id="jour">
+    <div class="hero"><p id="phrase"></p></div>
+    <div id="pause"></div>
+    <div id="notif"></div>
+    <div class="card budget">
+      <div class="top"><label for="bud-r">Ton budget</label><span class="f big" id="bud-v"></span></div>
+      <input type="range" id="bud-r" min="20" max="2000" step="10" aria-describedby="bud-i">
+      <div class="presets" id="bud-p"></div>
+      <p class="mut" id="bud-i"></p>
+    </div>
+    <h3><span id="t-idees">Idées pour ton budget</span> <small>tu décides, tu exécutes</small></h3>
+    <div id="idees"></div>
+    <div id="notes"></div>
+    <h3>Agenda à risque</h3>
+    <ul class="list" id="agenda"></ul>
+    <h3>Calculer une taille <small id="t-calc">1 % de risque</small></h3>
+    <form class="calc card" id="calc">
+      <label>Marché<select id="c-sym"></select></label>
+      <label>Sens<select id="c-sens"><option value="long">Achat (long)</option><option value="short">Vente (short)</option></select></label>
+      <label>Entrée<input id="c-e" inputmode="decimal" required></label>
+      <label>Stop loss<input id="c-s" inputmode="decimal" required></label>
+      <label class="full">Take profit<input id="c-c" inputmode="decimal" required></label>
+      <button class="full" type="submit">Calculer</button>
+      <div class="full" id="c-res" aria-live="polite"></div>
+    </form>
+    <footer>Analyse, pas un conseil en investissement. Aucun ordre réel n'est passé par l'agent.</footer>
+  </section>
+
+  <section id="marches">
+    <h2>Marchés</h2>
+    <p class="mut">Prix MoonX, variation depuis le brief et verdict de la stratégie, recalculé sur les derniers indicateurs.</p>
+    <div class="list" id="mk"></div>
+  </section>
+
+  <section id="strategie">
+    <h2 id="s-nom"></h2>
+    <p class="mut" id="s-resume"></p>
+    <h3>Setups du moment <small id="s-maj"></small></h3>
+    <div id="setups"></div>
+    <h3>Les règles d'entrée</h3>
+    <div class="card"><ol class="rg" id="s-regles"></ol></div>
+    <h3>Gestion et filtres</h3>
+    <div class="card"><ol class="rg" id="s-gestion"></ol></div>
+    <h3>Copy trading <small id="c-maj"></small></h3>
+    <div class="note" id="c-principe"></div>
+    <div id="copie"></div>
+    <div class="card"><b>Si tu décides de copier</b><ol class="rg" id="c-regles"></ol></div>
+    <p class="mut" id="c-avert"></p>
+  </section>
+
+  <section id="journal">
+    <h2>Journal</h2>
+    <div class="kpi">
+      <div><b id="eq"></b><span>Equity fictive (USDT)</span></div>
+      <div><b id="lat"></b><span>P&amp;L latent fictif</span></div>
+    </div>
+    <h3>Positions fictives</h3>
+    <div id="pos"></div>
+    <h3>Dernières clôtures</h3>
+    <div id="clo"></div>
+    <h3>Compte MoonX réel</h3>
+    <div class="card" id="reel"></div>
+    <div class="card" id="garde"></div>
+  </section>
+
+  <section id="equipe">
+    <div class="roles" id="roles" role="group" aria-label="Choisir un agent"></div>
+    <p id="role-info"></p>
+    <div id="fil" aria-live="polite"></div>
+    <div class="sugg" id="sugg"></div>
+    <form id="ask">
+      <textarea id="q" rows="1" placeholder="Ta question…" aria-label="Ta question"></textarea>
+      <button type="submit" id="go">Envoyer</button>
+    </form>
+  </section>
+</main>
+<nav>
+  <a href="#jour" data-v="jour"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Aujourd'hui</a>
+  <a href="#marches" data-v="marches"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg>Marchés</a>
+  <a href="#strategie" data-v="strategie"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></svg>Stratégie</a>
+  <a href="#journal" data-v="journal"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6"/></svg>Journal</a>
+  <a href="#equipe" data-v="equipe"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg>Équipe</a>
+</nav>
+<script>
+{
+const D = {"brief": {"date": "2026-12-21", "jour": "lundi", "heure": "16:29", "phrase": "la crypto reste à la baisse et ta vente SOL réelle va dans le sens de ma stratégie, avec un stop loss et un take profit bien posés ; côté fictif, la vente BTC gagne 7,85 USDT et aucun nouveau trade n'est ouvert (SOL refusé : une seule position crypto à la fois).", "idees": [{"nom": "SOL vente (short)", "symbole": "SOL", "sens": "short", "verdict": "conditions reunies, et déjà en place sur ton compte", "pret": true, "entree": "57,75", "stop": "59,725", "cible": "53,8", "entree_n": 57.75, "stop_n": 59.725, "cible_n": 53.8, "perte": "0,40 USDT", "gain": "0,77 USDT", "quantite": "0,1987 SOL", "attention": [], "analyse": ["Mon analyse : baisse, confiance moyenne, 1d et 4h alignés, stratégie validée", "Autres analystes : donnée indisponible pour SOL ; FXEmpire (21/12) voit aussi le BTC baisser", "Traders MoonX : pas de direction visible"], "ordre": "rien à faire. Laisse le stop loss et le take profit en place, ne les déplace pas plus loin."}, {"nom": "XAUUSD (or) vente (short)", "symbole": "XAUUSD", "sens": "short", "verdict": "a surveiller", "pret": false, "entree": "3661,62", "stop": "3704,24", "cible": "3576,38", "entree_n": 3661.62, "stop_n": 3704.24, "cible_n": 3576.38, "perte": "0,40 USDT", "gain": "0,71 USDT", "quantite": "0,00873 once", "attention": ["Pas d'entrée mercredi de 2 h 30 à 14 h 30 (inflation US)."], "analyse": ["Mon analyse : baisse, confiance faible, historique 1d trop court", "Autres analystes : d'accord, baisse (FXEmpire, 21/12, deux avis)", "Traders MoonX : pas de direction visible"], "ordre": "seulement si le prix remonte jusqu'à 3 661,62 et si la stratégie le valide. Ordre limite de vente (short) à 3 661,62, levier 1, stop loss 3 704,24 et take profit 3 576,38 posés dès l'ouverture. Vérifie la taille minimale d'ordre MoonX."}], "notes": ["BTC, ETH, Nasdaq, S&P 500 : aucune idée solide aujourd'hui."], "idees_lisibles": true, "decisions_brutes": "", "nouveaux": "aucun. La vente SOL validée a été refusée par le journal : {\"erreur\": \"Deja une position sur BTC, du meme groupe correle que SOL (BTC, ETH, SOL) : une seule par groupe\"}. La vente sur l'argent attend un prix d'entrée de 42,865, pas atteint (41,99).", "geres": "la vente BTC fictive (ID 20261211-570397) est gardée. Stop loss 48 950 $ et take profit 43 000 $ inchangés. Gain en cours 7,85 USDT, pour 10 USDT risqués : pas encore +1R (R = ce qu'on risque), donc le stop loss reste où il est. Le BTC est repassé sous sa moyenne 50 en 4h : la raison du trade tient de nouveau.", "agenda": ["mardi 22, 16 h : moral des consommateurs US (bourse, or, euro-dollar). 22 h 30 : stocks de pétrole US (estimation API).", "mercredi 23, 14 h 30 : inflation US (indice PCE, celui que suit la Fed) et croissance US du 3e trimestre : tous les marchés. 16 h 30 : stocks de pétrole US officiels (EIA).", "jeudi 24, 14 h 30 : nouveaux chômeurs US ; 19 h : la bourse US ferme plus tôt (veille de Noël).", "vendredi 25 : Noël, bourses US et européennes fermées. Échéance d'options bitcoin d'environ 9,5 Md$ (BTC, ETH). Peu d'acheteurs et de vendeurs : les prix peuvent faire des sauts.", "Pas de nouveau trade : mercredi 23 de 2 h 30 à 15 h sur tous les marchés ; pétrole jusqu'à 16 h 30.", "Aucun événement majeur dans les 12 prochaines heures."], "texte": "# Brief Strikapital X du 2026-12-21 (lundi, 16:29 Paris)\n\nEn une phrase : la crypto reste à la baisse et ta vente SOL réelle va dans le sens de ma stratégie, avec un stop loss et un take profit bien posés ; côté fictif, la vente BTC gagne 7,85 USDT et aucun nouveau trade n'est ouvert (SOL refusé : une seule position crypto à la fois).\n\n## 1. Contexte et news\nBrief préparé par l'équipe : un analyste lit les graphiques MoonX, un veilleur cherche les news, Strikapital X décide. Ce brief part à 16 h 29 (prévu à 7 h 30).\n- Crypto (21/12) : le bitcoin repasse sous 46 000 $. Les fonds cotés (ETF) bitcoin ont perdu 902 M$ la semaine dernière ; ceux sur l'ether ont reçu 47,8 M$, fin de 11 semaines de retraits. Source : Cointelegraph, 21/12. Samedi 19, le bitcoin avait pris 6 % au-dessus de 47 000 $ (CoinDesk, 19/12) : ce rebond est effacé.\n- Crypto (20/12) : le Sénat US a confirmé de nouveaux responsables à la SEC et à la CFTC (les gendarmes de la crypto). Piratage du pont Dogecoin, environ 5 M$ volés, sans effet direct sur BTC, ETH, SOL. Source : The Block, 20/12.\n- Bourse US : vendredi 18, troisième séance de hausse, environ +3 % sur la semaine pour le S&P 500 et +5 % pour le Nasdaq (The Star/Xinhua, 19/12). Lundi 21 : ouverture en hausse portée par Alphabet, les fabricants de puces pour l'IA reculent après un durcissement des contrôles à l'export (Trading Economics, 21/12).\n- Or (21/12) : stable mais sous pression. Les marchés voient environ 84 % de chances d'une nouvelle hausse de taux de la Fed le 27 janvier ; des taux plus hauts pèsent sur l'or. Source : Trading Economics, 21/12.\n- Pétrole (21/12) : en hausse avec les tensions au Moyen-Orient (détroit d'Ormuz, Houthis, blocus des ports iraniens). Le Brent a pris environ 6 % la semaine dernière. Source : Trading Economics, 21/12.\n- Euro-dollar et Solana : aucune news datée de moins de 3 jours (donnée indisponible).\n- Avis d'autres analystes (moins de 3 jours) :\n  - BTC : baisse, FXEmpire, 21/12. Selon lui, l'avis tombe si le prix clôture au-dessus de 47 500 à 48 000.\n  - Or : baisse, FXEmpire, 21/12 (vise 3 400 à 3 500) et FXEmpire, 21/12 (vend les rebonds avant l'inflation US).\n  - Nasdaq : hausse, FXEmpire, 21/12, résistance vers 28 240.\n  - S&P 500 : neutre en attendant l'inflation US, FXEmpire, 20/12.\n  - ETH, SOL : donnée indisponible.\n- Traders copiables MoonX : 12 sur 24 ont des chiffres sérieux en futures, 3 sur 22 en forex. MoonX ne montre pas leurs positions : ils ne disent rien sur la direction du marché.\n- Agenda a risque (7 jours) : heure de Paris, calendrier (Newsquawk, 18/12, Thrive in Markets, Finviz, NYSE). Autour de ces annonces, les prix peuvent bouger très vite.\n  - mardi 22, 16 h : moral des consommateurs US (bourse, or, euro-dollar). 22 h 30 : stocks de pétrole US (estimation API).\n  - mercredi 23, 14 h 30 : inflation US (indice PCE, celui que suit la Fed) et croissance US du 3e trimestre : tous les marchés. 16 h 30 : stocks de pétrole US officiels (EIA).\n  - jeudi 24, 14 h 30 : nouveaux chômeurs US ; 19 h : la bourse US ferme plus tôt (veille de Noël).\n  - vendredi 25 : Noël, bourses US et européennes fermées. Échéance d'options bitcoin d'environ 9,5 Md$ (BTC, ETH). Peu d'acheteurs et de vendeurs : les prix peuvent faire des sauts.\n  - Pas de nouveau trade : mercredi 23 de 2 h 30 à 15 h sur tous les marchés ; pétrole jusqu'à 16 h 30.\n  - Aucun événement majeur dans les 12 prochaines heures.\n\n## 2. Analyse par instrument\nPetit lexique :\n- Bougie 1d / 4h : un jour / 4 heures de prix. Le 1d donne la tendance de fond, le 4h le court terme.\n- Moyenne mobile (EMA) 50 ou 200 : prix moyen des 50 ou 200 dernières bougies. Prix en dessous = plutôt à la baisse.\n- RSI : force du mouvement, de 0 à 100. Au-dessus de 70 : ça monte trop vite. Sous 30 : ça baisse trop vite.\n- MACD : l'élan du prix. Il accélère (+) ou ralentit (−).\n- ATR : de combien le prix bouge en moyenne sur une bougie 4h. Un stop loss plus proche que ça saute trop facilement.\n- Couloir de Bollinger : zone où le prix reste d'habitude.\n\nPour l'or, la bourse et l'euro-dollar, MoonX n'a que 27 à 44 bougies 1d : les moyennes 50 et 200 jours manquent, donc la stratégie ne peut pas dire mieux que « à surveiller ».\n\n### BTC : 45 212,57 $\n- Fond (1d) : à la baisse, sous les moyennes 50 jours (57 473) et 200 jours (67 246).\n- Court terme (4h) : repassé sous la moyenne 50 (46 327), sous la 200 (53 697). Le rebond de samedi est fini.\n- RSI 36,5 en 1d, 41,8 en 4h. Élan qui ralentit en 4h. Mouvement moyen d'une bougie 4h : 921 $ (2,04 %). Couloir 4h : 44 624 à 47 866.\n- Stratégie : pas d'occasion (le prix n'est pas assez loin de ses moyennes pour une nouvelle vente).\n- Avis : baisse. Confiance : moyenne.\n\n### ETH : 1 482,34 $\n- Fond (1d) : sous les moyennes 50 jours (1 716,6) et 200 jours (1 979,3). 4h : juste sous la moyenne 50 (1 487,9), sous la 200 (1 599,2).\n- RSI 48,6 en 1d, 48,1 en 4h. Mouvement moyen d'une bougie 4h : 36,9 $ (2,47 %). Couloir 4h : 1 450 à 1 606.\n- Stratégie : pas d'occasion.\n- Avis : baisse. Confiance : faible.\n\n### SOL : 57,75 $\n- Fond (1d) : sous les moyennes 50 jours (70,63) et 200 jours (81,26). 4h : sous la moyenne 50 (58,32) et la 200 (64,87). Tout est aligné à la baisse.\n- RSI 42,4 en 1d, 45,9 en 4h. Élan qui ralentit en 4h. Mouvement moyen d'une bougie 4h : 1,32 $ (2,27 %). Couloir 4h : 55,78 à 62,08.\n- Stratégie : occasion de vente validée (prix d'entrée 57,75, stop loss 59,725, take profit 53,8 : on vise de gagner 2 fois ce qu'on risque).\n- Point d'attention : le bas du couloir 4h (55,78) peut freiner la baisse avant le take profit.\n- Avis : baisse. Confiance : moyenne.\n\n### XAUUSD (or) : 3 617,34 $\n- 4h : sous ses moyennes 50 (3 673,9) et 200 (3 671,6). RSI 46,9 en 1d, 41 en 4h. Le prix colle au bas du couloir 4h (3 622,4).\n- Mouvement moyen d'une bougie 4h : 28,4 $ (0,78 %).\n- Stratégie : à surveiller pour une vente, seulement si le prix remonte vers 3 661,62 (stop loss 3 704,24, take profit 3 576,38). Il manque un repli et une mesure de force.\n- Avis : baisse. Confiance : faible.\n\n### XAGUSD (argent) : 41,99 $\n- Fond (1d) : sous les moyennes 50 jours (47,60) et 200 jours (62,04). 4h : sous la 50 (42,93) et la 200 (43,31). L'élan 4h vient de tourner à la baisse.\n- RSI 44,7 en 1d, 47,4 en 4h. Mouvement moyen d'une bougie 4h : 0,587 $ (1,37 %).\n- Stratégie : occasion de vente validée, mais avec un prix d'entrée à 42,865 (stop loss 43,746, take profit 41,102). Le prix est déjà plus bas (41,99) : on attend une remontée vers 42,865, sinon pas de trade.\n- Avis : baisse. Confiance : moyenne.\n\n### NAS100 (Nasdaq) : 27 793\n- 4h : au-dessus de ses moyennes 50 (27 030) et 200 (26 705). RSI 4h à 82,4 : ça a monté beaucoup trop vite. Mouvement moyen d'une bougie 4h : 225 points (0,8 %).\n- Stratégie : pas d'occasion (il faut attendre un repli).\n- Avis : hausse à court terme, mais tendu. Confiance : faible.\n\n### SPX500 (S&P 500) : 7 346,5\n- 4h : au-dessus de ses moyennes 50 (7 198,9) et 200 (7 149,8). RSI 4h à 83,7 : beaucoup trop vite. Mouvement moyen d'une bougie 4h : 41,9 points (0,57 %). Couloir 4h : 7 159,7 à 7 393,8.\n- Stratégie : pas d'occasion.\n- Avis : hausse à court terme, mais tendu. Confiance : faible.\n\n### EURUSD (euro-dollar) : 1,07079\n- 4h : juste sous la moyenne 50 (1,07130), sous la 200 (1,08097). RSI 32,7 en 1d, 53,5 en 4h. L'élan 4h vient de tourner à la hausse : ça va contre une vente.\n- Stratégie : à surveiller (il manque l'élan et la force).\n- Avis : baisse sur le fond, rebond à court terme. Confiance : faible.\n\n### USOIL (pétrole WTI) : 81,81 $\n- Fond (1d) : sous les moyennes 50 jours (84,24) et 200 jours (86,89). 4h : au-dessus de la 50 (79,90) et de la 200 (80,68). Le fond et le court terme ne vont pas dans le même sens.\n- RSI 47,8 en 1d, 54,3 en 4h. Mouvement moyen d'une bougie 4h : 0,75 $ (0,93 %).\n- Stratégie : pas d'occasion.\n- Avis : neutre. Confiance : faible.\n\n## 3. Decisions du jour\n- Idees pour tes 100 EUR (decision et execution par Glenden, jamais par l'agent) :\n  - SOL vente (short) | verdict : conditions reunies, et déjà en place sur ton compte\n    - Mon analyse : baisse, confiance moyenne, 1d et 4h alignés, stratégie validée | Autres analystes : donnée indisponible pour SOL ; FXEmpire (21/12) voit aussi le BTC baisser | Traders MoonX : pas de direction visible\n    - Entree 57,75 | Stop loss 59,725 | Take profit 53,8 | Pour tes 100 EUR : quantite 0,1987 SOL, perte si stop loss 0,40 USDT, gain si take profit 0,77 USDT\n    - Ta vente réelle ouverte à 12 h 17 (UTC) est presque la même : prix d'entrée 57,748, stop loss 59,86, take profit 53,93. Calcul du script pour ces niveaux : perte si stop loss 0,40 USDT, gain si take profit 0,70 USDT (ratio 1,81). Elle respecte la règle des 1 %. N'ouvre pas une 2e vente SOL : ce serait doubler le risque.\n    - L'ordre pas à pas : rien à faire. Laisse le stop loss et le take profit en place, ne les déplace pas plus loin.\n  - XAUUSD (or) vente (short) | verdict : a surveiller\n    - Mon analyse : baisse, confiance faible, historique 1d trop court | Autres analystes : d'accord, baisse (FXEmpire, 21/12, deux avis) | Traders MoonX : pas de direction visible\n    - Entree 3661,62 | Stop loss 3704,24 | Take profit 3576,38 | Pour tes 100 EUR : quantite 0,00873 once, perte si stop loss 0,40 USDT, gain si take profit 0,71 USDT\n    - L'ordre pas à pas : seulement si le prix remonte jusqu'à 3 661,62 et si la stratégie le valide. Ordre limite de vente (short) à 3 661,62, levier 1, stop loss 3 704,24 et take profit 3 576,38 posés dès l'ouverture. Pas d'entrée mercredi de 2 h 30 à 14 h 30 (inflation US). Vérifie la taille minimale d'ordre MoonX.\n  - BTC, ETH, Nasdaq, S&P 500 : aucune idée solide aujourd'hui.\n- Copy trading : aucun candidat. Les 13 traders futures et 3 traders forex suivis n'ont fait aucun nouveau trade depuis les relevés précédents : impossible de les juger. L'agent ne lance jamais de copie : c'est ta décision, avec les règles de config/strategie.json.\n- Nouveaux trades fictifs : aucun. La vente SOL validée a été refusée par le journal : {\"erreur\": \"Deja une position sur BTC, du meme groupe correle que SOL (BTC, ETH, SOL) : une seule par groupe\"}. La vente sur l'argent attend un prix d'entrée de 42,865, pas atteint (41,99).\n- Positions fictives gerees : la vente BTC fictive (ID 20261211-570397) est gardée. Stop loss 48 950 $ et take profit 43 000 $ inchangés. Gain en cours 7,85 USDT, pour 10 USDT risqués : pas encore +1R (R = ce qu'on risque), donc le stop loss reste où il est. Le BTC est repassé sous sa moyenne 50 en 4h : la raison du trade tient de nouveau.\n- Scenarios a surveiller pour Glenden (niveaux d'entree, d'invalidation et d'objectif, pour decision humaine) : or, vente si remontée à 3 661,62 (stop loss 3 704,24, take profit 3 576,38) ; Pour tes 100 EUR : quantite 0,00873 once, perte si stop loss 0,40 USDT, gain si take profit 0,71 USDT. Argent (hors de tes marchés réels), vente fictive si remontée à 42,865 (stop loss 43,746, take profit 41,102).\n\n## 4. Journal fictif\n- Equity fictive : 1000 USDT (capital de depart 1000) | positions ouvertes : 1\n- Fermetures du jour (stop loss / take profit) : aucune.\n- Positions ouvertes :\n\n| marché | sens | prix d'entrée | stop loss | take profit | gain ou perte en cours |\n|---|---|---|---|---|---|\n| BTC | vente (short) | 46 848,70 | 48 950 | 43 000 | +7,85 USDT |\n\n## 5. Compte MoonX reel\n- Solde unifie : 40,38 USDT (29,38 libres + 11 bloqués en garantie) | positions ouvertes : 1 (vente SOL en futures).\n- Position réelle : vente SOL, quantité 0,1905, prix d'entrée 57,748, levier 1, garantie (marge) 11 USDT isolée. Prix actuel 57,69 : gain en cours +0,01 USDT. Stop loss 59,86 et take profit 53,93 actifs.\n- Garde-fou 24 h : perte réelle des 24 dernières heures 0 USDT / seuil de pause 4,04 USDT / pas de pause (fin de pause : aucune).\n- Commentaire de risque : levier 1, donc pas de risque de liquidation proche. Le stop loss est à 3,66 % au-dessus du prix d'entrée, plus loin que le mouvement moyen d'une bougie 4h (2,27 %) : il ne sautera pas au premier soubresaut. Perte maximale prévue : environ 0,40 USDT, soit 1 % de ton capital. C'est beaucoup plus sain que ta vente BTC à levier 25x du 18/12.\n\n_AUCUN ORDRE REEL n'a ete passe par l'agent. Ce brief est une analyse, pas un conseil en investissement._"}, "signaux": [{"symbole": "BTC", "biais": "baissier", "conviction": "moyenne", "prix": 45212.57, "niveaux": {"support": 44623.979, "resistance": 47866.282, "invalidation": 48950.0}, "action_fictive": "gere"}, {"symbole": "ETH", "biais": "baissier", "conviction": "faible", "prix": 1482.34, "niveaux": {"support": 1450.4206, "resistance": 1605.7484, "invalidation": 1599.2131}, "action_fictive": "aucune"}, {"symbole": "SOL", "biais": "baissier", "conviction": "moyenne", "prix": 57.75, "niveaux": {"support": 55.784928, "resistance": 62.083072, "invalidation": 59.725}, "action_fictive": "aucune"}, {"symbole": "XAUUSD", "biais": "baissier", "conviction": "faible", "prix": 3617.335, "niveaux": {"support": 3622.4025, "resistance": 3713.7055, "invalidation": 3704.24}, "action_fictive": "aucune"}, {"symbole": "XAGUSD", "biais": "baissier", "conviction": "moyenne", "prix": 41.9935, "niveaux": {"support": 41.102, "resistance": 43.674697, "invalidation": 43.746}, "action_fictive": "aucune"}, {"symbole": "NAS100", "biais": "haussier", "conviction": "faible", "prix": 27793, "niveaux": {"support": 26870.59, "resistance": 28193.765, "invalidation": 27030.343}, "action_fictive": "aucune"}, {"symbole": "SPX500", "biais": "haussier", "conviction": "faible", "prix": 7346.5, "niveaux": {"support": 7159.672, "resistance": 7393.783, "invalidation": 7198.8663}, "action_fictive": "aucune"}, {"symbole": "EURUSD", "biais": "baissier", "conviction": "faible", "prix": 1.070785, "niveaux": {"support": 1.0651312, "resistance": 1.0751818, "invalidation": 1.07421}, "action_fictive": "aucune"}, {"symbole": "USOIL", "biais": "neutre", "conviction": "faible", "prix": 81.81, "niveaux": {"support": 80.037316, "resistance": 81.351184, "invalidation": 79.89689}, "action_fictive": "aucune"}], "prix_journal": {"BTC": {"prix": 45136.03, "maj": "2026-12-21T15:46:00+00:00"}, "ETH": {"prix": 1480.16, "maj": "2026-12-21T15:45:37+00:00"}, "SOL": {"prix": 57.75, "maj": "2026-12-21T15:45:38+00:00"}, "XAUUSD": {"prix": 3622.42, "maj": "2026-12-21T15:45:38+00:00"}, "XAGUSD": {"prix": 41.9935, "maj": "2026-12-21T15:28:14+00:00"}, "NAS100": {"prix": 27836.300000000003, "maj": "2026-12-21T15:45:38+00:00"}, "SPX500": {"prix": 7354.4, "maj": "2026-12-21T15:45:38+00:00"}, "EURUSD": {"prix": 1.0707849999999999, "maj": "2026-12-21T15:28:14+00:00"}, "USOIL": {"prix": 81.81, "maj": "2026-12-21T15:28:15+00:00"}}, "ouverts": [{"id": "20261211-570397", "symbole": "BTC", "sens": "short", "entree": 46848.7, "stop": 48950.0, "cible": 43000.0, "rr": 1.83, "risque_usdt": 10.0, "notionnel_usdt": 222.95, "horizon": "2-5 jours", "raison": "Tendance 1d et 4h baissieres alignees (sous EMA 20/50/200), rebond rejete a 51100 le 09/12, Fed restrictive et aversion au risque. Stop au-dessus de l'EMA 20 4h et du plus haut 4h du 10/12 (48823), cible au-dessus du creux du 06/12. Risque identifie : stochastique 4h en survente.", "ouvert_le": "2026-12-11T07:14:09+00:00", "pnl_latent_usdt": 8.15, "dernier_prix": 45136.03}], "fermes": [], "equity": 1000, "capital_fictif": 1000, "regles": {"rr_minimum": 1.5, "frais_pct": 0.1, "risque_pct": 1.0, "max_positions": 3}, "capital_reel": {"montant": 40.39, "devise": "USDT", "risque_par_trade_pct": 1.0, "perte_max_pct": 10.0, "pause_heures": 24, "symboles": ["BTC", "ETH", "SOL", "XAUUSD", "NAS100", "SPX500"]}, "garde_fou": {"periode": "24 dernieres heures", "trades_reels_periode": 0, "pnl_periode_usdt": 0, "seuil_pause": "4.039 USDT (~4.04 USDT)", "pause_obligatoire": false, "fin_pause": null, "trades_illisibles": 0, "taux_source": "capital deja en dollars"}, "compte": {"maj": "2026-12-21T15:26:04+00:00", "solde_unifie_usdt": 40.382, "forex_equity": 0, "positions_ouvertes": 1}, "instruments": [{"symbole": "BTC", "nom": "Bitcoin", "marche": "crypto"}, {"symbole": "ETH", "nom": "Ethereum", "marche": "crypto"}, {"symbole": "SOL", "nom": "Solana", "marche": "crypto"}, {"symbole": "XAUUSD", "nom": "Or", "marche": "forex"}, {"symbole": "XAGUSD", "nom": "Argent", "marche": "forex"}, {"symbole": "NAS100", "nom": "Nasdaq 100", "marche": "forex"}, {"symbole": "SPX500", "nom": "S&P 500", "marche": "forex"}, {"symbole": "EURUSD", "nom": "Euro / Dollar", "marche": "forex"}, {"symbole": "USOIL", "nom": "Petrole WTI", "marche": "forex"}], "strategie": {"nom": "Tendance et repli", "resume": "On ne trade que dans le sens de la tendance de fond (1d), confirmée en 4h, et on entre sur un repli vers la moyenne plutôt qu'en courant après le prix. Le risque est fixé avant le gain, on coupe vite les pertes et on laisse courir les gagnants.", "setup": {"conditions_obligatoires": [{"id": "tendance_1d", "texte": "Tendance 1d nette : prix et EMA 50 du même côté de l'EMA 200 (si l'EMA 200 manque, prix du même côté des EMA 20 et 50)."}, {"id": "aligne_4h", "texte": "4h dans le même sens : prix du même côté de l'EMA 50 4h."}, {"id": "pas_etire", "texte": "Pas de course après le prix : stochastique 4h sous 80 pour un achat, au-dessus de 20 pour une vente."}], "conditions_bonus": [{"id": "repli", "texte": "Prix à moins de 1 ATR 4h de l'EMA 20 4h (zone de repli)."}, {"id": "momentum", "texte": "MACD 4h dans le sens de la tendance."}, {"id": "force", "texte": "ADX 1d d'au moins 20 (tendance qui a de la force)."}, {"id": "rsi_sain", "texte": "RSI 4h entre 40 et 65 pour un achat, entre 35 et 60 pour une vente."}], "bonus_minimum": 2, "stop_atr_4h": 1.5, "cible_atr_4h": 3.0, "entree": "au prix si le prix est dans la zone de repli, sinon ordre limite sur l'EMA 20 4h"}, "filtres": ["Pas de nouveau trade dans les 12 h avant un événement majeur sur l'instrument (Fed, BCE, CPI, NFP, PIB).", "Une seule position par groupe corrélé (crypto, indices US, métaux).", "Pas de contre-tendance : un signal opposé au 1d ne compte jamais, même très survendu.", "Marché fermé ou week-end pour le forex/CFD : pas d'ouverture."], "groupes_correles": [["BTC", "ETH", "SOL"], ["NAS100", "SPX500"], ["XAUUSD", "XAGUSD"]], "gestion": ["Risque fixe : 1 % du capital par trade, 3 positions au plus.", "À +1R : stop ramené au point d'entrée (le trade ne peut plus perdre).", "À +2R : stop remonté à +1R, on laisse courir vers la cible.", "Thèse invalidée (clôture 1d de l'autre côté de l'EMA 50) : sortie manuelle sans attendre le stop.", "Après 3 pertes d'affilée : une semaine sans nouveau trade, puis relecture des erreurs."], "copie": {"principe": "Le copy trading n'est jamais lancé par l'agent. On mesure seulement, relevé après relevé, quels traders du classement MoonX restent crédibles et gagnent encore, pour que tu décides en connaissance de cause.", "snapshots_minimum": 3, "trades_minimum": 100, "win_rate_min": 45, "win_rate_max": 80, "regles_si_tu_copies": ["Un seul trader à la fois, choisi parmi les candidats, jamais sur le seul classement.", "Montant que tu acceptes de perdre en entier : au plus 20 % de ton capital réel.", "Arrêt de la copie si le trader perd 15 % de son P&L suivi, ou s'il sort de la liste des crédibles.", "Le copy trading compte dans le garde-fou : à -10 % sur 24 heures glissantes, tout s'arrête 24 h."]}}, "copie": {"futures": {"releves": 6, "dernier_releve": "2026-12-21", "suivis": 13, "candidats": [], "ecartes": 13, "exemples_ecartes": [{"nom": "ETHPhantom", "raisons": ["aucun nouveau trade sur la periode : impossible de juger"]}, {"nom": "WAGMIKing", "raisons": ["aucun nouveau trade sur la periode : impossible de juger"]}, {"nom": "TonyCrypto", "raisons": ["win rate 44.19 % hors de 45-80 %", "aucun nouveau trade sur la periode : impossible de juger"]}, {"nom": "ApeBanana69", "raisons": ["aucun nouveau trade sur la periode : impossible de juger"]}, {"nom": "GhostTrader", "raisons": ["aucun nouveau trade sur la periode : impossible de juger"]}]}, "forex": {"releves": 6, "dernier_releve": "2026-12-21", "suivis": 3, "candidats": [], "ecartes": 3, "exemples_ecartes": [{"nom": "Alex09", "raisons": ["aucun nouveau trade sur la periode : impossible de juger"]}, {"nom": "Helios777", "raisons": ["aucun nouveau trade sur la periode : impossible de juger"]}, {"nom": "LerisTCHO", "raisons": ["aucun nouveau trade sur la periode : impossible de juger"]}]}, "avertissement": "Variation du P&L publie par MoonX entre deux releves, en dollars, sans le capital engage : ce n'est pas un rendement et le passe ne garantit rien. MoonX ne montre pas leurs positions.", "regles_si_tu_copies": ["Un seul trader à la fois, choisi parmi les candidats, jamais sur le seul classement.", "Montant que tu acceptes de perdre en entier : au plus 20 % de ton capital réel.", "Arrêt de la copie si le trader perd 15 % de son P&L suivi, ou s'il sort de la liste des crédibles.", "Le copy trading compte dans le garde-fou : à -10 % sur 24 heures glissantes, tout s'arrête 24 h."]}, "evaluations": {"BTC": {"symbole": "BTC", "prix": 45212.57, "sens": "short", "verdict": "pas de setup", "conditions": {"tendance_1d": true, "aligne_4h": true, "pas_etire": false, "repli": true, "momentum": true, "force": true, "rsi_sain": true}, "obligatoires_ok": false, "bonus": 4, "plan": null, "notes": [], "evalue_le": "2026-12-21T15:28:15+00:00"}, "ETH": {"symbole": "ETH", "prix": 1482.34, "sens": "short", "verdict": "pas de setup", "conditions": {"tendance_1d": true, "aligne_4h": true, "pas_etire": false, "repli": true, "momentum": true, "force": true, "rsi_sain": true}, "obligatoires_ok": false, "bonus": 4, "plan": null, "notes": [], "evalue_le": "2026-12-21T15:28:15+00:00"}, "SOL": {"symbole": "SOL", "prix": 57.75, "sens": "short", "verdict": "setup valide", "conditions": {"tendance_1d": true, "aligne_4h": true, "pas_etire": true, "repli": true, "momentum": true, "force": true, "rsi_sain": true}, "obligatoires_ok": true, "bonus": 4, "plan": {"type": "au prix", "entree": 57.75, "stop": 59.725, "cible": 53.8, "ratio": 2.0}, "notes": [], "evalue_le": "2026-12-21T15:28:15+00:00"}, "XAUUSD": {"symbole": "XAUUSD", "prix": 3617.335, "sens": "short", "verdict": "a surveiller", "conditions": {"tendance_1d": true, "aligne_4h": true, "pas_etire": true, "repli": false, "momentum": true, "force": false, "rsi_sain": true}, "obligatoires_ok": true, "bonus": 2, "plan": {"type": "limite sur EMA 20 4h", "entree": 3661.62, "stop": 3704.24, "cible": 3576.38, "ratio": 2.0}, "notes": ["historique 1d trop court : tendance lue sur les EMA courtes, verdict plafonne a 'a surveiller'"], "evalue_le": "2026-12-21T15:28:15+00:00"}, "XAGUSD": {"symbole": "XAGUSD", "prix": 41.9935, "sens": "short", "verdict": "setup valide", "conditions": {"tendance_1d": true, "aligne_4h": true, "pas_etire": true, "repli": false, "momentum": true, "force": true, "rsi_sain": true}, "obligatoires_ok": true, "bonus": 3, "plan": {"type": "limite sur EMA 20 4h", "entree": 42.865, "stop": 43.746, "cible": 41.102, "ratio": 2.0}, "notes": [], "evalue_le": "2026-12-21T15:28:15+00:00"}, "NAS100": {"symbole": "NAS100", "prix": 27793, "sens": "long", "verdict": "pas de setup", "conditions": {"tendance_1d": true, "aligne_4h": true, "pas_etire": false, "repli": false, "momentum": true, "force": false, "rsi_sain": false}, "obligatoires_ok": false, "bonus": 1, "plan": null, "notes": ["historique 1d trop court : tendance lue sur les EMA courtes, verdict plafonne a 'a surveiller'", "ADX 1d indisponible"], "evalue_le": "2026-12-21T15:28:15+00:00"}, "SPX500": {"symbole": "SPX500", "prix": 7346.5, "sens": "long", "verdict": "pas de setup", "conditions": {"tendance_1d": true, "aligne_4h": true, "pas_etire": false, "repli": false, "momentum": true, "force": true, "rsi_sain": false}, "obligatoires_ok": false, "bonus": 2, "plan": null, "notes": ["historique 1d trop court : tendance lue sur les EMA courtes, verdict plafonne a 'a surveiller'"], "evalue_le": "2026-12-21T15:28:16+00:00"}, "EURUSD": {"symbole": "EURUSD", "prix": 1.0707849999999999, "sens": "short", "verdict": "a surveiller", "conditions": {"tendance_1d": true, "aligne_4h": true, "pas_etire": true, "repli": true, "momentum": false, "force": false, "rsi_sain": true}, "obligatoires_ok": true, "bonus": 2, "plan": {"type": "au prix", "entree": 1.07078, "stop": 1.07421, "cible": 1.06394, "ratio": 2.0}, "notes": ["historique 1d trop court : tendance lue sur les EMA courtes, verdict plafonne a 'a surveiller'", "ADX 1d indisponible"], "evalue_le": "2026-12-21T15:28:16+00:00"}, "USOIL": {"symbole": "USOIL", "prix": 81.81, "sens": "short", "verdict": "pas de setup", "conditions": {"tendance_1d": true, "aligne_4h": false, "pas_etire": true, "repli": false, "momentum": true, "force": true, "rsi_sain": true}, "obligatoires_ok": false, "bonus": 3, "plan": null, "notes": [], "evalue_le": "2026-12-21T15:28:16+00:00"}}, "genere": "2026-12-21T15:52:17+00:00"};
+const SRV = "MoonX MCP";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const fr = (x, d) => x == null || isNaN(x) ? "—" : Number(x).toLocaleString("fr-FR", {minimumFractionDigits: d, maximumFractionDigits: d});
+const dec = x => Math.abs(x) < 10 ? 4 : 2;
+const sgn = (x, d = 2) => (x >= 0 ? "+" : "") + fr(x, d);
+const hm = t => new Date(t).toLocaleTimeString("fr-FR", {hour: "2-digit", minute: "2-digit"});
+const live = {}, ind = {};
+const ST = D.strategie, CR = D.capital_reel, R = D.regles, G = D.garde_fou, CP = D.copie;
+let mcp = null;
+
+/* --- navigation --- */
+const vues = ["jour", "marches", "strategie", "journal", "equipe"];
+function montrer() {
+  const v = vues.includes(location.hash.slice(1)) ? location.hash.slice(1) : "jour";
+  for (const s of vues) $(s).classList.toggle("on", s === v);
+  for (const a of document.querySelectorAll("nav a")) a.classList.toggle("on", a.dataset.v === v);
+  document.querySelector("main").scrollTop = 0;
+  if (v === "equipe") $("fil").scrollTop = $("fil").scrollHeight;
+}
+addEventListener("hashchange", montrer);
+
+/* --- prix --- */
+const prixBrief = s => D.prix_journal[s]?.prix ?? D.signaux.find(x => x.symbole === s)?.prix ?? null;
+const prix = s => live[s]?.p ?? prixBrief(s);
+const [, mo, jo] = D.brief.date.split("-");
+$("dt").textContent = `Brief du ${D.brief.jour} ${jo}/${mo} · ${D.brief.heure}`;
+$("phrase").textContent = D.brief.phrase ? D.brief.phrase[0].toUpperCase() + D.brief.phrase.slice(1) : "Brief sans phrase du jour.";
+if (G?.pause_obligatoire) $("pause").innerHTML = `<div class="warn"><b>Pause obligatoire :</b> perte maximale sur 24 h atteinte (${esc(G.seuil_pause)}). Aucun trade réel jusqu'au ${esc((G.fin_pause || "").replace("T", " ").slice(0, 16))}.</div>`;
+
+/* --- strategie : meme logique que evaluer() dans scripts/strategie.py --- */
+function evaluer(sym, d1, d4) {
+  const S = ST.setup, g = (d, a, b) => d?.indicators?.[a]?.[b] ?? null;
+  const p = d4?.lastPrice ?? d1?.lastPrice;
+  const e20 = g(d1, "ema", "ema20"), e50 = g(d1, "ema", "ema50"), e200 = g(d1, "ema", "ema200");
+  const h20 = g(d4, "ema", "ema20"), h50 = g(d4, "ema", "ema50"), atr = g(d4, "atr", "value"), k4 = g(d4, "stochastic", "k");
+  const rsi4 = g(d4, "rsi", "value"), macd = g(d4, "macd", "trend"), adx = g(d1, "adx", "adx");
+  const notes = []; let partielle = false, sens = null;
+  if (p == null) return {symbole: sym, verdict: "donnée indisponible", sens: null, notes: ["prix absent"]};
+  if (e50 != null && e200 != null) sens = p > e200 && e50 > e200 ? "long" : p < e200 && e50 < e200 ? "short" : null;
+  else if (e50 != null && e20 != null) { partielle = true; sens = p > e20 && p > e50 ? "long" : p < e20 && p < e50 ? "short" : null; }
+  else if (e20 != null) { partielle = true; sens = p > e20 ? "long" : "short"; }
+  if (partielle) notes.push("historique 1d trop court : tendance lue sur les EMA courtes, verdict plafonné à « à surveiller »");
+  if (!sens) return {symbole: sym, prix: p, verdict: "pas de tendance", sens: null, conditions: {}, notes: [...notes, "tendance 1d sans direction nette : on ne trade pas"]};
+  const h = sens === "long";
+  const c = {
+    tendance_1d: true,
+    aligne_4h: h50 != null && (h ? p > h50 : p < h50),
+    pas_etire: k4 != null && (h ? k4 < 80 : k4 > 20),
+    repli: atr != null && h20 != null && Math.abs(p - h20) <= atr,
+    momentum: macd === (h ? "bullish" : "bearish"),
+    force: adx != null && adx >= 20,
+    rsi_sain: rsi4 != null && (h ? rsi4 >= 40 && rsi4 <= 65 : rsi4 >= 35 && rsi4 <= 60)
+  };
+  if (adx == null) notes.push("ADX 1d indisponible");
+  const oblig = S.conditions_obligatoires.every(x => c[x.id]);
+  const bonus = S.conditions_bonus.filter(x => c[x.id]).length;
+  const verdict = oblig && bonus >= S.bonus_minimum && !partielle ? "setup valide" : oblig ? "à surveiller" : "pas de setup";
+  let plan = null;
+  if (atr && verdict !== "pas de setup") {
+    let e = p;
+    if (!c.repli && h20 != null && (h ? h20 < p : h20 > p)) e = h20;
+    const s = h ? 1 : -1;
+    plan = {type: e === p ? "au prix" : "limite sur EMA 20 4h", entree: e, stop: e - s * S.stop_atr_4h * atr, cible: e + s * S.cible_atr_4h * atr, ratio: Math.round(S.cible_atr_4h / S.stop_atr_4h * 100) / 100};
+  }
+  return {symbole: sym, prix: p, sens, verdict, conditions: c, obligatoires_ok: oblig, bonus, plan, notes};
+}
+const NOM_C = Object.fromEntries([...ST.setup.conditions_obligatoires, ...ST.setup.conditions_bonus].map(x => [x.id, x]));
+const COURT = {tendance_1d: "Tendance 1d", aligne_4h: "4h aligné", pas_etire: "Pas étiré", repli: "Repli", momentum: "Momentum", force: "Force", rsi_sain: "RSI sain"};
+const OBL = new Set(ST.setup.conditions_obligatoires.map(x => x.id));
+function evalDe(s) {
+  if (ind[s]?.["1d"] && ind[s]?.["4h"]) return {...evaluer(s, ind[s]["1d"], ind[s]["4h"]), source: "direct"};
+  const e = D.evaluations?.[s]; return e ? {...e, source: "brief"} : null;
+}
+const clsV = v => v === "setup valide" ? "ok" : /surveiller/.test(v) ? "" : "gr";
+function chk(e) {
+  if (!e?.conditions || !Object.keys(e.conditions).length) return "";
+  return `<div class="chk">${Object.entries(COURT).map(([k, t]) => `<span class="${e.conditions[k] ? "y" : "n"}${OBL.has(k) ? " o" : ""}" title="${esc(NOM_C[k]?.texte)}">${e.conditions[k] ? "✓" : "✗"} ${t}</span>`).join("")}</div>`;
+}
+
+/* --- Aujourd'hui --- */
+function rIdees() {
+  const I = D.brief.idees;
+  if (!D.brief.idees_lisibles) { $("idees").innerHTML = `<div class="note">${esc(D.brief.decisions_brutes)}</div>`; return; }
+  if (!I.length) { $("idees").innerHTML = `<div class="note">Aucune idée chiffrée aujourd'hui.</div>`; return; }
+  $("idees").innerHTML = I.map((i, k) => {
+    const p = i.symbole ? prix(i.symbole) : null;
+    let now = "";
+    if (p != null && i.entree_n) {
+      const d = (p - i.entree_n) / i.entree_n * 100;
+      const stop = i.sens === "short" ? p >= i.stop_n : p <= i.stop_n, cib = i.sens === "short" ? p <= i.cible_n : p >= i.cible_n;
+      now = `Prix ${live[i.symbole] ? "actuel" : "du brief"} <b>${fr(p, dec(p))}</b> · ${sgn(d)} % de l'entrée`
+        + (stop ? ` · <b class="dn">stop loss dépassé, idée annulée</b>` : cib ? ` · <b class="up">take profit déjà atteint, trop tard</b>` : "");
+    }
+    return `<article class="card">
+      <div class="top"><b>${esc(i.nom)}</b><span class="pill${i.pret ? " ok" : ""}">${esc(i.verdict)}</span></div>
+      <div class="lv"><div><span>Entrée</span><b>${esc(i.entree)}</b></div><div><span>Stop loss</span><b>${esc(i.stop)}</b></div><div><span>Take profit</span><b>${esc(i.cible)}</b></div></div>
+      ${(() => { const t = i.symbole && i.entree_n && i.stop_n && i.cible_n ? taille({symbole: i.symbole, sens: i.sens, entree: i.entree_n, stop: i.stop_n, cible: i.cible_n}) : {erreur: "niveaux illisibles"};
+        return t.erreur ? `<div class="rk"><span class="p">Perte si stop loss<br><b>${esc(i.perte)}</b></span><span class="g">Gain si take profit<br><b>${esc(i.gain)}</b></span></div><div class="now">${now}${now ? " · " : ""}<span class="mut">quantité ${esc(i.quantite)} (brief, 100 €)</span></div>`
+        : `<div class="rk"><span class="p">Perte si stop loss<br><b>${fr(t.perte_si_stop_usdt, 2)} USDT</b></span><span class="g">Gain si take profit<br><b>${fr(t.gain_si_cible_usdt, 2)} USDT</b></span></div><div class="now">${now}${now ? " · " : ""}<span class="mut">quantité ${t.quantite} · notionnel ${fr(t.notionnel_usdt, 2)} USDT · levier min. ${fr(t.levier_minimum, 2)}x</span></div>`; })()}
+      ${i.attention.map(t => `<div class="warn">${esc(t)}</div>`).join("")}
+      <details><summary>Analyse et ordre pas à pas</summary>${i.analyse.map(t => `<p>${esc(t)}</p>`).join("")}${i.ordre ? `<p><b>L'ordre :</b> ${esc(i.ordre)}</p>` : ""}
+      <button class="sec" type="button" data-q="${k}">Demander au comité</button></details>
+    </article>`;
+  }).join("");
+}
+$("idees").addEventListener("click", e => {
+  const b = e.target.closest("[data-q]"); if (!b) return;
+  const i = D.brief.idees[+b.dataset.q];
+  choisirRole("comite"); location.hash = "equipe";
+  poser(`Mon idée « ${i.nom} » (entrée ${i.entree}, stop loss ${i.stop}, take profit ${i.cible}) tient-elle encore avec les prix actuels ?`);
+});
+$("notes").innerHTML = D.brief.notes.map(n => `<div class="note">${esc(n)}</div>`).join("");
+$("agenda").innerHTML = D.brief.agenda.length ? D.brief.agenda.map(a => `<li>${esc(a)}</li>`).join("") : "<li>Donnée indisponible.</li>";
+
+/* --- Marches --- */
+function rMarches() {
+  $("mk").innerHTML = D.instruments.map(({symbole: s, nom}) => {
+    const sig = D.signaux.find(x => x.symbole === s) || {}, e = evalDe(s);
+    const p = prix(s), p0 = prixBrief(s), ch = p != null && p0 ? (p - p0) / p0 * 100 : null;
+    const b = sig.biais || "—", cls = b.startsWith("hauss") ? "up" : b.startsWith("baiss") ? "dn" : "gr";
+    const n = sig.niveaux || {}, lo = n.support, hi = n.resistance;
+    let bar = "";
+    if (lo != null && hi != null && hi > lo && p != null) {
+      const x = Math.max(0, Math.min(100, (p - lo) / (hi - lo) * 100));
+      bar = `<div class="bar"><i style="left:calc(${x.toFixed(1)}% - 3px)"></i></div><div class="lab"><span>Support ${fr(lo, dec(lo))}</span><span>Résistance ${fr(hi, dec(hi))}</span></div>`;
+    }
+    const v = e ? `<span class="pill ${clsV(e.verdict)}">${esc(e.verdict)}${e.sens ? " · " + (e.sens === "long" ? "achat" : "vente") : ""}</span>` : "";
+    return `<div class="mk"><span><span class="n">${esc(s)}</span> <span class="mut">${esc(nom)}</span></span><span class="px">${fr(p, dec(p ?? 0))}</span>
+      <span><span class="pill ${cls}">${esc(b)}</span> ${v}</span><span class="ch ${ch > 0 ? "up" : ch < 0 ? "dn" : ""}">${ch == null ? "" : sgn(ch) + " %"}</span>${bar}</div>`;
+  }).join("");
+}
+
+/* --- Strategie --- */
+$("s-nom").textContent = "Stratégie : " + ST.nom;
+$("s-resume").textContent = ST.resume;
+$("s-regles").innerHTML = [...ST.setup.conditions_obligatoires.map(x => `<li><b>Obligatoire.</b> ${esc(x.texte)}</li>`),
+  ...ST.setup.conditions_bonus.map(x => `<li><b>Bonus.</b> ${esc(x.texte)}</li>`),
+  `<li>Setup valide : toutes les obligatoires et au moins ${ST.setup.bonus_minimum} bonus. Stop loss à ${fr(ST.setup.stop_atr_4h, 1)} fois le mouvement moyen d'une bougie 4h (ATR), take profit à ${fr(ST.setup.cible_atr_4h, 1)} fois. Entrée ${esc(ST.setup.entree)}.</li>`].join("");
+$("s-gestion").innerHTML = [...ST.gestion, ...ST.filtres].map(t => `<li>${esc(t)}</li>`).join("");
+function rSetups() {
+  const L = D.instruments.map(i => evalDe(i.symbole)).filter(Boolean);
+  const ordre = v => v === "setup valide" ? 0 : /surveiller/.test(v) ? 1 : v === "pas de setup" ? 2 : 3;
+  L.sort((a, b) => ordre(a.verdict) - ordre(b.verdict) || (b.bonus ?? 0) - (a.bonus ?? 0));
+  const n = Object.keys(ind).filter(s => ind[s]["1d"] && ind[s]["4h"]).length;
+  $("s-maj").textContent = n ? `en direct · ${n}/${D.instruments.length}` : L.length ? "calcul du brief" : "en attente";
+  $("setups").innerHTML = L.length ? L.map(e => `<div class="card"><div class="top"><b>${esc(e.symbole)}${e.sens ? ` <span class="mut">${e.sens === "long" ? "achat" : "vente"}</span>` : ""}</b><span class="pill ${clsV(e.verdict)}">${esc(e.verdict)}</span></div>
+    ${chk(e)}
+    ${e.plan ? `<div class="lv"><div><span>Entrée (${esc(e.plan.type)})</span><b>${fr(e.plan.entree, dec(e.plan.entree))}</b></div><div><span>Stop loss</span><b>${fr(e.plan.stop, dec(e.plan.stop))}</b></div><div><span>Take profit</span><b>${fr(e.plan.cible, dec(e.plan.cible))}</b></div></div>` : ""}
+    ${(e.notes || []).map(t => `<p class="mut">${esc(t)}</p>`).join("")}</div>`).join("")
+    : `<div class="note">Indicateurs pas encore chargés : ouvre la page dans Claude pour l'évaluation en direct.</div>`;
+}
+$("c-principe").textContent = ST.copie.principe;
+$("c-regles").innerHTML = ST.copie.regles_si_tu_copies.map(t => `<li>${esc(t)}</li>`).join("");
+$("c-avert").textContent = CP?.avertissement || "";
+if (CP) {
+  $("c-maj").textContent = `relevé du ${CP.futures?.dernier_releve ?? "—"}`;
+  const cand = [...(CP.futures?.candidats || []), ...(CP.forex?.candidats || [])];
+  const resume = ["futures", "forex"].map(t => `${t} : ${CP[t]?.suivis ?? 0} suivis, ${(CP[t]?.candidats || []).length} candidat(s), ${CP[t]?.ecartes ?? 0} écartés`).join(" · ");
+  $("copie").innerHTML = `<p class="mut">${esc(resume)}</p>` + (cand.length ? cand.map(c => `<div class="card"><div class="top"><b>${esc(c.nom)} <span class="mut">${esc(c.type)}</span></b><span class="pill up">à surveiller</span></div>
+      <div class="lv"><div><span>P&amp;L suivi</span><b class="${c.variation_pnl >= 0 ? "up" : "dn"}">${sgn(c.variation_pnl, 0)} $</b></div><div><span>Win rate</span><b>${fr(c.win_rate, 1)} %</b></div><div><span>Trades</span><b>${c.trades_debut} → ${c.trades_fin}</b></div></div>
+      <p class="mut">Crédible sur ${c.jours_credible} relevés depuis le ${esc(c.depuis)} · ${c.copieurs ?? "—"} copieurs${c.variation_pct == null ? "" : " · P&amp;L " + sgn(c.variation_pct, 1) + " % sur la période"}.</p></div>`).join("")
+    : `<div class="note">Aucun trader ne passe tous les filtres aujourd'hui. C'est une réponse normale : la plupart des stats du classement sont incohérentes ou figées.</div>`)
+    + `<details class="card"><summary>Pourquoi les autres sont écartés</summary>${["futures", "forex"].flatMap(t => (CP[t]?.exemples_ecartes || []).map(e => `<p><b>${esc(e.nom)}</b> (${t}) : ${esc(e.raisons.join(", "))}</p>`)).join("")}</details>`;
+} else $("copie").innerHTML = `<div class="note">Suivi du copy trading pas encore calculé.</div>`;
+
+/* --- Journal --- */
+function rJournal() {
+  $("eq").textContent = fr(D.equity, 2);
+  let tot = 0, ok = true;
+  $("pos").innerHTML = D.ouverts.length ? D.ouverts.map(t => {
+    const p = prix(t.symbole), dir = t.sens === "long" ? 1 : -1;
+    const pnl = p == null ? null : t.notionnel_usdt * (p - t.entree) / t.entree * dir;
+    if (pnl == null) ok = false; else tot += pnl;
+    const rm = p == null ? null : (p - t.entree) * dir / Math.abs(t.entree - t.stop);
+    return `<div class="card"><div class="top"><b>${esc(t.symbole)} ${t.sens === "long" ? "achat" : "vente"}</b><b class="f ${pnl > 0 ? "up" : pnl < 0 ? "dn" : ""}">${pnl == null ? "—" : sgn(pnl) + " USDT"}</b></div>
+      <div class="lv"><div><span>Entrée</span><b>${fr(t.entree, dec(t.entree))}</b></div><div><span>Stop loss</span><b>${fr(t.stop, dec(t.stop))}</b></div><div><span>Take profit</span><b>${fr(t.cible, dec(t.cible))}</b></div></div>
+      <div class="mut">Prix ${live[t.symbole] ? "actuel" : "du journal"} ${fr(p, dec(p ?? 0))}${rm == null ? "" : ` · ${sgn(rm)} R`} · risque ${fr(t.risque_usdt, 2)} USDT · ${esc(t.horizon)}</div>
+      ${rm != null && rm >= 1 ? `<div class="warn">Au-delà de +1R : selon la stratégie, le stop loss doit remonter au prix d'entrée (fait par le brief).</div>` : ""}
+      <details><summary>Pourquoi ce trade</summary><p>${esc(t.raison)}</p><p class="mut">Ouvert le ${esc((t.ouvert_le || "").slice(0, 10))}. Stop loss et take profit sont vérifiés par le brief quotidien, pas par cette page.</p></details></div>`;
+  }).join("") : `<div class="note">Aucune position fictive ouverte.</div>`;
+  $("lat").textContent = D.ouverts.length ? (ok ? sgn(tot) : "—") : "0,00";
+  $("lat").className = tot > 0 ? "up" : tot < 0 ? "dn" : "";
+  $("clo").innerHTML = D.fermes.length ? `<div class="list">${D.fermes.map(t => `<div class="mk"><span><span class="n">${esc(t.symbole)}</span> <span class="mut">${esc(t.sens)} · ${esc(t.motif_sortie)} · ${esc((t.ferme_le || "").slice(0, 10))}</span></span><span class="px ${t.pnl_usdt > 0 ? "up" : "dn"}">${fr(t.pnl_usdt, 2)}</span></div>`).join("")}</div>` : `<div class="note">Aucun trade fictif clôturé pour l'instant.</div>`;
+}
+function rReel(ov, n, quand) {
+  const ub = ov?.unifiedBalance, solde = ov ? (ub?.enabled ? ub.total : ov.forexWallet?.equity) : D.compte.solde_unifie_usdt;
+  $("reel").innerHTML = `<div class="kpi"><div><b>${fr(solde, 2)}</b><span>Solde (USDT)</span></div><div><b>${n ?? D.compte.positions_ouvertes ?? "—"}</b><span>Positions ouvertes</span></div></div>
+    <p class="mut">Source : ${ov ? "MoonX en direct" + (quand ? ", " + esc(quand) : "") : "journal du " + esc((D.compte.maj || "").slice(0, 10))}. Lecture seule : cette page ne peut ni passer d'ordre, ni copier, ni déposer.</p>`;
+}
+if (G) {
+  const seuil = parseFloat((G.seuil_pause.match(/~([\d.]+)/) || [])[1]), perte = G.pnl_periode_usdt < 0 ? -G.pnl_periode_usdt : 0;
+  $("garde").innerHTML = `<b>Garde-fou (${esc(G.periode)})</b><div class="gauge"><i style="width:${(seuil ? Math.min(100, perte / seuil * 100) : 0).toFixed(0)}%"></i></div><p class="mut">Perte sur 24 h ${fr(perte, 2)} USDT sur un seuil de pause de ${esc(G.seuil_pause)}. ${G.pause_obligatoire ? "Pause obligatoire." : "Pas de pause."}</p>`;
+} else $("garde").textContent = "Garde-fou : donnée indisponible.";
+
+/* --- taille : meme formule que journal.py taille --- */
+$("c-sym").innerHTML = (CR.symboles || []).map(s => `<option>${esc(s)}</option>`).join("");
+let budget = CR.montant;
+try { const b = parseFloat(localStorage.getItem("skx-budget")); if (b >= 20 && b <= 2000) budget = b; } catch {}
+function taille({symbole, sens, entree: e, stop: s, cible: c}) {
+  symbole = String(symbole || "").toUpperCase();
+  if (!(CR.symboles || []).includes(symbole)) return {erreur: `${symbole} n'est pas dans tes marchés réels (${CR.symboles.join(", ")}).`};
+  if (![e, s, c].every(x => typeof x === "number" && isFinite(x) && x > 0)) return {erreur: "Entrée, stop loss et take profit doivent être des nombres positifs."};
+  if (sens !== "long" && sens !== "short") return {erreur: "Sens : long ou short."};
+  if (sens === "long" && !(s < e && e < c)) return {erreur: "Achat : il faut stop loss < entrée < take profit."};
+  if (sens === "short" && !(c < e && e < s)) return {erreur: "Vente : il faut take profit < entrée < stop loss."};
+  const rr = Math.round(Math.abs(c - e) / Math.abs(e - s) * 100) / 100;
+  if (rr < R.rr_minimum) return {erreur: `Ratio gain/risque ${rr.toFixed(2)} sous le minimum ${R.rr_minimum} : pas de trade.`};
+  if (G?.pause_obligatoire) return {erreur: "Garde-fou atteint : pause obligatoire pendant 24 h, aucune taille."};
+  const taux = CR.devise === "EUR" ? prix("EURUSD") : 1;
+  if (!taux) return {erreur: "Taux EURUSD indisponible."};
+  const capital = budget * taux, risque = budget * CR.risque_par_trade_pct / 100 * taux;
+  const notionnel = risque / (Math.abs(e - s) / e), frais = notionnel * R.frais_pct / 100, r2 = x => Math.round(x * 100) / 100;
+  const av = ["Vérifie la taille minimale d'ordre MoonX : si elle impose plus de risque que prévu, ne prends pas le trade.", "Pose le stop loss et le take profit dès l'ouverture."];
+  if (frais / risque > 0.25) av.push(`Frais estimés = ${Math.round(frais / risque * 100)} % du risque : stop loss trop serré pour ce petit capital.`);
+  return {symbole, sens, ratio: rr, risque_max_usdt: r2(risque), quantite: Math.round(notionnel / e * 1e8) / 1e8, notionnel_usdt: r2(notionnel),
+    budget_eur: budget, levier_minimum: r2(notionnel / capital), perte_si_stop_usdt: r2(risque + frais), gain_si_cible_usdt: r2(risque * rr - frais),
+    taux_eurusd: taux, source_taux: live.EURUSD ? "MoonX en direct" : "journal", avertissements: av};
+}
+const num = v => parseFloat(String(v).replace(/\s/g, "").replace(",", "."));
+$("calc").addEventListener("submit", e => {
+  e.preventDefault();
+  const r = taille({symbole: $("c-sym").value, sens: $("c-sens").value, entree: num($("c-e").value), stop: num($("c-s").value), cible: num($("c-c").value)});
+  $("c-res").innerHTML = r.erreur ? `<div class="warn">${esc(r.erreur)}</div>`
+    : `<div class="rk"><span class="p">Perte si stop loss<br><b>${fr(r.perte_si_stop_usdt, 2)} USDT</b></span><span class="g">Gain si take profit<br><b>${fr(r.gain_si_cible_usdt, 2)} USDT</b></span></div>
+       <p class="now">Quantité <b>${r.quantite}</b> · notionnel ${fr(r.notionnel_usdt, 2)} USDT · levier minimum ${fr(r.levier_minimum, 2)}x · ratio ${fr(r.ratio, 2)}</p>${r.avertissements.map(t => `<div class="warn">${esc(t)}</div>`).join("")}`;
+});
+
+/* --- barre de budget --- */
+const PRESETS = [50, 100, 250, 500, 1000];
+$("bud-p").innerHTML = PRESETS.map(v => `<button type="button" data-b="${v}">${v} €</button>`).join("");
+function majBudget(v, garder = true) {
+  budget = Math.max(20, Math.min(2000, Math.round(v / 10) * 10));
+  $("bud-r").value = budget; $("bud-v").textContent = `${fr(budget, 0)} €`;
+  const risque = budget * CR.risque_par_trade_pct / 100, pause = budget * CR.perte_max_pct / 100;
+  $("bud-i").textContent = `Risque par trade : ${fr(risque, 2)} € (${fr(CR.risque_par_trade_pct, 0)} %). Pause de 24 h si tu perds en 24 h ${fr(pause, 2)} €. Tailles recalculées ci-dessous ; le brief et le garde-fou suivi restent sur ${fr(CR.montant, 0)} €.`;
+  $("t-idees").textContent = `Idées pour tes ${fr(budget, 0)} €`;
+  $("t-calc").textContent = `${fr(risque, 2)} € de risque`;
+  for (const b of $("bud-p").children) b.setAttribute("aria-pressed", String(+b.dataset.b === budget));
+  if (garder) try { localStorage.setItem("skx-budget", budget); } catch {}
+  rIdees();
+}
+$("bud-r").addEventListener("input", e => majBudget(+e.target.value));
+$("bud-p").addEventListener("click", e => { const b = e.target.closest("[data-b]"); if (b) majBudget(+b.dataset.b); });
+
+/* --- Equipe d'agents --- */
+async function lire(outil, entree) {
+  if (!mcp) throw new Error("MoonX indisponible dans cette vue");
+  return (await mcp.callTool(SRV, outil, entree, {cache: {staleTime: 20000, gcTime: 300000}})).payload;
+}
+const court = o => { const s = JSON.stringify(o); return s.length > 6000 ? s.slice(0, 6000) + "…(tronqué)" : o; };
+const SYM = {type: "string", description: "Symbole MoonX : BTC, ETH, SOL, XAUUSD, XAGUSD, NAS100, SPX500, EURUSD, USOIL"};
+const T = {
+  prix: {name: "prix", description: "Prix actuel d'un instrument sur MoonX.", inputSchema: {type: "object", properties: {symbole: SYM}, required: ["symbole"]},
+    execute: async ({symbole}) => { const p = await lire("get_price", {symbol: symbole}); if (p?.price) majPrix(String(symbole).toUpperCase(), p.price); return p; }},
+  indicateurs: {name: "indicateurs", description: "RSI, MACD, EMA/SMA 20/50/200, Bollinger, stochastique, ATR, ADX sur la dernière bougie clôturée.",
+    inputSchema: {type: "object", properties: {symbole: SYM, intervalle: {type: "string", enum: ["1h", "4h", "1d"]}}, required: ["symbole", "intervalle"]},
+    execute: async ({symbole, intervalle}) => { const r = await lire("get_technical_indicators", {symbol: symbole, interval: intervalle}); if (r) delete r.note; return court(r); }},
+  bougies: {name: "bougies", description: "Dernières bougies [date, ouverture, haut, bas, clôture], au plus 60.",
+    inputSchema: {type: "object", properties: {symbole: SYM, intervalle: {type: "string", enum: ["1h", "4h", "1d"]}, nombre: {type: "integer", minimum: 1, maximum: 60}}, required: ["symbole", "intervalle"]},
+    execute: async ({symbole, intervalle, nombre}) => ((await lire("get_candles", {symbol: symbole, interval: intervalle, limit: Math.min(60, nombre || 30)}))?.candles || []).map(c => [new Date(c.time).toISOString().slice(0, 16), c.open, c.high, c.low, c.close])},
+  setup: {name: "setup", description: "Applique la stratégie Tendance et repli à un instrument (indicateurs 1d et 4h MoonX lus maintenant) : verdict, conditions remplies, plan entrée/stop/cible.",
+    inputSchema: {type: "object", properties: {symbole: SYM}, required: ["symbole"]},
+    execute: async ({symbole}) => { const s = String(symbole).toUpperCase(); const [d1, d4] = await Promise.all([lire("get_technical_indicators", {symbol: s, interval: "1d"}), lire("get_technical_indicators", {symbol: s, interval: "4h"})]); ind[s] = {"1d": d1, "4h": d4}; rendre(); return evaluer(s, d1, d4); }},
+  compte_reel: {name: "compte_reel", description: "Solde et positions réelles MoonX (lecture seule).", inputSchema: {type: "object", properties: {}},
+    execute: async () => ({apercu: await lire("get_account_overview", null), futures: await lire("list_futures_positions", null), forex: await lire("list_forex_positions", null)})},
+  taille: {name: "taille", description: "Taille indicative pour 1 % de risque sur le budget choisi dans l'app. Refuse si le ratio est sous le minimum.",
+    inputSchema: {type: "object", properties: {symbole: SYM, sens: {type: "string", enum: ["long", "short"]}, entree: {type: "number"}, stop: {type: "number"}, cible: {type: "number"}}, required: ["symbole", "sens", "entree", "stop", "cible"]},
+    execute: async x => taille(x)}
+};
+const REGLES = () => `Budget choisi par l'utilisateur dans l'app : ${budget} € (l'outil taille l'utilise).
+Règles absolues :
+1. Tu ne passes jamais d'ordre et ne lances jamais de copie de trader : tu n'as aucun outil pour ça. Si on te le demande, explique la démarche pour que l'utilisateur la fasse lui-même dans l'app MoonX.
+2. Les décisions lui appartiennent. Jamais de gain promis ; le risque toujours avant le gain potentiel. Aucune stratégie, aucun trader copié ne garantit un bénéfice : dis-le si on te le demande.
+3. Jamais de conseil de dépôt ni d'augmentation du levier.
+4. Aucun chiffre inventé : chaque prix ou indicateur vient d'un outil appelé maintenant, ou du brief (daté). Sinon : « donnée indisponible ».
+5. Aucun calcul de taille, de perte ou de gain de tête : outil taille ; un refus est final.
+Réponds en français, tutoie, sois direct et court (8 lignes au plus) : il te lit sur son téléphone.`;
+const ctx = () => JSON.stringify({date_brief: D.brief.date, maintenant: new Date().toLocaleString("fr-FR", {dateStyle: "full", timeStyle: "short"}),
+  signaux_du_brief: D.signaux, positions_fictives: D.ouverts, equity_fictive_usdt: D.equity, capital_reel: CR, garde_fou: G,
+  prix_en_direct: Object.fromEntries(Object.entries(live).map(([k, v]) => [k, v.p]))});
+const ROLES = {
+  comite: {nom: "Comité", av: "c", ini: "CO", info: "L'analyste technique et le veilleur news répondent, puis le stratège tranche.",
+    sugg: ["Faut-il prendre une position aujourd'hui ?", "Fais le point sur le BTC", "Quel est le plan de la semaine ?"]},
+  technique: {nom: "Analyste technique", av: "t", ini: "AT", info: "Lit les prix, indicateurs et bougies MoonX et applique la stratégie.", outils: ["prix", "indicateurs", "bougies", "setup"],
+    sugg: ["Le BTC est-il en setup ?", "Analyse l'or en 4h", "Quel marché est le plus proche d'un setup ?"],
+    sys: () => `Tu es l'analyste technique de l'équipe Strikapital X. Tu lis la tendance 1d puis 4h (prix contre EMA 20/50/200), le momentum (RSI, MACD, stochastique), la volatilité (ATR) et les niveaux (Bollinger, plus hauts et plus bas). Pour dire si un marché est tradable, utilise toujours l'outil setup : son verdict fait foi.\nStratégie : ${JSON.stringify(ST.setup)}\n${REGLES()}\nDonnées : ${ctx()}`},
+  news: {nom: "Veilleur news", av: "n", ini: "VN", info: "Résume les news et l'agenda du dernier brief. Pas d'accès à internet depuis le téléphone.", outils: [],
+    sugg: ["Quels événements à risque cette semaine ?", "Qu'est-ce qui a fait bouger les marchés ?", "Quand ne pas trader ?"],
+    sys: () => `Tu es le veilleur news de l'équipe Strikapital X. Tu n'as pas accès à internet : tes seules sources sont les news et l'agenda du brief du ${D.brief.date}, que tu cites avec leur date et leur source. Si on te demande une actualité plus récente, dis que tu ne l'as pas et qu'elle viendra dans le prochain brief. Signale les fenêtres sans nouveau trade (12 h avant un événement majeur).\n${REGLES()}\nBrief du ${D.brief.date} :\n${D.brief.texte}`},
+  marches: {nom: "Marchés financiers", av: "m", ini: "MF", info: "Analyse la bourse US, l'or, l'argent, l'euro-dollar et le pétrole, et donne des signaux d'entrée chiffrés. Tu décides et tu exécutes seul dans MoonX.", outils: ["prix", "indicateurs", "bougies", "setup", "taille"],
+    symboles: ["NAS100", "SPX500", "XAUUSD", "XAGUSD", "EURUSD", "USOIL"],
+    sugg: ["Donne-moi les signaux d'entrée du jour", "Y a-t-il un signal sur l'or ?", "Comment va la bourse US ?"],
+    sys: () => `Tu es l'analyste marchés financiers de l'équipe Strikapital X. Ton terrain : la bourse US (NAS100 = Nasdaq 100, les valeurs tech ; SPX500 = S&P 500, les 500 plus grandes entreprises US), l'or (XAUUSD), l'argent (XAGUSD), l'euro-dollar (EURUSD) et le pétrole WTI (USOIL). Pas la crypto : pour elle, renvoie vers l'analyste technique.
+Ce que tu apportes :
+- les liens entre ces marchés (dollar plus fort : or et euro-dollar en général sous pression ; taux d'intérêt plus hauts : bourse et or freinés ; tensions au Moyen-Orient : pétrole soutenu), présentés comme des tendances habituelles, jamais comme des certitudes ;
+- les horaires : ces marchés ferment le week-end ; la bourse US vit surtout de 15 h 30 à 22 h (heure de Paris). Regarde la date de la dernière bougie : si elle est ancienne, dis que le marché est fermé et que le prix est celui de la clôture ;
+- la lecture MoonX : tendance 1d puis 4h, force du mouvement (RSI), élan (MACD), mouvement moyen d'une bougie (ATR). Pour dire si un marché est tradable, utilise toujours l'outil setup : son verdict fait foi.
+Signaux d'entrée : quand on te demande des signaux, appelle setup sur chaque marché concerné (les 6 si la question est générale), puis classe-les du plus solide au moins solide :
+- « signal d'entrée » seulement si setup dit « setup valide » ET le marché est ouvert ET les filtres de la stratégie ci-dessous le permettent maintenant (heures d'entrée, événements à venir, une position par groupe) ; « à surveiller » si setup dit « à surveiller » ou si une de ces conditions manque (dis laquelle) ; sinon « pas de signal ».
+- pour chaque signal ou marché à surveiller : sens (achat (long) ou vente (short)), prix d'entrée, stop loss, take profit, tous repris du plan de setup sans les modifier, puis l'outil taille sur ces niveaux. Donne d'abord la perte si stop loss, puis le gain si take profit, la quantité et le levier minimum. Si taille refuse (marché hors de ses marchés réels, ratio trop faible, pause), écris le refus tel quel : le signal reste pour information.
+- termine par l'ordre pas à pas dans MoonX (ordre au prix ou ordre limite, où poser le stop loss et le take profit dès l'ouverture), en rappelant qu'il le passe lui-même.
+- « aucun signal aujourd'hui » est une réponse normale et fréquente : dis-le franchement.
+- pour une liste de signaux, tu peux aller jusqu'à 15 lignes ; les marchés sans signal tiennent en une ligne chacun.
+Filtres de la stratégie : ${JSON.stringify(ST.filtres)}
+Explique chaque mot technique la première fois (stop loss, take profit, RSI, ATR...). Pour l'actualité, tes seules sources sont les news et l'agenda du brief du ${D.brief.date}, avec leur date ; rien de plus récent.
+${REGLES()}
+Données : ${ctx()}
+Brief du ${D.brief.date} :
+${D.brief.texte}`},
+  stratege: {nom: "Stratège", av: "s", ini: "ST", info: "Applique la stratégie, la gestion du risque et le suivi du copy trading.", outils: ["setup", "taille", "prix", "compte_reel"],
+    sugg: ["Quels trades la stratégie autorise ?", "Qui suivre en copy trading ?", "Ma position BTC fictive : je fais quoi ?"],
+    sys: () => `Tu es le stratège de l'équipe Strikapital X. Tu appliques strictement la stratégie et la gestion du risque ci-dessous, tu utilises l'outil setup pour chaque marché évoqué et l'outil taille pour toute taille. Copy trading : tu présentes les faits du suivi (candidats, écartés, raisons) et les règles « si tu copies », tu ne recommandes jamais de lancer une copie.\nStratégie : ${JSON.stringify(ST)}\nSuivi copy trading : ${JSON.stringify(CP)}\n${REGLES()}\nDonnées : ${ctx()}\nDécisions du brief : ${JSON.stringify({idees: D.brief.idees.map(({analyse, ...r}) => r), nouveaux: D.brief.nouveaux, geres: D.brief.geres})}`}
+};
+let role = "comite", occupe = false, sample = null;
+const histo = {technique: [], news: [], marches: [], stratege: [], comite: []};
+$("roles").innerHTML = Object.entries(ROLES).map(([k, r]) => `<button type="button" data-r="${k}" aria-pressed="false"><span class="av ${r.av}">${r.ini}</span>${esc(r.nom)}</button>`).join("");
+$("roles").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) choisirRole(b.dataset.r); });
+function choisirRole(k) {
+  role = k;
+  for (const b of $("roles").children) b.setAttribute("aria-pressed", String(b.dataset.r === k));
+  $("role-info").textContent = ROLES[k].info;
+  $("sugg").innerHTML = ROLES[k].sugg.map(s => `<button type="button">${esc(s)}</button>`).join("");
+  try { localStorage.setItem("skx-role", k); } catch {}
+}
+$("sugg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) poser(b.textContent); });
+function remplir(d, txt) {
+  for (const n of [...d.childNodes]) if (!n.classList?.contains("who")) n.remove();
+  String(txt).split(/(\*\*[^*]+\*\*)/).forEach(p => {
+    if (/^\*\*[^*]+\*\*$/.test(p)) { const b = document.createElement("b"); b.textContent = p.slice(2, -2); d.appendChild(b); }
+    else d.appendChild(document.createTextNode(p));
+  });
+}
+function bulle(cls, txt, r) {
+  const d = document.createElement("div"); d.className = "msg " + cls;
+  if (r) { const w = document.createElement("div"); w.className = "who"; w.innerHTML = `<span class="av ${ROLES[r].av}">${ROLES[r].ini}</span>${esc(ROLES[r].nom)}`; d.appendChild(w); }
+  if (txt) remplir(d, txt);
+  $("fil").appendChild(d); $("fil").scrollTop = $("fil").scrollHeight; return d;
+}
+const NOMS = {prix: "prix", indicateurs: "indicateurs", bougies: "bougies", setup: "stratégie", compte_reel: "compte", taille: "taille"};
+async function agent(r, question, h, extra) {
+  const A = ROLES[r], d = bulle("ia", "…", r);
+  const restreint = t => A.symboles && t.inputSchema.properties.symbole
+    ? {...t.inputSchema, properties: {...t.inputSchema.properties, symbole: {type: "string", enum: A.symboles, description: "Symbole MoonX : " + A.symboles.join(", ")}}} : t.inputSchema;
+  const outils = A.outils.map(n => ({...T[n], inputSchema: restreint(T[n]), execute: async x => {
+    if (A.symboles && x?.symbole && !A.symboles.includes(String(x.symbole).toUpperCase())) return {erreur: `${x.symbole} n'est pas suivi par cet agent (${A.symboles.join(", ")}).`};
+    bulle("sys", `${A.nom} · MoonX ${NOMS[n]}${x?.symbole ? " " + x.symbole : ""}`); return T[n].execute(x); }}));
+  const intro = A.sys() + (extra ? "\n\n" + extra : "");
+  const msgs = h.length ? [{role: "user", content: intro + "\n\nQuestion : " + h[0].content}, ...h.slice(1), {role: "user", content: question}]
+    : [{role: "user", content: intro + "\n\nQuestion : " + question}];
+  const res = await sample(msgs, {...(outils.length ? {tools: outils} : {}), cache: false, onText: ({text}) => { remplir(d, text); $("fil").scrollTop = $("fil").scrollHeight; }});
+  remplir(d, res.text + (res.truncated ? "\n(réponse coupée)" : ""));
+  $("fil").appendChild(d);
+  return res.text;
+}
+async function poser(q) {
+  q = q.trim(); if (!q || occupe) return;
+  if (!sample) { bulle("sys", "L'équipe n'est pas disponible dans cette vue : ouvre la page dans Claude, connecté à ton compte."); return; }
+  occupe = true; $("go").disabled = true; $("q").value = ""; try { localStorage.removeItem("skx-q"); } catch {}
+  bulle("moi", q);
+  const h = histo[role];
+  try {
+    if (role === "comite") {
+      const [t, n] = await Promise.all([agent("technique", q, []), agent("news", q, [])]);
+      await agent("stratege", q, [], `Rapport de l'analyste technique :\n${t}\n\nRapport du veilleur news :\n${n}\n\nTranche : décision proposée (ou « rien aujourd'hui »), pourquoi, et le risque.`);
+    } else {
+      const t = await agent(role, q, h);
+      h.push({role: "user", content: q}, {role: "assistant", content: t});
+      if (h.length > 12) h.splice(1, 2);
+    }
+  } catch (e) {
+    bulle("sys", e?.code === "rate_limited" ? "Trop de questions d'un coup : attends un peu et réessaie." : e?.code === "not_granted" ? "L'équipe n'a pas été autorisée pour cette page." : "Réponse impossible pour l'instant" + (e?.text ? " : " + e.text : "."));
+  } finally { occupe = false; $("go").disabled = false; $("fil").scrollTop = $("fil").scrollHeight; }
+}
+$("ask").addEventListener("submit", e => { e.preventDefault(); poser($("q").value); });
+$("q").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !matchMedia("(pointer:coarse)").matches) { e.preventDefault(); poser($("q").value); } });
+$("q").addEventListener("input", () => { try { localStorage.setItem("skx-q", $("q").value); } catch {} });
+let r0 = "comite";
+try { $("q").value = localStorage.getItem("skx-q") || ""; const r = localStorage.getItem("skx-role"); if (ROLES[r]) r0 = r; } catch {}
+choisirRole(r0);
+bulle("ia", "Choisis un agent en haut, ou laisse le comité : l'analyste technique et le veilleur news répondent, puis le stratège tranche. Tout est en lecture seule.");
+
+/* --- donnees en direct --- */
+let tR = 0;
+function rendre() { clearTimeout(tR); tR = setTimeout(() => { rIdees(); rMarches(); rSetups(); rJournal(); statut(); }, 150); }
+function majPrix(s, p) { live[s] = {p: Number(p), t: Date.now()}; rendre(); verifierAlertes(); }
+
+/* --- notifications (app de bureau installee) --- */
+let dk = null, notifOk = false;
+function lireVus() { try { return JSON.parse(localStorage.getItem("skx-notif") || "{}"); } catch { return {}; } }
+function notifier(cle, texte) {
+  if (!notifOk || !dk?.notification) return;
+  const vus = lireVus(); if (vus[cle]) return;
+  vus[cle] = Date.now(); try { localStorage.setItem("skx-notif", JSON.stringify(vus)); } catch {}
+  dk.notification.show({body: texte.slice(0, 300)}).catch(() => {});
+}
+function verifierAlertes() {
+  if (!notifOk || !D.brief.idees_lisibles) return;
+  for (const i of D.brief.idees) {
+    if (!i.symbole || !i.entree_n || !i.stop_n || !i.cible_n) continue;
+    const l = live[String(i.symbole).toUpperCase()] || live[i.symbole]; if (!l) continue;
+    const p = l.p, sh = i.sens === "short", base = `${D.brief.date}|${i.symbole}|${i.sens}|${i.entree_n}`, px = fr(p, dec(p));
+    if (sh ? p >= i.stop_n : p <= i.stop_n) notifier(base + "|stop", `${i.nom} : stop loss ${i.stop} dépassé (prix ${px}). L'idée est annulée.`);
+    else if (sh ? p <= i.cible_n : p >= i.cible_n) notifier(base + "|cible", `${i.nom} : take profit ${i.cible} atteint (prix ${px}).`);
+    else if (sh ? p >= i.entree_n : p <= i.entree_n) notifier(base + "|entree", `${i.nom} : prix d'entrée ${i.entree} atteint (prix ${px}). Stop loss ${i.stop}, take profit ${i.cible}. Tu décides et tu passes l'ordre toi-même dans MoonX.`);
+  }
+}
+function iconeApp() {
+  const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+  g.fillStyle = "#7be26a"; g.beginPath(); g.arc(128, 128, 128, 0, 2 * Math.PI); g.fill();
+  g.strokeStyle = "#0b0b0b"; g.lineWidth = 32; g.lineCap = "round";
+  g.beginPath(); g.moveTo(80, 72); g.lineTo(176, 184); g.moveTo(176, 72); g.lineTo(80, 184); g.stroke();
+  return c.toDataURL("image/png");
+}
+async function brancherBureau() {
+  try { dk = await claude.use("desktop"); } catch { dk = null; }
+  const box = $("notif");
+  const ligne = (t, b) => { box.innerHTML = `<div class="note">${t}${b ? ` <button class="sec" type="button" id="notif-b">${b}</button>` : ""}</div>`; return $("notif-b"); };
+  if (!dk) { ligne("Notifications : sur ton téléphone, tu les reçois par Telegram."); return; }
+  if (!dk.notification) {
+    const st = await dk.install?.state().catch(() => "unavailable");
+    const ouvrir = st === "installed" && dk.install.open;
+    if (st === "available" || ouvrir) {
+      ligne("Pour recevoir des notifications sur ton PC (prix d'entrée, stop loss, take profit), installe l'app et garde-la ouverte.", ouvrir ? "Ouvrir l'app" : "Installer l'app")
+        .onclick = () => dk.install[ouvrir ? "open" : "request"]().catch(() => {});
+    } else ligne("Notifications : sur ton téléphone, tu les reçois par Telegram. Sur ton PC, installe cette page comme app depuis l'app Claude.");
+    return;
+  }
+  dk.app?.dock?.setIcon(iconeApp()).catch(() => {});
+  const maj = async () => {
+    const s = await dk.permissions.state("notifications").catch(() => "unavailable");
+    notifOk = s === "granted";
+    if (notifOk) { ligne("Notifications actives : tu es prévenu quand un prix d'entrée, un stop loss ou un take profit des idées du jour est atteint. Garde l'app ouverte (réduite, ça suffit)."); verifierAlertes(); }
+    else if (s === "prompt") ligne("Active les notifications pour être prévenu quand un prix d'entrée, un stop loss ou un take profit est atteint.", "Activer").onclick = () => dk.permissions.request(["notifications"]).then(maj, maj);
+    else if (s === "denied") ligne("Les notifications sont refusées pour cette app.", "Réglages").onclick = () => dk.permissions.manage().then(maj, maj);
+    else ligne("Notifications indisponibles sur ce PC pour l'instant.");
+  };
+  maj();
+}
+let erreurLive = "";
+function statut(x) {
+  const n = Object.keys(live).length;
+  $("live").classList.toggle("on", n > 0);
+  $("live-t").textContent = x || (n ? `MoonX en direct · ${n}/${D.instruments.length} marchés · ${hm(Math.max(...Object.values(live).map(v => v.t)))}` : erreurLive || "Prix du brief, connexion à MoonX…");
+}
+const MSG = {needs_reauth: "MoonX doit être reconnecté (claude.ai, Réglages, Connecteurs).", server_not_connected: "MoonX n'est pas connecté à ton compte Claude.",
+  not_in_manifest: "MoonX n'est pas autorisé pour cette page.", approval_required: "MoonX attend ton autorisation.", blocked_by_policy: "Lecture MoonX indisponible ici."};
+const DENI = Object.keys(MSG);
+async function brancher() {
+  try { mcp = await claude.use("mcp"); } catch { mcp = null; }
+  if (!mcp) { statut("Prix du brief : MoonX en direct indisponible dans cette vue."); return; }
+  for (const {symbole: s} of D.instruments) {
+    mcp.watchTool(SRV, "get_price", {symbol: s}, ev => {
+      if (ev.type === "data") { const p = ev.result?.payload?.price; if (p != null) majPrix(s, p); }
+      else if (DENI.includes(ev.error?.code)) { delete live[s]; erreurLive = MSG[ev.error.code] + " Prix du brief affichés."; statut(); }
+    }, {refetchInterval: 60000, cache: {staleTime: 30000, gcTime: 600000}});
+    for (const tf of ["1d", "4h"]) mcp.watchTool(SRV, "get_technical_indicators", {symbol: s, interval: tf}, ev => {
+      if (ev.type === "data" && ev.result?.payload?.indicators) { (ind[s] ??= {})[tf] = ev.result.payload; rendre(); }
+      else if (ev.type === "error" && DENI.includes(ev.error?.code)) { if (ind[s]) delete ind[s][tf]; rendre(); }
+    }, {refetchInterval: 900000, cache: {staleTime: 600000, gcTime: 3600000}});
+  }
+  const r = {ov: null, f: null, x: null, t: ""};
+  const surv = (outil, cle) => mcp.watchTool(SRV, outil, null, ev => {
+    if (ev.type !== "data") return;
+    const p = ev.result?.payload; r[cle] = cle === "ov" ? p : (Array.isArray(p) ? p : []);
+    if (ev.result?.cache?.storedAt) r.t = "mis à jour à " + hm(ev.result.cache.storedAt);
+    rReel(r.ov, r.f && r.x ? r.f.length + r.x.length : null, r.t);
+  }, {refetchInterval: 300000, cache: {staleTime: 60000, gcTime: 600000}});
+  surv("get_account_overview", "ov"); surv("list_futures_positions", "f"); surv("list_forex_positions", "x");
+}
+
+/* --- demarrage --- */
+majBudget(budget, false); rMarches(); rSetups(); rJournal(); rReel(null, null, ""); montrer();
+if (window.claude?.use) {
+  brancher();
+  brancherBureau();
+  claude.use("sample").then(s => { sample = s; if (!s) bulle("sys", "L'équipe n'est pas disponible dans cette vue."); }).catch(() => {});
+} else statut("Prix du brief : ouvre la page dans Claude pour le direct et l'équipe.");
+}
+</script>
+</body>
+</html>

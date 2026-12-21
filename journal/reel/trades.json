@@ -1,0 +1,32 @@
+{
+  "futures": [
+    {
+      "_id": "6b25298bf81a84231d57a3ad",
+      "memberId": "ahoglenden@gmail.com",
+      "tokenAddress": "BTC",
+      "symbol": "BTC",
+      "side": "short",
+      "size": 0.007251093427509201,
+      "entryPrice": 44476.05085,
+      "leverage": 25,
+      "margin": 12.9,
+      "marginMode": "cross",
+      "orderType": "market",
+      "status": "closed",
+      "createdAt": "2026-12-18T12:39:39.430Z",
+      "updatedAt": "2026-12-18T21:55:01.622Z",
+      "maintenanceMarginRateAtOpen": 0.005,
+      "mode": "futures",
+      "__v": 0,
+      "profitMilestonesFired": [
+        10,
+        25
+      ],
+      "closedAt": "2026-12-18T21:55:01.622Z",
+      "exitPrice": 46088.3,
+      "pnl": -11.690569215072319
+    }
+  ],
+  "forex": [],
+  "maj": "2026-12-21T15:26:04+00:00"
+}

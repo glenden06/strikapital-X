@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-21",
+  "jour": "lundi",
+  "enregistre_le": "2026-12-21T15:27:03+00:00",
+  "evenements": [
+    {
+      "heure": "02:15",
+      "titre": "Chine : taux de pret de reference LPR (decembre), 01:15 UTC",
+      "importance": "moyen",
+      "marches": [
+        "BTC",
+        "XAUUSD",
+        "NAS100"
+      ],
+      "source": "ThriveInMarkets https://thriveinmarkets.com/calendar/2026-12-21/ ; Newsquawk Week in Focus 21-24 dec 2026"
+    },
+    {
+      "heure": "12:30",
+      "titre": "BCE : conference de Philip Lane (Dublin), 12:30 CET",
+      "importance": "moyen",
+      "marches": [
+        "EURUSD",
+        "XAUUSD"
+      ],
+      "source": "BCE calendrier hebdo https://www.ecb.europa.eu/press/calendars/weekly/html/index.en.html ; Newsquawk Weekly Economic Release 21-25 dec 2026"
+    },
+    {
+      "heure": "16:00",
+      "titre": "Zone euro : confiance des consommateurs flash (decembre), 15:00 UTC",
+      "importance": "moyen",
+      "marches": [
+        "EURUSD"
+      ],
+      "source": "ThriveInMarkets https://thriveinmarkets.com/calendar/2026-12-21/ ; Newsquawk Week in Focus 21-24 dec 2026"
+    }
+  ]
+}

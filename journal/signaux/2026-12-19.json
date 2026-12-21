@@ -1,0 +1,11 @@
+[
+  {"symbole": "BTC", "biais": "baissier", "conviction": "faible", "prix": 47225.37, "niveaux": {"support": 46339.44, "resistance": 47478, "invalidation": 48950}, "action_fictive": "gere"},
+  {"symbole": "ETH", "biais": "baissier", "conviction": "faible", "prix": 1564.52, "niveaux": {"support": 1461.5, "resistance": 1614.56, "invalidation": 1730.24}, "action_fictive": "aucune"},
+  {"symbole": "SOL", "biais": "baissier", "conviction": "faible", "prix": 60.36, "niveaux": {"support": 57.66, "resistance": 65.64, "invalidation": 71.53}, "action_fictive": "aucune"},
+  {"symbole": "XAUUSD", "biais": "baissier", "conviction": "faible", "prix": 3657.57, "niveaux": {"support": 3566.27, "resistance": 3687.61, "invalidation": 3703.22}, "action_fictive": "aucune"},
+  {"symbole": "XAGUSD", "biais": "baissier", "conviction": "moyenne", "prix": 42.8955, "niveaux": {"support": 40.925, "resistance": 43.24, "invalidation": 43.881}, "action_fictive": "aucune"},
+  {"symbole": "NAS100", "biais": "haussier", "conviction": "faible", "prix": 27866.2, "niveaux": {"support": 26696.7, "resistance": 27887.1, "invalidation": 26641.8}, "action_fictive": "aucune"},
+  {"symbole": "SPX500", "biais": "haussier", "conviction": "faible", "prix": 7311.5, "niveaux": {"support": 7126.0, "resistance": 7511.37, "invalidation": 7169.16}, "action_fictive": "aucune"},
+  {"symbole": "EURUSD", "biais": "baissier", "conviction": "faible", "prix": 1.06664, "niveaux": {"support": 1.0657, "resistance": 1.07527, "invalidation": 1.08131}, "action_fictive": "aucune"},
+  {"symbole": "USOIL", "biais": "neutre", "conviction": "faible", "prix": 81.01, "niveaux": {"support": 79.49, "resistance": 87.02, "invalidation": 75.12}, "action_fictive": "aucune"}
+]

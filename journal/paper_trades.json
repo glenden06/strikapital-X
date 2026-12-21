@@ -1,0 +1,23 @@
+[
+  {
+    "id": "20261211-570397",
+    "symbole": "BTC",
+    "marche": "crypto",
+    "sens": "short",
+    "entree": 46848.7,
+    "stop": 48950.0,
+    "cible": 43000.0,
+    "rr": 1.83,
+    "risque_usdt": 10.0,
+    "notionnel_usdt": 222.95,
+    "levier_implicite": 0.2,
+    "horizon": "2-5 jours",
+    "raison": "Tendance 1d et 4h baissieres alignees (sous EMA 20/50/200), rebond rejete a 51100 le 09/12, Fed restrictive et aversion au risque. Stop au-dessus de l'EMA 20 4h et du plus haut 4h du 10/12 (48823), cible au-dessus du creux du 06/12. Risque identifie : stochastique 4h en survente.",
+    "statut": "ouvert",
+    "ouvert_le": "2026-12-11T07:14:09+00:00",
+    "verifie_le": "2026-12-21T15:45:00+00:00",
+    "modifications": [],
+    "pnl_latent_usdt": 8.15,
+    "dernier_prix": 45136.03
+  }
+]

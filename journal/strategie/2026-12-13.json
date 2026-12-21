@@ -1,0 +1,214 @@
+{
+  "BTC": {
+    "symbole": "BTC",
+    "prix": 47742.44,
+    "sens": "short",
+    "verdict": "setup valide",
+    "conditions": {
+      "tendance_1d": true,
+      "aligne_4h": true,
+      "pas_etire": true,
+      "repli": true,
+      "momentum": false,
+      "force": true,
+      "rsi_sain": true
+    },
+    "obligatoires_ok": true,
+    "bonus": 3,
+    "plan": {
+      "type": "au prix",
+      "entree": 47742.4,
+      "stop": 49125.8,
+      "cible": 44975.7,
+      "ratio": 2.0
+    },
+    "notes": [],
+    "evalue_le": "2026-12-13T22:16:34+00:00"
+  },
+  "ETH": {
+    "symbole": "ETH",
+    "prix": 1469.79,
+    "sens": "short",
+    "verdict": "setup valide",
+    "conditions": {
+      "tendance_1d": true,
+      "aligne_4h": true,
+      "pas_etire": true,
+      "repli": true,
+      "momentum": false,
+      "force": true,
+      "rsi_sain": true
+    },
+    "obligatoires_ok": true,
+    "bonus": 3,
+    "plan": {
+      "type": "au prix",
+      "entree": 1469.79,
+      "stop": 1510.86,
+      "cible": 1387.66,
+      "ratio": 2.0
+    },
+    "notes": [],
+    "evalue_le": "2026-12-13T22:16:34+00:00"
+  },
+  "SOL": {
+    "symbole": "SOL",
+    "prix": 57.44,
+    "sens": "short",
+    "verdict": "setup valide",
+    "conditions": {
+      "tendance_1d": true,
+      "aligne_4h": true,
+      "pas_etire": true,
+      "repli": true,
+      "momentum": false,
+      "force": true,
+      "rsi_sain": true
+    },
+    "obligatoires_ok": true,
+    "bonus": 3,
+    "plan": {
+      "type": "au prix",
+      "entree": 57.44,
+      "stop": 59.168,
+      "cible": 53.984,
+      "ratio": 2.0
+    },
+    "notes": [],
+    "evalue_le": "2026-12-13T22:16:34+00:00"
+  },
+  "XAUUSD": {
+    "symbole": "XAUUSD",
+    "prix": 3731.395,
+    "sens": "short",
+    "verdict": "pas de setup",
+    "conditions": {
+      "tendance_1d": true,
+      "aligne_4h": false,
+      "pas_etire": true,
+      "repli": true,
+      "momentum": false,
+      "force": true,
+      "rsi_sain": true
+    },
+    "obligatoires_ok": false,
+    "bonus": 3,
+    "plan": null,
+    "notes": [],
+    "evalue_le": "2026-12-13T22:16:34+00:00"
+  },
+  "XAGUSD": {
+    "symbole": "XAGUSD",
+    "prix": 43.818,
+    "sens": "short",
+    "verdict": "setup valide",
+    "conditions": {
+      "tendance_1d": true,
+      "aligne_4h": true,
+      "pas_etire": true,
+      "repli": true,
+      "momentum": false,
+      "force": true,
+      "rsi_sain": true
+    },
+    "obligatoires_ok": true,
+    "bonus": 3,
+    "plan": {
+      "type": "au prix",
+      "entree": 43.818,
+      "stop": 45.338,
+      "cible": 40.778,
+      "ratio": 2.0
+    },
+    "notes": [],
+    "evalue_le": "2026-12-13T22:16:34+00:00"
+  },
+  "NAS100": {
+    "symbole": "NAS100",
+    "prix": 26350.8,
+    "sens": "short",
+    "verdict": "pas de setup",
+    "conditions": {
+      "tendance_1d": true,
+      "aligne_4h": false,
+      "pas_etire": true,
+      "repli": true,
+      "momentum": false,
+      "force": true,
+      "rsi_sain": true
+    },
+    "obligatoires_ok": false,
+    "bonus": 3,
+    "plan": null,
+    "notes": [
+      "historique 1d trop court : tendance lue sur les EMA courtes, verdict plafonne a 'a surveiller'"
+    ],
+    "evalue_le": "2026-12-13T22:16:35+00:00"
+  },
+  "SPX500": {
+    "symbole": "SPX500",
+    "prix": 7079.5,
+    "verdict": "pas de tendance",
+    "sens": null,
+    "conditions": {},
+    "notes": [
+      "tendance 1d sans direction nette : on ne trade pas"
+    ],
+    "evalue_le": "2026-12-13T22:16:35+00:00"
+  },
+  "EURUSD": {
+    "symbole": "EURUSD",
+    "prix": 1.07869,
+    "sens": "short",
+    "verdict": "a surveiller",
+    "conditions": {
+      "tendance_1d": true,
+      "aligne_4h": true,
+      "pas_etire": true,
+      "repli": true,
+      "momentum": false,
+      "force": false,
+      "rsi_sain": true
+    },
+    "obligatoires_ok": true,
+    "bonus": 2,
+    "plan": {
+      "type": "au prix",
+      "entree": 1.07869,
+      "stop": 1.08315,
+      "cible": 1.06977,
+      "ratio": 2.0
+    },
+    "notes": [
+      "historique 1d trop court : tendance lue sur les EMA courtes, verdict plafonne a 'a surveiller'",
+      "ADX 1d indisponible"
+    ],
+    "evalue_le": "2026-12-13T22:16:35+00:00"
+  },
+  "USOIL": {
+    "symbole": "USOIL",
+    "prix": 76.385,
+    "sens": "short",
+    "verdict": "setup valide",
+    "conditions": {
+      "tendance_1d": true,
+      "aligne_4h": true,
+      "pas_etire": true,
+      "repli": true,
+      "momentum": false,
+      "force": true,
+      "rsi_sain": false
+    },
+    "obligatoires_ok": true,
+    "bonus": 2,
+    "plan": {
+      "type": "au prix",
+      "entree": 76.385,
+      "stop": 78.25,
+      "cible": 72.654,
+      "ratio": 2.0
+    },
+    "notes": [],
+    "evalue_le": "2026-12-13T22:16:35+00:00"
+  }
+}

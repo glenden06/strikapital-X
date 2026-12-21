@@ -1,0 +1,448 @@
+# -*- coding: utf-8 -*-
+"""
+Day trading Strikapital X : evaluation intraday deterministe, agenda du jour, limites et cloture du soir.
+
+Regles dans config/daytrade.json. Ce script ne passe aucun ordre : il lit des sorties MoonX deja
+enregistrees (get_technical_indicators en 4h, 1h et 15m) et ecrit des verdicts dates.
+
+DATES : toutes les dates viennent de l'horloge du PC (heure de Paris), jamais d'un agent.
+Une donnee MoonX trop ancienne (bougie fermee depuis trop longtemps) est refusee.
+
+Usage :
+  python -I scripts/daytrade.py horloge                         # date, heure, sessions ouvertes : A LANCER EN PREMIER
+  python -I scripts/daytrade.py regles
+  python -I scripts/daytrade.py agenda --fichier F.json         # enregistre l'agenda du jour (veilleur news)
+  python -I scripts/daytrade.py agenda                          # affiche l'agenda du jour
+  python -I scripts/daytrade.py evaluer SYMBOLE F4H F1H F15M     # verdict intraday
+  python -I scripts/daytrade.py jour                            # bilan du jour, verrou, gestion suggeree
+  python -I scripts/daytrade.py cloture [--raison "..."]        # ferme les positions fictives intraday au dernier prix
+"""
+import argparse
+import json
+import re
+import sys
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import journal as J  # noqa: E402
+
+REGLES = J.ROOT / "config" / "daytrade.json"
+DOSSIER = J.JOURNAL / "intraday"
+PRIX_MAX_AGE = timedelta(minutes=30)
+TF_MINUTES = {"15m": 15, "1h": 60, "4h": 240}
+
+
+def regles():
+    return J.load_json(REGLES, None) or J.die("config/daytrade.json absent ou illisible")
+
+
+def maintenant():
+    return J.now_local()
+
+
+def hm(s):
+    h, m = s.split(":")
+    return int(h) * 60 + int(m)
+
+
+def minutes_du_jour(dt):
+    return dt.hour * 60 + dt.minute
+
+
+def famille(cfg, sym):
+    return cfg["famille"].get(sym.upper())
+
+
+def etat_session(cfg, sym, dt):
+    """(ouverte, texte) pour un symbole a l'instant dt (heure locale de Paris)."""
+    fam = famille(cfg, sym)
+    if fam is None:
+        return False, f"{sym} hors du day trading"
+    s = cfg["sessions"][fam]
+    if dt.weekday() not in s["jours"]:
+        return False, f"pas de session {fam} le {J.JOURS[dt.weekday()]}"
+    if fam != "crypto" and not J.forex_ouvert(dt.astimezone(timezone.utc)):
+        return False, "marche ferme"
+    m = minutes_du_jour(dt)
+    if m >= hm(cfg["fin_nouvelles_entrees"]):
+        return False, f"apres {cfg['fin_nouvelles_entrees']} : plus de nouvelle entree aujourd'hui"
+    for a, b in s["plages"]:
+        if hm(a) <= m < hm(b):
+            return True, f"session ouverte ({a}-{b})"
+    prochaine = [a for a, _ in s["plages"] if hm(a) > m]
+    return False, "hors session" + (f", prochaine a {prochaine[0]}" if prochaine else "")
+
+
+def fichier_agenda(d):
+    return DOSSIER / f"agenda_{d.isoformat()}.json"
+
+
+def charger_agenda(d):
+    return J.load_json(fichier_agenda(d), None)
+
+
+def fenetre_news(cfg, sym, dt, agenda):
+    """Evenement majeur qui touche sym dans la fenetre [-avant, +apres] autour de dt, ou None."""
+    if not agenda:
+        return None
+    av, ap = cfg["news"]["minutes_avant"], cfg["news"]["minutes_apres"]
+    m = minutes_du_jour(dt)
+    for ev in agenda.get("evenements", []):
+        if ev.get("importance") != "majeur":
+            continue
+        marches = [x.upper() for x in ev.get("marches", [])]
+        if "TOUS" not in marches and sym.upper() not in marches:
+            continue
+        h = hm(ev["heure"])
+        if h - av <= m <= h + ap:
+            return ev
+    return None
+
+
+def _ind(d, *chemin):
+    for k in chemin:
+        if not isinstance(d, dict):
+            return None
+        d = d.get(k)
+    return d
+
+
+def fraicheur(d, tf, cfg, dt_utc):
+    """Age (minutes) de la derniere bougie fermee. Erreur si trop vieille ou mauvais intervalle."""
+    if d.get("interval") != tf:
+        return None, f"fichier {tf} : intervalle {d.get('interval')}"
+    fin = _ind(d, "basedOn", "closesAt")
+    if fin:
+        fin = J.parse_iso(fin.replace("Z", "+00:00"))
+    elif d.get("lastCandleTime"):
+        fin = J.parse_iso(d["lastCandleTime"].replace("Z", "+00:00")) + timedelta(minutes=TF_MINUTES[tf])
+    else:
+        return None, f"{tf} : heure de la bougie absente"
+    age = (dt_utc - fin).total_seconds() / 60
+    if age < -5:
+        return age, f"{tf} : bougie datee dans le futur ({fin.isoformat()})"
+    if age > cfg["fraicheur_max_minutes"][tf]:
+        return age, f"{tf} : derniere bougie fermee il y a {age:.0f} min (max {cfg['fraicheur_max_minutes'][tf]}), donnees perimees"
+    return age, None
+
+
+def arrondi(x, ref):
+    if x is None:
+        return None
+    a = abs(ref or x)
+    return round(x, 5 if a < 10 else 3 if a < 100 else 2 if a < 10000 else 1)
+
+
+def bilan_jour(trades, d):
+    """Trades intraday du jour d (date de Paris) : nombre, pertes d'affilee, R cumule, verrou."""
+    cfg = regles()
+    lim = cfg["limites_jour"]
+    jour = [t for t in trades if t.get("type") == "intraday" and t.get("date_jour") == d.isoformat()]
+    fermes = sorted([t for t in jour if t["statut"] == "ferme"], key=lambda t: t["ferme_le"])
+    r_total = round(sum(t.get("r_multiple") or 0 for t in fermes), 2)
+    pertes_suite = 0
+    for t in reversed(fermes):
+        if (t.get("pnl_usdt") or 0) < 0:
+            pertes_suite += 1
+        else:
+            break
+    raisons = []
+    if len(jour) >= lim["trades_max"]:
+        raisons.append(f"{len(jour)} trades aujourd'hui (max {lim['trades_max']})")
+    if pertes_suite >= lim["pertes_consecutives_max"]:
+        raisons.append(f"{pertes_suite} pertes d'affilee (max {lim['pertes_consecutives_max']})")
+    if r_total <= lim["perte_max_r"]:
+        raisons.append(f"{r_total}R cumules (limite {lim['perte_max_r']}R)")
+    return {"date": d.isoformat(), "trades": len(jour), "fermes": len(fermes),
+            "gagnants": sum(1 for t in fermes if (t.get("pnl_usdt") or 0) > 0),
+            "pertes_consecutives": pertes_suite, "r_cumule": r_total,
+            "pnl_usdt": round(sum(t.get("pnl_usdt") or 0 for t in fermes), 2),
+            "ouverts": [t for t in jour if t["statut"] == "ouvert"],
+            "verrou": bool(raisons), "raisons_verrou": raisons}
+
+
+def controle_ouverture(sym, sens, entree, stop, trades):
+    """Appele par journal.py ouvrir --type intraday. Renvoie la liste des refus (vide = ok)."""
+    cfg = regles()
+    dt = maintenant()
+    refus = []
+    if sym.upper() not in cfg["symboles"]:
+        refus.append(f"{sym} n'est pas dans les symboles du day trading ({', '.join(cfg['symboles'])})")
+    ouverte, txt = etat_session(cfg, sym, dt)
+    if not ouverte:
+        refus.append(txt)
+    agenda = charger_agenda(dt.date())
+    if cfg["news"]["agenda_obligatoire"] and not agenda:
+        refus.append(f"agenda du {dt.date().isoformat()} absent : lance d'abord le veilleur news (daytrade.py agenda --fichier)")
+    ev = fenetre_news(cfg, sym, dt, agenda)
+    if ev:
+        refus.append(f"fenetre news : {ev['titre']} a {ev['heure']}")
+    b = bilan_jour(trades, dt.date())
+    if b["verrou"]:
+        refus.append("journee arretee : " + ", ".join(b["raisons_verrou"]))
+    dist_pct = abs(entree - stop) / entree * 100
+    frais_pct = J.config()["frais_aller_retour_pct"]
+    if dist_pct > 0 and frais_pct / dist_pct * 100 > cfg["setup"]["frais_max_pct_du_risque"]:
+        refus.append(f"stop loss trop serre ({dist_pct:.2f} %) : les frais mangeraient plus de {cfg['setup']['frais_max_pct_du_risque']} % du risque")
+    gf = J.bilan_mois_reel(J.config()) if hasattr(J, "bilan_mois_reel") else None
+    if gf and gf.get("pause_obligatoire"):
+        refus.append(f"garde-fou du compte reel : pause jusqu'au {gf['fin_pause']}")
+    return refus
+
+
+def evaluer(sym, d4, d1, d15, cfg, dt):
+    st = cfg["setup"]
+    dt_utc = dt.astimezone(timezone.utc)
+    p = d15.get("lastPrice") or d1.get("lastPrice") or d4.get("lastPrice")
+    base = {"symbole": sym, "prix": p, "date": dt.date().isoformat(), "heure": dt.strftime("%H:%M"),
+            "jour": J.JOURS[dt.weekday()]}
+    perimes = []
+    ages = {}
+    for d, tf in ((d4, "4h"), (d1, "1h"), (d15, "15m")):
+        age, err = fraicheur(d, tf, cfg, dt_utc)
+        ages[tf] = None if age is None else round(age)
+        if err:
+            perimes.append(err)
+    if p is None:
+        return {**base, "verdict": "donnee indisponible", "sens": None, "notes": ["prix absent"]}
+    if perimes:
+        return {**base, "verdict": "donnees perimees", "sens": None, "age_bougies_min": ages,
+                "notes": perimes + ["rappelle MoonX : aucun verdict sur des donnees anciennes"]}
+    e20_4, e50_4 = _ind(d4, "indicators", "ema", "ema20"), _ind(d4, "indicators", "ema", "ema50")
+    e20_1, e50_1 = _ind(d1, "indicators", "ema", "ema20"), _ind(d1, "indicators", "ema", "ema50")
+    atr1 = _ind(d1, "indicators", "atr", "value")
+    atr1_pct = _ind(d1, "indicators", "atr", "percentOfPrice")
+    adx1 = _ind(d1, "indicators", "adx", "adx")
+    dir1 = _ind(d1, "indicators", "adx", "direction")
+    macd1 = _ind(d1, "indicators", "macd", "trend")
+    e20_15 = _ind(d15, "indicators", "ema", "ema20")
+    atr15 = _ind(d15, "indicators", "atr", "value")
+    k15 = _ind(d15, "indicators", "stochastic", "k")
+    rsi15 = _ind(d15, "indicators", "rsi", "value")
+    macd15 = _ind(d15, "indicators", "macd", "trend")
+    if None in (e20_4, e50_4, e20_1, e50_1, atr1):
+        return {**base, "verdict": "donnee indisponible", "sens": None, "notes": ["EMA ou ATR manquants"]}
+    if p > e50_4 and e20_4 > e50_4:
+        sens = "long"
+    elif p < e50_4 and e20_4 < e50_4:
+        sens = "short"
+    else:
+        return {**base, "verdict": "pas de tendance", "sens": None, "age_bougies_min": ages,
+                "session": etat_session(cfg, sym, dt)[1], "filtres": [],
+                "notes": ["4h sans sens clair (prix et EMA 20 de part et d'autre de l'EMA 50) : on ne trade pas ce marche aujourd'hui"]}
+    h = sens == "long"
+    fam = famille(cfg, sym)
+    vmin, vmax = cfg["volatilite_atr_1h_pct"][fam]
+    c = {
+        "sens_4h": True,
+        "aligne_1h": (p > e50_1 and e20_1 > e50_1) if h else (p < e50_1 and e20_1 < e50_1),
+        "pas_etire": k15 is not None and rsi15 is not None and ((k15 < 80 and rsi15 < 70) if h else (k15 > 20 and rsi15 > 30)),
+        "volatilite": atr1_pct is not None and vmin <= atr1_pct <= vmax,
+        "repli_15m": e20_15 is not None and atr15 is not None and abs(p - e20_15) <= atr15,
+        "elan_15m": macd15 == ("bullish" if h else "bearish"),
+        "elan_1h": macd1 == ("bullish" if h else "bearish"),
+        "force_1h": adx1 is not None and adx1 >= 20 and dir1 == ("up" if h else "down"),
+        "rsi_sain": rsi15 is not None and (40 <= rsi15 <= 65 if h else 35 <= rsi15 <= 60),
+    }
+    oblig = all(c[x["id"]] for x in st["conditions_obligatoires"])
+    bonus = sum(1 for x in st["conditions_bonus"] if c[x["id"]])
+    manquantes = [x["texte"] for x in st["conditions_obligatoires"] if not c[x["id"]]]
+    if oblig and bonus >= st["bonus_minimum"]:
+        verdict = "setup valide"
+    elif oblig:
+        verdict = "a surveiller"
+    else:
+        verdict = "pas de setup"
+    plan = None
+    if verdict != "pas de setup":
+        entree = p
+        # hors zone de repli : on attend le retour du prix sur l'EMA 20 15 min (ordre limite), sans courir apres
+        if not c["repli_15m"] and e20_15 is not None and ((h and e20_15 < p) or (not h and e20_15 > p)):
+            entree = e20_15
+        sg = 1 if h else -1
+        plan = {"type": "au prix" if entree == p else "ordre limite sur l'EMA 20 15 min",
+                "entree": arrondi(entree, p), "stop": arrondi(entree - sg * st["stop_atr_1h"] * atr1, p),
+                "cible": arrondi(entree + sg * st["cible_atr_1h"] * atr1, p),
+                "ratio": round(st["cible_atr_1h"] / st["stop_atr_1h"], 2),
+                "distance_stop_pct": round(st["stop_atr_1h"] * atr1 / entree * 100, 2)}
+    # filtres : session, news, journee
+    filtres = []
+    ouverte, txt_sess = etat_session(cfg, sym, dt)
+    if not ouverte:
+        filtres.append(txt_sess)
+    agenda = charger_agenda(dt.date())
+    if not agenda and cfg["news"]["agenda_obligatoire"]:
+        filtres.append(f"agenda du {dt.date().isoformat()} absent")
+    ev = fenetre_news(cfg, sym, dt, agenda)
+    if ev:
+        filtres.append(f"fenetre news : {ev['titre']} a {ev['heure']}")
+    trades = J.trades_load()
+    b = bilan_jour(trades, dt.date())
+    if b["verrou"]:
+        filtres.append("journee arretee : " + ", ".join(b["raisons_verrou"]))
+    groupes = J.load_json(J.ROOT / "config" / "strategie.json", {}).get("groupes_correles", [])
+    for g in groupes:
+        if sym in g:
+            deja = [f"{t['symbole']} {t['sens']} ({t.get('type', 'swing')})" for t in J.ouverts(trades) if t["symbole"] in g]
+            if deja:
+                filtres.append(f"position deja ouverte dans le meme groupe : {', '.join(deja)} (une seule par groupe)")
+    if verdict == "setup valide" and filtres:
+        verdict = "bloque"
+    return {**base, "sens": sens, "verdict": verdict, "conditions": c, "obligatoires_ok": oblig, "bonus": bonus,
+            "conditions_manquantes": manquantes, "plan": plan, "session": txt_sess, "filtres": filtres,
+            "atr_1h_pct": atr1_pct, "age_bougies_min": ages}
+
+
+# ---------------------------------------------------------------- commandes
+def cmd_horloge(_):
+    cfg = regles()
+    dt = maintenant()
+    d = dt.date()
+    agenda = charger_agenda(d)
+    sess = {s: etat_session(cfg, s, dt)[1] for s in cfg["symboles"]}
+    fin = hm(cfg["cloture_forcee"])
+    J.out({"ok": True, "date": d.isoformat(), "jour": J.JOURS[dt.weekday()],
+           "date_longue": f"{J.JOURS[dt.weekday()]} {d.day} {J.MOIS[d.month - 1]} {d.year}",
+           "heure_paris": dt.strftime("%H:%M"), "utc": J.iso(J.now_utc()),
+           "hier": (d - timedelta(days=1)).isoformat(), "demain": (d + timedelta(days=1)).isoformat(),
+           "sessions": sess, "fin_nouvelles_entrees": cfg["fin_nouvelles_entrees"],
+           "cloture_forcee": cfg["cloture_forcee"], "cloture_due": minutes_du_jour(dt) >= fin,
+           "agenda_du_jour": bool(agenda),
+           "regle": "Date ton travail avec 'date', 'jour' et 'date_longue' ci-dessus, jamais de memoire. "
+                    "Une date relative ('demain', 'mercredi') se convertit avec ces valeurs."})
+
+
+def cmd_regles(_):
+    J.out(regles())
+
+
+def cmd_agenda(a):
+    d = maintenant().date()
+    if not a.fichier:
+        ag = charger_agenda(d)
+        J.out({"ok": bool(ag), "date": d.isoformat(), "agenda": ag} if ag else
+              {"ok": False, "date": d.isoformat(), "erreur": "agenda du jour absent"})
+        return
+    src = J.load_json(Path(a.fichier), None)
+    if not isinstance(src, dict) or not isinstance(src.get("evenements"), list):
+        J.die('Format attendu : {"date": "AAAA-MM-JJ", "evenements": [{"heure": "14:30", "titre": "...", "importance": "majeur|moyen", "marches": ["TOUS" ou symboles], "source": "..."}]}')
+    if src.get("date") != d.isoformat():
+        J.die(f"Agenda date du {src.get('date')} alors que nous sommes le {d.isoformat()} ({J.JOURS[d.weekday()]}) : refuse")
+    cfg = regles()
+    connus = set(cfg["symboles"]) | {"TOUS", "XAGUSD", "EURUSD", "USOIL"}
+    evs = []
+    for ev in src["evenements"]:
+        if not re.fullmatch(r"\d{2}:\d{2}", str(ev.get("heure", ""))):
+            J.die(f"Heure invalide (HH:MM, heure de Paris) : {ev}")
+        if ev.get("importance") not in ("majeur", "moyen"):
+            J.die(f"importance doit etre 'majeur' ou 'moyen' : {ev}")
+        m = [x.upper() for x in ev.get("marches", [])]
+        if not m or not set(m) <= connus:
+            J.die(f"marches inconnus dans {ev} (attendu : TOUS ou {', '.join(sorted(connus - {'TOUS'}))})")
+        if not ev.get("titre"):
+            J.die(f"titre manquant : {ev}")
+        evs.append({"heure": ev["heure"], "titre": ev["titre"], "importance": ev["importance"], "marches": m,
+                    "source": ev.get("source", "")})
+    evs.sort(key=lambda e: e["heure"])
+    res = {"date": d.isoformat(), "jour": J.JOURS[d.weekday()], "enregistre_le": J.iso(J.now_utc()), "evenements": evs}
+    DOSSIER.mkdir(parents=True, exist_ok=True)
+    J.save_json(fichier_agenda(d), res)
+    J.out({"ok": True, **res})
+
+
+def cmd_evaluer(a):
+    cfg = regles()
+    fichiers = [Path(a.f4h), Path(a.f1h), Path(a.f15m)]
+    ds = [J.load_json(f, None) for f in fichiers]
+    if not all(isinstance(d, dict) for d in ds):
+        J.die("Fichiers d'indicateurs illisibles (sorties brutes de get_technical_indicators en 4h, 1h, 15m attendues)")
+    sym = a.symbole.upper()
+    for d, tf in zip(ds, ("4h", "1h", "15m")):
+        if d.get("interval") != tf:
+            J.die(f"Ordre des fichiers : 4h, 1h, 15m. Le fichier attendu en {tf} contient l'intervalle {d.get('interval')}")
+    for d in ds:
+        norm = str(d.get("symbol", sym)).replace("/", "").upper()
+        if not norm.startswith(sym):
+            J.die(f"Le fichier contient {d.get('symbol')} et non {sym}")
+    dt = maintenant()
+    res = evaluer(sym, *ds, cfg, dt)
+    DOSSIER.mkdir(parents=True, exist_ok=True)
+    f = DOSSIER / f"{dt.date().isoformat()}.json"
+    tout = J.load_json(f, {"date": dt.date().isoformat(), "scans": []})
+    tout["scans"].append({**res, "evalue_le": J.iso(J.now_utc())})
+    J.save_json(f, tout)
+    J.out({"ok": True, **res})
+
+
+def cmd_jour(_):
+    cfg = regles()
+    dt = maintenant()
+    trades = J.trades_load()
+    b = bilan_jour(trades, dt.date())
+    latest = J.load_json(J.LATEST, {})
+    actions = []
+    for t in [t for t in trades if t.get("type") == "intraday" and t["statut"] == "ouvert"]:
+        if t.get("date_jour") != dt.date().isoformat():
+            actions.append({"id": t["id"], "action": "fermer", "raison": f"position intraday du {t.get('date_jour')} encore ouverte : a fermer"})
+            continue
+        v = latest.get(t["symbole"])
+        if not v or J.now_utc() - J.parse_iso(v["maj"]) > PRIX_MAX_AGE:
+            actions.append({"id": t["id"], "action": "rafraichir le prix", "raison": "dernier prix MoonX de plus de 30 min"})
+            continue
+        px = float(v["prix"])
+        r = abs(t["entree"] - t["stop"])
+        gain_r = round((px - t["entree"]) * (1 if t["sens"] == "long" else -1) / r, 2) if r else 0
+        stop_au_be = (t["stop"] >= t["entree"]) if t["sens"] == "long" else (t["stop"] <= t["entree"])
+        if gain_r >= 1 and not stop_au_be:
+            actions.append({"id": t["id"], "action": "monter le stop loss au prix d'entree",
+                            "commande": f"python -I scripts/journal.py modifier {t['id']} --stop {t['entree']} --raison \"+1R atteint : stop loss au prix d'entree\"",
+                            "gain_r": gain_r})
+        else:
+            actions.append({"id": t["id"], "action": "garder", "gain_r": gain_r})
+    if minutes_du_jour(dt) >= hm(cfg["cloture_forcee"]) and b["ouverts"]:
+        actions.append({"action": "cloture du soir", "commande": "python -I scripts/daytrade.py cloture"})
+    J.out({"ok": True, "date": dt.date().isoformat(), "jour": J.JOURS[dt.weekday()], "heure_paris": dt.strftime("%H:%M"),
+           **b, "actions": actions})
+
+
+def cmd_cloture(a):
+    dt = maintenant()
+    trades = J.trades_load()
+    latest = J.load_json(J.LATEST, {})
+    fermes, refus = [], []
+    for t in trades:
+        if t.get("type") != "intraday" or t["statut"] != "ouvert":
+            continue
+        v = latest.get(t["symbole"])
+        if not v or J.now_utc() - J.parse_iso(v["maj"]) > PRIX_MAX_AGE:
+            refus.append(f"{t['symbole']} : dernier prix de plus de 30 min, enregistre d'abord le prix MoonX (journal.py prix)")
+            continue
+        J.cloturer(t, float(v["prix"]), "fin de journee")
+        t["raison_fermeture"] = a.raison or f"cloture du soir du {dt.date().isoformat()} (day trading : rien ne reste ouvert la nuit)"
+        fermes.append({"id": t["id"], "symbole": t["symbole"], "sens": t["sens"], "prix_sortie": t["prix_sortie"],
+                       "pnl_usdt": t["pnl_usdt"], "r": t["r_multiple"]})
+    J.trades_save(trades)
+    if refus:
+        J.out({"ok": False, "fermes": fermes, "erreur": " ; ".join(refus)})
+        sys.exit(2)
+    J.out({"ok": True, "date": dt.date().isoformat(), "fermes": fermes,
+           "bilan_jour": {k: v for k, v in bilan_jour(trades, dt.date()).items() if k != "ouverts"}})
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("horloge").set_defaults(f=cmd_horloge)
+    sub.add_parser("regles").set_defaults(f=cmd_regles)
+    s = sub.add_parser("agenda"); s.add_argument("--fichier"); s.set_defaults(f=cmd_agenda)
+    s = sub.add_parser("evaluer"); s.add_argument("symbole"); s.add_argument("f4h"); s.add_argument("f1h"); s.add_argument("f15m")
+    s.set_defaults(f=cmd_evaluer)
+    sub.add_parser("jour").set_defaults(f=cmd_jour)
+    s = sub.add_parser("cloture"); s.add_argument("--raison"); s.set_defaults(f=cmd_cloture)
+    a = p.parse_args()
+    a.f(a)
+
+
+if __name__ == "__main__":
+    main()

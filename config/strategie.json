@@ -1,0 +1,48 @@
+{
+  "nom": "Tendance et repli",
+  "resume": "On ne trade que dans le sens de la tendance de fond (1d), confirmée en 4h, et on entre sur un repli vers la moyenne plutôt qu'en courant après le prix. Le risque est fixé avant le gain, on coupe vite les pertes et on laisse courir les gagnants.",
+  "setup": {
+    "conditions_obligatoires": [
+      {"id": "tendance_1d", "texte": "Tendance 1d nette : prix et EMA 50 du même côté de l'EMA 200 (si l'EMA 200 manque, prix du même côté des EMA 20 et 50)."},
+      {"id": "aligne_4h", "texte": "4h dans le même sens : prix du même côté de l'EMA 50 4h."},
+      {"id": "pas_etire", "texte": "Pas de course après le prix : stochastique 4h sous 80 pour un achat, au-dessus de 20 pour une vente."}
+    ],
+    "conditions_bonus": [
+      {"id": "repli", "texte": "Prix à moins de 1 ATR 4h de l'EMA 20 4h (zone de repli)."},
+      {"id": "momentum", "texte": "MACD 4h dans le sens de la tendance."},
+      {"id": "force", "texte": "ADX 1d d'au moins 20 (tendance qui a de la force)."},
+      {"id": "rsi_sain", "texte": "RSI 4h entre 40 et 65 pour un achat, entre 35 et 60 pour une vente."}
+    ],
+    "bonus_minimum": 2,
+    "stop_atr_4h": 1.5,
+    "cible_atr_4h": 3.0,
+    "entree": "au prix si le prix est dans la zone de repli, sinon ordre limite sur l'EMA 20 4h"
+  },
+  "filtres": [
+    "Pas de nouveau trade dans les 12 h avant un événement majeur sur l'instrument (Fed, BCE, CPI, NFP, PIB).",
+    "Une seule position par groupe corrélé (crypto, indices US, métaux).",
+    "Pas de contre-tendance : un signal opposé au 1d ne compte jamais, même très survendu.",
+    "Marché fermé ou week-end pour le forex/CFD : pas d'ouverture."
+  ],
+  "groupes_correles": [["BTC", "ETH", "SOL"], ["NAS100", "SPX500"], ["XAUUSD", "XAGUSD"]],
+  "gestion": [
+    "Risque fixe : 1 % du capital par trade, 3 positions au plus.",
+    "À +1R : stop ramené au point d'entrée (le trade ne peut plus perdre).",
+    "À +2R : stop remonté à +1R, on laisse courir vers la cible.",
+    "Thèse invalidée (clôture 1d de l'autre côté de l'EMA 50) : sortie manuelle sans attendre le stop.",
+    "Après 3 pertes d'affilée : une semaine sans nouveau trade, puis relecture des erreurs."
+  ],
+  "copie": {
+    "principe": "Le copy trading n'est jamais lancé par l'agent. On mesure seulement, relevé après relevé, quels traders du classement MoonX restent crédibles et gagnent encore, pour que tu décides en connaissance de cause.",
+    "snapshots_minimum": 3,
+    "trades_minimum": 100,
+    "win_rate_min": 45,
+    "win_rate_max": 80,
+    "regles_si_tu_copies": [
+      "Un seul trader à la fois, choisi parmi les candidats, jamais sur le seul classement.",
+      "Montant que tu acceptes de perdre en entier : au plus 20 % de ton capital réel.",
+      "Arrêt de la copie si le trader perd 15 % de son P&L suivi, ou s'il sort de la liste des crédibles.",
+      "Le copy trading compte dans le garde-fou : à -10 % sur 24 heures glissantes, tout s'arrête 24 h."
+    ]
+  }
+}
