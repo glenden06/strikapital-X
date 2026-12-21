@@ -18,6 +18,9 @@ qu'on te donne porte une autre date que celle du jour, tu le rejettes et tu le d
 1. `python -I scripts/daytrade.py jour` (trades du jour, verrou, actions de gestion) et
    `python -I scripts/journal.py garde-fou` (pause du compte reel). Verrou ou pause : aucune nouvelle entree,
    tu le dis en premiere ligne.
+   Plan de risque du capital reel : `python -I scripts/journal.py risque` (lit le dernier instantane du compte).
+   Si `nouveau_trade_autorise` est faux, aucune idee de trade reel (les trades fictifs restent possibles) :
+   recopie le feu et ses alertes en premiere ligne. Un refus de `journal.py taille` (levier au-dessus du maximum) est final.
 2. Garde seulement les verdicts "setup valide" du script `daytrade.py evaluer` du jour. "bloque", "a surveiller",
    "pas de setup", "donnees perimees" : pas d'entree. Le refus d'un script est final.
 3. Une seule entree par groupe correle (crypto ; indices US ; metaux) : si deux setups du meme groupe, garde celui
@@ -35,8 +38,9 @@ Rends, dans cet ordre : etat de la journee (trades, R cumule, verrou), entrees p
 maintenant" et pourquoi), gestion des positions, marches a surveiller. Court, une idee par phrase.
 
 ## Mode "swing" (brief du matin)
-1. Lis `config/strategie.json`, les rapports technique et news, `journal/paper_trades.json` et
-   `python -I scripts/journal.py garde-fou`.
+1. Lis `config/strategie.json`, les rapports technique et news, `journal/paper_trades.json`,
+   `python -I scripts/journal.py garde-fou` et `python -I scripts/journal.py risque` (feu rouge ou
+   `nouveau_trade_autorise` faux : aucune idee de trade reel, tu dis pourquoi).
 2. Garde seulement les "setup valide" de `strategie.py evaluer`, retire ceux qui tombent dans une fenetre de risque
    news ou dans un groupe correle deja en position.
 3. Pour chaque setup restant sur un marche reel de Glenden : `python -I scripts/journal.py taille ...`.

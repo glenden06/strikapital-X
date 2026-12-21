@@ -15,9 +15,10 @@ Usage :
   python scripts/journal.py fermer ID --prix X --raison "..."
   python scripts/journal.py reel --type futures|forex FICHIER_JSON
   python scripts/journal.py traders --type futures|forex FICHIER_JSON
-  python scripts/journal.py compte --overview F1 --futures F2 --forex F3
+  python scripts/journal.py compte --overview F1 --futures F2 --forex F3 [--tpsl F4]
   python scripts/journal.py taille --symbole BTC --sens short --entree 47600 --stop 49800 [--cible 42000]
   python scripts/journal.py garde-fou
+  python scripts/journal.py risque     # feu vert/orange/rouge du capital reel (plan de risque)
   python scripts/journal.py resume
   python scripts/journal.py brief [--date AAAA-MM-JJ]
   python scripts/journal.py dates FICHIER.md [--date AAAA-MM-JJ]   # controle des jours et des dates d'un texte
@@ -546,6 +547,11 @@ def cmd_compte(a):
         if not p.exists():
             die(f"Fichier introuvable: {p}")
         snap[cle] = load_json(p, None)
+    if getattr(a, "tpsl", None):
+        p = Path(a.tpsl)
+        if not p.exists():
+            die(f"Fichier introuvable: {p}")
+        snap["tpsl_futures"] = load_json(p, None)
     ov = snap["overview"] or {}
     ub = ov.get("unifiedBalance") or {}
     fx = ov.get("forexWallet") or {}
@@ -732,14 +738,22 @@ def cmd_taille(a):
         die(f"Garde-fou atteint : pause obligatoire jusqu'au {b['fin_pause']}, aucune taille calculee")
     dev = cr["devise"]
     capital_usdt = cr["montant"] * taux
-    risque_dev = cr["montant"] * cr["risque_par_trade_pct"] / 100.0
+    rr_regles = cr.get("regles_risque") or {}
+    pct, reduit = risque_pct_effectif(cr, rr_regles, capital_usdt) if rr_regles else (cr["risque_par_trade_pct"], False)
+    risque_dev = cr["montant"] * pct / 100.0
     risque_usdt = risque_dev * taux
     distance_pct = abs(e - s) / e
     # la perte au stop loss (mouvement + frais aller-retour) ne doit pas depasser le risque prevu
     notionnel = risque_usdt / (distance_pct + cfg["frais_aller_retour_pct"] / 100.0)
     frais = notionnel * cfg["frais_aller_retour_pct"] / 100.0
+    if rr_regles and notionnel / capital_usdt > float(rr_regles["levier_max"]):
+        die(f"Levier necessaire {notionnel / capital_usdt:.2f} au-dessus du maximum x{float(rr_regles['levier_max']):g} "
+            f"de ton plan de risque : stop loss trop serre pour ton capital, pas de trade")
     avert = ["Verifie la taille minimale d'ordre MoonX : si elle impose plus de risque que prevu, ne prends pas le trade.",
-             "Pose le stop des l'ouverture de la position."]
+             "Pose le stop loss des l'ouverture de la position.",
+             "Marge isolee (isolated) obligatoire, jamais croisee (cross)."]
+    if reduit:
+        avert.append(f"Capital sous {float(rr_regles['seuil_risque_reduit_usdt']):g} USDT : risque reduit a {pct:g} % par trade.")
     if notionnel > capital_usdt:
         avert.append(f"Position plus grande que ton capital : levier minimum {notionnel / capital_usdt:.2f}. N'utilise pas plus de levier que ce minimum.")
     if frais / risque_usdt > 0.25:
@@ -759,6 +773,226 @@ def cmd_taille(a):
         "avertissements": avert,
     }
     out(res)
+
+
+# ---------------------------------------------------------------- plan de risque du capital reel (signal seulement)
+RISQUE_ETAT = JOURNAL / "reel" / "risque_etat.json"
+
+
+def regles_risque(cfg):
+    cr = capital_reel(cfg)
+    r = dict(cr.get("regles_risque") or {})
+    if not r:
+        die("Section capital_reel.regles_risque absente de config/watchlist.json")
+    return cr, r
+
+
+def risque_pct_effectif(cr, r, capital_usdt):
+    """1 % normalement, risque reduit si le capital passe sous le seuil."""
+    if capital_usdt is not None and capital_usdt < float(r.get("seuil_risque_reduit_usdt", 0)):
+        return float(r.get("risque_reduit_pct", cr["risque_par_trade_pct"])), True
+    return float(cr["risque_par_trade_pct"]), False
+
+
+def _num(v):
+    try:
+        return float(v) if v not in (None, "") else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _liste(x):
+    if isinstance(x, dict):
+        for k in ("positions", "orders", "data", "items", "rows"):
+            if isinstance(x.get(k), list):
+                return x[k]
+        return []
+    return x if isinstance(x, list) else []
+
+
+def _capital_compte(snap):
+    """Valeur du compte reel = solde unifie (marge bloquee comprise) + gains/pertes en cours."""
+    ov = snap.get("overview") or {}
+    ub = ov.get("unifiedBalance") or {}
+    base = _num(ub.get("total")) if ub.get("enabled") else None
+    if base is None:
+        spot = _num((ov.get("spotBalances") or {}).get("USDT")) or 0.0
+        fut = sum(_num(v) or 0.0 for v in (ov.get("futuresBalances") or {}).values())
+        fx = _num((ov.get("forexWallet") or {}).get("balance")) or 0.0
+        base = spot + fut + fx
+    latent = 0.0
+    for p in _liste(snap.get("positions_futures")) + _liste(snap.get("positions_forex")):
+        latent += _num(_champ(p, ("unrealizedPnl", "unrealizedPnL", "profit", "floatingPnl", "pnl"))) or 0.0
+    return round(base + latent, 4), round(latent, 4)
+
+
+def _pnl_reel_depuis(debut_utc):
+    reel = load_json(REEL, {"futures": [], "forex": []})
+    total, n = 0.0, 0
+    for typ in ("futures", "forex"):
+        for t in reel.get(typ, []):
+            d, p = _date_trade_reel(t), _pnl_trade_reel(t)
+            if d is None or p is None:
+                continue
+            if d.tzinfo is None:
+                d = d.replace(tzinfo=timezone.utc)
+            if d >= debut_utc:
+                total += p; n += 1
+    return round(total, 4), n
+
+
+def _analyse_position(p, typ, tpsl, cfg, r, risque_max_usdt):
+    pid = str(p.get("_id") or p.get("id") or p.get("positionId") or "")
+    sym = _champ(p, ("symbol", "tokenAddress", "instrument")) or "?"
+    sens = str(_champ(p, ("side", "direction", "type")) or "?").lower()
+    sens = "short" if sens in ("short", "sell") else ("long" if sens in ("long", "buy") else sens)
+    entree = _num(_champ(p, ("entryPrice", "openPrice", "price")))
+    taille = _num(_champ(p, ("size", "quantity", "qty")))
+    levier = _num(p.get("leverage"))
+    marge = p.get("marginMode")
+    sl = tp = None
+    for o in tpsl:
+        if str(o.get("positionId")) == pid and str(o.get("status", "active")) == "active":
+            if o.get("type") == "stop_loss":
+                sl = _num(o.get("triggerPrice"))
+            elif o.get("type") == "take_profit":
+                tp = _num(o.get("triggerPrice"))
+    if sl is None:
+        sl = _num(_champ(p, ("stopLoss", "sl", "stop_loss", "slPrice")))
+    if tp is None:
+        tp = _num(_champ(p, ("takeProfit", "tp", "take_profit", "tpPrice")))
+    alertes = []
+    if r.get("stop_loss_obligatoire", True) and sl is None:
+        alertes.append(("rouge", f"{sym} : aucun stop loss. Pose-le tout de suite dans MoonX."))
+    if levier is not None and levier > float(r["levier_max"]):
+        alertes.append(("rouge", f"{sym} : levier x{levier:g}, au-dessus du maximum x{float(r['levier_max']):g}."))
+    if typ == "futures" and marge and r.get("marge_obligatoire") and marge != r["marge_obligatoire"]:
+        alertes.append(("rouge", f"{sym} : marge {marge}. Il faut une marge isolee (isolated) : sinon tout ton solde sert de garantie."))
+    perte_si_stop = None
+    if sl is not None and entree and taille and typ == "futures":
+        mauvais_cote = (sens == "long" and sl >= entree) or (sens == "short" and sl <= entree)
+        frais = taille * entree * cfg["frais_aller_retour_pct"] / 100.0
+        perte_si_stop = round(0.0 if mauvais_cote else taille * abs(entree - sl) + frais, 4)
+        if risque_max_usdt and perte_si_stop > risque_max_usdt * float(r.get("tolerance_risque", 1.25)):
+            fois = perte_si_stop / risque_max_usdt
+            niveau = "rouge" if fois >= 2 else "orange"
+            alertes.append((niveau, f"{sym} : perte si stop loss {perte_si_stop:.2f} USDT, soit {fois:.1f} fois le risque prevu ({risque_max_usdt:.2f} USDT)."))
+    elif sl is not None and typ == "forex":
+        alertes.append(("orange", f"{sym} : perte si stop loss non calculable pour le forex/CFD (taille de contrat inconnue). Verifie-la dans MoonX."))
+    return {
+        "id": pid, "type": typ, "symbole": sym, "sens": sens, "prix_entree": entree, "quantite": taille,
+        "levier": levier, "marge": marge, "stop_loss": sl, "take_profit": tp,
+        "perte_si_stop_loss_usdt": perte_si_stop,
+        "gain_perte_en_cours_usdt": _num(_champ(p, ("unrealizedPnl", "unrealizedPnL", "profit", "floatingPnl"))),
+    }, alertes
+
+
+def evaluer_risque(cfg=None):
+    """Feu vert / orange / rouge du capital reel selon le plan de risque. Aucun ordre, aucun blocage de MoonX."""
+    cfg = cfg or config()
+    cr, r = regles_risque(cfg)
+    snap = load_json(COMPTE, None)
+    alertes, infos = [], []
+    maintenant = now_utc()
+    if not snap:
+        return {"ok": True, "feu": "orange", "nouveau_trade_autorise": False,
+                "alertes": [{"niveau": "orange", "message": "Instantane du compte absent : lance journal.py compte avant."}]}
+    age_h = (maintenant - parse_iso(snap["maj"])).total_seconds() / 3600.0
+    if age_h > float(r.get("compte_age_max_heures", 2)):
+        alertes.append(("orange", f"Instantane du compte vieux de {age_h:.1f} h : relis MoonX (journal.py compte) avant de te fier au feu."))
+    capital, latent = _capital_compte(snap)
+    pct, reduit = risque_pct_effectif(cr, r, capital)
+    risque_max = round(capital * pct / 100.0, 4)
+    if reduit:
+        infos.append(f"Capital sous {float(r['seuil_risque_reduit_usdt']):g} USDT : risque par trade reduit a {pct:g} %.")
+
+    # pic du compte et arret du reel
+    etat = load_json(RISQUE_ETAT, None) or {"pic_usdt": float(r["pic_depart_usdt"]), "pic_date": r["pic_depart_date"], "arret_reel_depuis": None}
+    if capital > etat["pic_usdt"] and not etat.get("arret_reel_depuis"):
+        etat["pic_usdt"], etat["pic_date"] = round(capital, 4), iso(maintenant)
+    baisse_pct = round((etat["pic_usdt"] - capital) / etat["pic_usdt"] * 100.0, 2) if etat["pic_usdt"] else 0.0
+    if baisse_pct >= float(r["baisse_depuis_pic_max_pct"]) and not etat.get("arret_reel_depuis"):
+        etat["arret_reel_depuis"] = iso(maintenant)
+    retour = None
+    if etat.get("arret_reel_depuis"):
+        depuis = parse_iso(etat["arret_reel_depuis"])
+        fermes = [t for t in trades_load() if t.get("statut") == "ferme" and t.get("ferme_le") and parse_iso(t["ferme_le"]) >= depuis]
+        pnl_fictif = round(sum(t.get("pnl_usdt", 0) for t in fermes), 2)
+        besoin = int(r["trades_fictifs_pour_revenir"])
+        retour = {"trades_fictifs_depuis_arret": len(fermes), "trades_requis": besoin, "pnl_fictif_depuis_arret_usdt": pnl_fictif}
+        if len(fermes) >= besoin and pnl_fictif > 0:
+            etat["arret_reel_depuis"] = None
+            etat["pic_usdt"], etat["pic_date"] = round(capital, 4), iso(maintenant)
+            infos.append(f"Retour au reel autorise : {len(fermes)} trades fictifs depuis l'arret, resultat +{pnl_fictif} USDT. Nouveau point de depart : {capital:.2f} USDT.")
+        else:
+            alertes.append(("rouge", f"Arret du reel : le compte a baisse d'au moins {float(r['baisse_depuis_pic_max_pct']):g} % depuis son plus haut. "
+                                     f"Retour au fictif seulement jusqu'a {besoin} trades fictifs fermes avec un resultat positif "
+                                     f"(actuellement {len(fermes)}, {pnl_fictif:+} USDT)."))
+    elif baisse_pct >= float(r["baisse_depuis_pic_alerte_pct"]):
+        alertes.append(("orange", f"Compte en baisse de {baisse_pct:g} % depuis son plus haut ({etat['pic_usdt']:.2f} USDT). Arret du reel a {float(r['baisse_depuis_pic_max_pct']):g} %."))
+    save_json(RISQUE_ETAT, etat)
+
+    # pertes du jour, de la semaine, garde-fou 24 h
+    local = now_local()
+    debut_jour = local.replace(hour=0, minute=0, second=0, microsecond=0)
+    debut_semaine = debut_jour - timedelta(days=debut_jour.weekday())
+    pnl_jour, n_jour = _pnl_reel_depuis(debut_jour.astimezone(timezone.utc))
+    pnl_sem, n_sem = _pnl_reel_depuis(debut_semaine.astimezone(timezone.utc))
+    lim_jour = round(capital * float(r["perte_jour_max_pct"]) / 100.0, 4)
+    lim_sem = round(capital * float(r["perte_semaine_max_pct"]) / 100.0, 4)
+    if pnl_jour <= -lim_jour:
+        alertes.append(("rouge", f"Perte du jour {pnl_jour:.2f} USDT : limite de -{float(r['perte_jour_max_pct']):g} % atteinte. Plus de trade reel aujourd'hui."))
+    if pnl_sem <= -lim_sem:
+        alertes.append(("rouge", f"Perte de la semaine {pnl_sem:.2f} USDT : limite de -{float(r['perte_semaine_max_pct']):g} % atteinte. Plus de trade reel jusqu'a lundi."))
+    gf = bilan_mois_reel(cfg)
+    if gf["pause_obligatoire"]:
+        alertes.append(("rouge", f"Garde-fou 24 h : pause obligatoire jusqu'au {gf['fin_pause']}."))
+
+    # positions ouvertes
+    tpsl = _liste(snap.get("tpsl_futures"))
+    if snap.get("tpsl_futures") is None and _liste(snap.get("positions_futures")):
+        alertes.append(("orange", "Ordres stop loss / take profit non lus (journal.py compte sans --tpsl) : stop loss non verifie."))
+    positions = []
+    for typ, cle in (("futures", "positions_futures"), ("forex", "positions_forex")):
+        for p in _liste(snap.get(cle)):
+            d, al = _analyse_position(p, typ, tpsl, cfg, r, risque_max)
+            if snap.get("tpsl_futures") is None and typ == "futures":
+                al = [x for x in al if "aucun stop loss" not in x[1]]
+            positions.append(d); alertes += al
+    pos_max = int(cr.get("max_positions_ouvertes", 1))
+    if len(positions) > pos_max:
+        alertes.append(("orange", f"{len(positions)} positions reelles ouvertes pour un maximum de {pos_max}."))
+
+    niveaux = [n for n, _ in alertes]
+    feu = "rouge" if "rouge" in niveaux else ("orange" if "orange" in niveaux else "vert")
+    autorise = feu != "rouge" and len(positions) < pos_max
+    if feu == "vert":
+        resume = "Feu vert : ton compte respecte ton plan de risque." + ("" if autorise else " Position deja ouverte : pas de nouveau trade avant sa fermeture.")
+    elif feu == "orange":
+        resume = "Feu orange : un point de ton plan de risque est a surveiller."
+    else:
+        resume = "Feu rouge : une regle de ton plan de risque est depassee. Lis les alertes."
+    return {
+        "ok": True, "feu": feu, "resume": resume,
+        "nouveau_trade_autorise": autorise,
+        "capital_usdt": round(capital, 2), "gain_perte_en_cours_usdt": round(latent, 2),
+        "risque_par_trade_pct": pct, "risque_par_trade_usdt": round(risque_max, 2),
+        "levier_max": float(r["levier_max"]), "marge": r.get("marge_obligatoire"),
+        "pic_usdt": round(etat["pic_usdt"], 2), "pic_date": etat["pic_date"], "baisse_depuis_pic_pct": baisse_pct,
+        "arret_reel": bool(etat.get("arret_reel_depuis")), "retour_au_reel": retour,
+        "jour": {"pnl_usdt": round(pnl_jour, 2), "trades": n_jour, "limite_usdt": -round(lim_jour, 2)},
+        "semaine": {"pnl_usdt": round(pnl_sem, 2), "trades": n_sem, "limite_usdt": -round(lim_sem, 2)},
+        "garde_fou_24h": {"pause": gf["pause_obligatoire"], "pnl_usdt": gf["pnl_periode_usdt"], "fin_pause": gf["fin_pause"]},
+        "positions": positions, "positions_max": pos_max,
+        "alertes": [{"niveau": n, "message": m} for n, m in alertes],
+        "infos": infos,
+        "compte_maj": snap["maj"],
+        "rappel": "Signal seulement : aucun ordre passe, rien n'est bloque dans MoonX. Decision et ordre : Glenden seul.",
+    }
+
+
+def cmd_risque(_):
+    out(evaluer_risque())
 
 
 def cmd_resume(_):
@@ -834,6 +1068,7 @@ def main():
     s = sub.add_parser("compte")
     for n in ("--overview", "--futures", "--forex"):
         s.add_argument(n, required=True)
+    s.add_argument("--tpsl", help="sortie brute list_futures_tp_sl_orders (ordres actifs)")
     s.set_defaults(f=cmd_compte)
     s = sub.add_parser("traders"); s.add_argument("--type", required=True); s.add_argument("fichier"); s.set_defaults(f=cmd_traders)
     s = sub.add_parser("taille")
@@ -841,6 +1076,7 @@ def main():
         s.add_argument(n, required=True)
     s.add_argument("--cible"); s.set_defaults(f=cmd_taille)
     sub.add_parser("garde-fou").set_defaults(f=cmd_garde_fou)
+    sub.add_parser("risque").set_defaults(f=cmd_risque)
     sub.add_parser("resume").set_defaults(f=cmd_resume)
     s = sub.add_parser("brief"); s.add_argument("--date"); s.set_defaults(f=cmd_brief)
     s = sub.add_parser("dates"); s.add_argument("fichier"); s.add_argument("--date"); s.set_defaults(f=cmd_dates)

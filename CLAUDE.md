@@ -46,7 +46,9 @@ Procedure : skill `/daytrade` (`preparation`, `scan`, `cloture`). Trades fictifs
 
 - `config/watchlist.json` : instruments suivis, capital fictif, risque par trade, ratio gain/risque minimum.
 - `scripts/journal.py` : journal fictif (sante, prix, bougies, mtm, ouvrir, modifier, fermer, reel, traders, resume, brief)
-  et capital reel de Glenden (`taille` : taille indicative pour 1 % de risque ; `garde-fou` : pause de 24 h si -10 % sur les 24 dernieres heures glissantes).
+  et capital reel de Glenden (`taille` : taille indicative pour 1 % de risque ; `garde-fou` : pause de 24 h si -10 % sur les 24 dernieres heures glissantes ;
+  `risque` : feu vert / orange / rouge du plan de risque, depuis le dernier `compte ... --tpsl`).
+
 - `config/strategie.json` + `scripts/strategie.py` : strategie "Tendance et repli" (`evaluer` : verdict deterministe
   par instrument depuis les indicateurs 1d/4h) et suivi du copy trading (`copie` : traders a surveiller, jamais de copie lancee).
 - `.claude/agents/` : equipe `analyste-technique`, `veilleur-news`, `stratege` (et `strikapital-x` pour les questions ponctuelles).
@@ -66,6 +68,17 @@ Procedure : skill `/daytrade` (`preparation`, `scan`, `cloture`). Trades fictifs
 - `rapports/AAAA-MM.md` : rapports mensuels.
 - `.claude/skills/brief` : procedure du brief quotidien (`/brief`).
 - `.claude/skills/rapport` : procedure du rapport mensuel (`/rapport`).
+
+## Plan de risque du capital reel (`capital_reel.regles_risque` de `config/watchlist.json`)
+
+Verifie par `journal.py risque` a chaque brief et chaque scan. Signal seulement : rien n'est bloque dans MoonX.
+- 1 % de risque par trade (0,5 % si le capital passe sous 35 USDT) ; une seule position reelle a la fois.
+- Levier x3 au plus, marge isolee (isolated) obligatoire, jamais croisee (cross) ; stop loss pose des l'ouverture.
+  `taille` refuse un trade qui demande plus de x3 : refus final.
+- Limites : -2 % sur la journee (stop du jour), -5 % sur la semaine (stop jusqu'a lundi), -10 % sur 24 h (garde-fou),
+  -20 % depuis le plus haut du compte = arret du reel, retour au fictif jusqu'a 20 trades fictifs fermes avec un resultat positif.
+- Feu rouge ou `nouveau_trade_autorise` faux : aucune idee de trade reel dans le brief, le scan ou Telegram.
+- Etat (plus haut du compte, arret du reel) : `journal/reel/risque_etat.json`.
 
 ## Commandes
 

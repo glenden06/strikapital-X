@@ -144,7 +144,7 @@ Respecte la section "Vocabulaire" de `CLAUDE.md` : mots simples, chaque abreviat
 
 ## Etape 6 : compte MoonX reel (lecture seule)
 
-En parallele : `get_account_overview`, `list_futures_positions`, `list_forex_positions`,
+En parallele : `get_account_overview`, `list_futures_positions`, `list_forex_positions`, `list_futures_tp_sl_orders`,
 `get_futures_trade_history` (limit 50), `get_forex_trade_history` (limit 50).
 Ecris les deux historiques bruts dans `journal/reel/tmp_futures.json` et `journal/reel/tmp_forex.json`, puis :
 ```
@@ -153,11 +153,15 @@ python -I scripts/journal.py reel --type forex journal/reel/tmp_forex.json
 ```
 Si un historique est vide (`[]`), ecris quand meme `[]` dans le fichier et lance la commande.
 Ecris aussi les sorties brutes de `get_account_overview`, `list_futures_positions` et `list_forex_positions`
-dans `journal/reel/tmp_overview.json`, `tmp_pos_futures.json`, `tmp_pos_forex.json`, puis :
-`python -I scripts/journal.py compte --overview journal/reel/tmp_overview.json --futures journal/reel/tmp_pos_futures.json --forex journal/reel/tmp_pos_forex.json`
+dans `journal/reel/tmp_overview.json`, `tmp_pos_futures.json`, `tmp_pos_forex.json`, et celle de
+`list_futures_tp_sl_orders` dans `tmp_tpsl.json`, puis :
+`python -I scripts/journal.py compte --overview journal/reel/tmp_overview.json --futures journal/reel/tmp_pos_futures.json --forex journal/reel/tmp_pos_forex.json --tpsl journal/reel/tmp_tpsl.json`
 Puis `python -I scripts/journal.py garde-fou` : si `pause_obligatoire` est vrai, la section 5 du brief l'ecrit
 en premiere ligne et la section 3 ne propose aucun scenario reel.
-Dans le brief : solde, positions reelles ouvertes et un commentaire de risque (levier, distance au stop).
+Puis `python -I scripts/journal.py risque` (plan de risque du capital reel) : le feu (vert / orange / rouge) et ses
+alertes vont en tete de la section 5. Si `nouveau_trade_autorise` est faux, la section 3 ne propose aucun nouveau
+trade reel et dit pourquoi (alerte du script, ou position deja ouverte).
+Dans le brief : solde, positions reelles ouvertes et un commentaire de risque (levier, marge, perte si stop loss).
 Jamais d'action, jamais de suggestion de depot.
 
 ## Etape 7 : ecrire le brief et les signaux
@@ -194,6 +198,7 @@ les verifie) :
 - Positions ouvertes : tableau marche / sens / prix d'entree / stop loss / take profit / gain ou perte en cours
 
 ## 5. Compte MoonX reel
+- Plan de risque : feu vert / orange / rouge, alertes, nouveau trade autorise ou non (sortie de `journal.py risque`)
 - Solde unifie : ... | positions ouvertes : ...
 - Garde-fou 24 h : P&L reel des 24 dernieres heures / seuil de pause / fin de pause (sortie de `journal.py garde-fou`)
 - Commentaire de risque : ...

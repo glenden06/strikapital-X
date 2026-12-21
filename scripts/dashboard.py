@@ -106,6 +106,26 @@ def generer():
     jauge = min(100.0, perte / seuil_usdt * 100) if seuil_usdt else 0.0
     pause = bilan["pause_obligatoire"] if bilan else False
 
+    # Plan de risque du capital reel (feu vert / orange / rouge)
+    rq = J.evaluer_risque(cfg) if cr.get("regles_risque") else None
+    if rq:
+        couleurs = {"vert": "ok", "orange": "warn", "rouge": "danger"}
+        alertes = "".join(f"<div class='li'>{esc(a['message'])}</div>" for a in rq.get("alertes", []))
+        alertes += "".join(f"<div class='li'>{esc(m)}</div>" for m in rq.get("infos", []))
+        j, s = rq.get("jour", {}), rq.get("semaine", {})
+        risque_html = (
+            f"<div class='feu {couleurs.get(rq['feu'], 'warn')}'>{esc(rq['feu'].upper())}</div>"
+            f"<p><strong>{esc(rq.get('resume', ''))}</strong></p>"
+            f"<p class='sub'>Nouveau trade réel autorisé : {'oui' if rq.get('nouveau_trade_autorise') else 'non'} · "
+            f"risque par trade {fmt(rq.get('risque_par_trade_usdt'))} USDT ({fmt(rq.get('risque_par_trade_pct'), 1)} %) · "
+            f"levier max ×{fmt(rq.get('levier_max'), 0)}, marge isolée · "
+            f"perte du jour {fmt(j.get('pnl_usdt'))} / limite {fmt(j.get('limite_usdt'))} USDT · "
+            f"semaine {fmt(s.get('pnl_usdt'))} / limite {fmt(s.get('limite_usdt'))} USDT · "
+            f"baisse depuis le plus haut ({fmt(rq.get('pic_usdt'))} USDT) : {fmt(rq.get('baisse_depuis_pic_pct'), 1)} %</p>"
+            + (alertes or "<p class='sub'>Aucune alerte.</p>"))
+    else:
+        risque_html = "<p>Donnee indisponible.</p>"
+
     mes_symboles = {s.upper() for s in cr.get("symboles", [])}
     lignes_sig = []
     for s in signaux:
@@ -160,6 +180,7 @@ def generer():
         "{{COMPTE_MAJ}}": esc((compte or {}).get("maj", "jamais")[:16].replace("T", " ")),
         "{{POS_REELLES}}": esc(pos_reelles if pos_reelles is not None else "—"),
         "{{PNL_MOIS}}": fmt(pnl_mois),
+        "{{RISQUE}}": risque_html,
         "{{SEUIL}}": esc(bilan["seuil_pause"] if bilan else "—"),
         "{{JAUGE}}": f"{jauge:.0f}",
         "{{JAUGE_CLS}}": "danger" if pause else ("warn" if jauge >= 50 else "ok"),
@@ -216,6 +237,8 @@ h4{margin:12px 0 4px;font-size:14px}
 .phrase{font-size:17px}
 .bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0 6px}
 .bar>div{height:100%;border-radius:6px}
+.feu{display:inline-block;font-weight:700;padding:4px 12px;border-radius:8px;color:#fff;margin-bottom:6px}
+.feu.ok{background:var(--up)}.feu.warn{background:var(--warn)}.feu.danger{background:var(--down)}
 .ok>div{background:var(--up)}.warn>div{background:var(--warn)}.danger>div{background:var(--down)}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -253,6 +276,8 @@ footer{padding:0 28px 30px;color:var(--mute);font-size:12.5px}
 <div class="banner"><strong>Lecture seule.</strong> Ce tableau ne passe aucun ordre et ne touche ni à ton argent ni à ton wallet. Les ordres et les dépôts se font sur MoonX, par toi seul.</div>
 <main>
   <section class="card c12"><h2>En une phrase</h2><div class="phrase">{{PHRASE}}</div></section>
+
+  <section class="card c12 prose"><h2>Plan de risque · capital réel</h2>{{RISQUE}}</section>
 
   <section class="card c3"><h2>Compte MoonX réel</h2><div class="kpi">{{SOLDE}} <span class="sub">USDT</span></div><div class="sub">Solde unifié · relevé le {{COMPTE_MAJ}} UTC</div></section>
   <section class="card c3"><h2>Positions réelles</h2><div class="kpi">{{POS_REELLES}}</div><div class="sub">futures + forex ouvertes</div></section>

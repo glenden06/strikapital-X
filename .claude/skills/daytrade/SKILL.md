@@ -52,15 +52,22 @@ Le journal du jour est `journal/intraday/<date>.md`. Il commence par la ligne
 3. Agent `analyste-technique` (mode daytrade) sur les symboles en session ET ceux d'une position fictive ouverte.
    Il enregistre les prix et les bougies 15 min des positions ouvertes.
 4. `python -I scripts/journal.py mtm` : ferme les positions fictives dont le stop loss ou le take profit a ete touche.
-5. Agent `stratege` (mode daytrade) avec le rapport de l'analyste et l'agenda.
+   Puis plan de risque du capital reel (lecture seule) : `get_account_overview`, `list_futures_positions`,
+   `list_forex_positions`, `list_futures_tp_sl_orders`, sorties brutes dans `journal/reel/tmp_overview.json`,
+   `tmp_pos_futures.json`, `tmp_pos_forex.json`, `tmp_tpsl.json`, puis
+   `python -I scripts/journal.py compte --overview journal/reel/tmp_overview.json --futures journal/reel/tmp_pos_futures.json --forex journal/reel/tmp_pos_forex.json --tpsl journal/reel/tmp_tpsl.json`
+   et `python -I scripts/journal.py risque`. Supprime ensuite ces fichiers `tmp_*`.
+5. Agent `stratege` (mode daytrade) avec le rapport de l'analyste, l'agenda et la sortie de `journal.py risque`.
 6. Execute toi-meme dans le journal fictif ce que le stratege propose, commande par commande :
    - gestion d'abord (`journal.py modifier` pour un stop loss au prix d'entree, `journal.py fermer` si la raison
      du trade n'est plus vraie) ;
    - puis entrees : `python -I scripts/journal.py ouvrir --type intraday ...` avec le plan du script tel quel.
      Le script refuse hors session, sans agenda, en fenetre news, journee arretee, stop loss trop serre : refus final.
 7. Ajoute au journal du jour la section `## <heure_paris> scan` : verdicts par marche, entrees fictives ouvertes ou
-   refusees (avec la raison du script), gestion faite, idees pour le capital reel avec la sortie de `journal.py taille`.
-8. Telegram SEULEMENT s'il y a du nouveau (entree fictive ouverte, setup valide, position fermee, stop loss deplace) :
+   refusees (avec la raison du script), gestion faite, plan de risque (feu et alertes de `journal.py risque`),
+   idees pour le capital reel avec la sortie de `journal.py taille` (aucune idee reelle si `nouveau_trade_autorise` est faux).
+8. Telegram SEULEMENT s'il y a du nouveau (entree fictive ouverte, setup valide, position fermee, stop loss deplace,
+   feu du plan de risque passe a orange ou rouge depuis le passage precedent ; le message commence alors par ce feu) :
    message court dans `journal/intraday/tmp_telegram.txt` avec pour chaque setup : marche, achat (long) ou vente
    (short), prix d'entree, stop loss, take profit, et pour le capital reel la quantite, la perte si stop loss et le
    gain si take profit. Termine par "Decision et ordre : toi seul, dans MoonX. Aucun ordre passe par l'agent."

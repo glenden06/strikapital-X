@@ -601,6 +601,158 @@
         "15m": 16
       },
       "evalue_le": "2026-12-21T15:45:34+00:00"
+    },
+    {
+      "symbole": "BTC",
+      "prix": 45347.01,
+      "date": "2026-12-21",
+      "heure": "18:06",
+      "jour": "lundi",
+      "verdict": "donnees perimees",
+      "sens": null,
+      "age_bougies_min": {
+        "4h": 67,
+        "1h": 67,
+        "15m": 22
+      },
+      "notes": [
+        "15m : derniere bougie fermee il y a 22 min (max 20), donnees perimees",
+        "rappelle MoonX : aucun verdict sur des donnees anciennes"
+      ],
+      "evalue_le": "2026-12-21T17:06:31+00:00"
+    },
+    {
+      "symbole": "ETH",
+      "prix": 1486.01,
+      "date": "2026-12-21",
+      "heure": "18:06",
+      "jour": "lundi",
+      "verdict": "donnees perimees",
+      "sens": null,
+      "age_bougies_min": {
+        "4h": 67,
+        "1h": 67,
+        "15m": 22
+      },
+      "notes": [
+        "15m : derniere bougie fermee il y a 22 min (max 20), donnees perimees",
+        "rappelle MoonX : aucun verdict sur des donnees anciennes"
+      ],
+      "evalue_le": "2026-12-21T17:06:31+00:00"
+    },
+    {
+      "symbole": "SOL",
+      "prix": 57.74,
+      "date": "2026-12-21",
+      "heure": "18:06",
+      "jour": "lundi",
+      "verdict": "donnees perimees",
+      "sens": null,
+      "age_bougies_min": {
+        "4h": 67,
+        "1h": 67,
+        "15m": 22
+      },
+      "notes": [
+        "15m : derniere bougie fermee il y a 22 min (max 20), donnees perimees",
+        "rappelle MoonX : aucun verdict sur des donnees anciennes"
+      ],
+      "evalue_le": "2026-12-21T17:06:31+00:00"
+    },
+    {
+      "symbole": "XAUUSD",
+      "prix": 3625.925,
+      "date": "2026-12-21",
+      "heure": "18:06",
+      "jour": "lundi",
+      "verdict": "donnees perimees",
+      "sens": null,
+      "age_bougies_min": {
+        "4h": 67,
+        "1h": 67,
+        "15m": 22
+      },
+      "notes": [
+        "15m : derniere bougie fermee il y a 22 min (max 20), donnees perimees",
+        "rappelle MoonX : aucun verdict sur des donnees anciennes"
+      ],
+      "evalue_le": "2026-12-21T17:06:31+00:00"
+    },
+    {
+      "symbole": "NAS100",
+      "prix": 27761.550000000003,
+      "date": "2026-12-21",
+      "heure": "18:06",
+      "jour": "lundi",
+      "verdict": "donnees perimees",
+      "sens": null,
+      "age_bougies_min": {
+        "4h": 67,
+        "1h": 67,
+        "15m": 22
+      },
+      "notes": [
+        "15m : derniere bougie fermee il y a 22 min (max 20), donnees perimees",
+        "rappelle MoonX : aucun verdict sur des donnees anciennes"
+      ],
+      "evalue_le": "2026-12-21T17:06:31+00:00"
+    },
+    {
+      "symbole": "SPX500",
+      "prix": 7332.200000000001,
+      "date": "2026-12-21",
+      "heure": "18:06",
+      "jour": "lundi",
+      "verdict": "donnees perimees",
+      "sens": null,
+      "age_bougies_min": {
+        "4h": 67,
+        "1h": 67,
+        "15m": 22
+      },
+      "notes": [
+        "15m : derniere bougie fermee il y a 22 min (max 20), donnees perimees",
+        "rappelle MoonX : aucun verdict sur des donnees anciennes"
+      ],
+      "evalue_le": "2026-12-21T17:06:32+00:00"
+    },
+    {
+      "symbole": "BTC",
+      "prix": 45092.18,
+      "date": "2026-12-21",
+      "heure": "18:52",
+      "jour": "lundi",
+      "verdict": "donnees perimees",
+      "sens": null,
+      "age_bougies_min": {
+        "4h": 113,
+        "1h": 53,
+        "15m": 38
+      },
+      "notes": [
+        "15m : derniere bougie fermee il y a 38 min (max 20), donnees perimees",
+        "rappelle MoonX : aucun verdict sur des donnees anciennes"
+      ],
+      "evalue_le": "2026-12-21T17:52:35+00:00"
+    },
+    {
+      "symbole": "ETH",
+      "prix": 1479.77,
+      "date": "2026-12-21",
+      "heure": "18:52",
+      "jour": "lundi",
+      "verdict": "donnees perimees",
+      "sens": null,
+      "age_bougies_min": {
+        "4h": 113,
+        "1h": 53,
+        "15m": 38
+      },
+      "notes": [
+        "15m : derniere bougie fermee il y a 38 min (max 20), donnees perimees",
+        "rappelle MoonX : aucun verdict sur des donnees anciennes"
+      ],
+      "evalue_le": "2026-12-21T17:52:35+00:00"
     }
   ]
 }
