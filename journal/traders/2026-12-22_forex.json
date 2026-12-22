@@ -1,0 +1,113 @@
+{
+  "type": "forex",
+  "date": "2026-12-22",
+  "total": 22,
+  "credibles": [
+    {
+      "id": "6a68737fab8940e8e79a7c02",
+      "nom": "Alex09",
+      "trades": 178,
+      "winRate": 62.92,
+      "pnl": 639293.0,
+      "copiers": 213,
+      "k1": null
+    },
+    {
+      "id": "6a68737aab8940e8e79a7c01",
+      "nom": "Helios777",
+      "trades": 181,
+      "winRate": 62.98,
+      "pnl": 739292.0,
+      "copiers": 183,
+      "k1": null
+    },
+    {
+      "id": "6a687381ab8940e8e79a7c03",
+      "nom": "LerisTCHO",
+      "trades": 178,
+      "winRate": 62.92,
+      "pnl": 198388.32,
+      "copiers": 92,
+      "k1": null
+    }
+  ],
+  "anomalies": [
+    {
+      "nom": "toros8",
+      "probleme": "winRate incoherent avec gagnants/total"
+    },
+    {
+      "nom": "Eroci",
+      "probleme": "winRate incoherent avec gagnants/total, P&L en dollars positif mais P&L en pips negatif"
+    },
+    {
+      "nom": "seireos",
+      "probleme": "P&L en dollars positif mais P&L en pips negatif"
+    },
+    {
+      "nom": "Nasdc",
+      "probleme": "plus de trades gagnants que de trades, winRate incoherent avec gagnants/total, moins de 50 trades, P&L en dollars positif mais P&L en pips negatif"
+    },
+    {
+      "nom": "MoneyMaker",
+      "probleme": "plus de trades gagnants que de trades, winRate incoherent avec gagnants/total, moins de 50 trades"
+    },
+    {
+      "nom": "BrainWake",
+      "probleme": "winRate incoherent avec gagnants/total, P&L en dollars positif mais P&L en pips negatif"
+    },
+    {
+      "nom": "waizy9",
+      "probleme": "plus de trades gagnants que de trades, winRate incoherent avec gagnants/total, moins de 50 trades, P&L en dollars positif mais P&L en pips negatif"
+    },
+    {
+      "nom": "ESCAPEX",
+      "probleme": "plus de trades gagnants que de trades, winRate incoherent avec gagnants/total, moins de 50 trades"
+    },
+    {
+      "nom": "French100x",
+      "probleme": "plus de trades gagnants que de trades, winRate incoherent avec gagnants/total, P&L en dollars positif mais P&L en pips negatif"
+    },
+    {
+      "nom": "Hero1",
+      "probleme": "plus de trades gagnants que de trades, winRate incoherent avec gagnants/total, moins de 50 trades, P&L en dollars positif mais P&L en pips negatif"
+    },
+    {
+      "nom": "DeFiDegen",
+      "probleme": "P&L en dollars positif mais P&L en pips negatif"
+    },
+    {
+      "nom": "Alpha13",
+      "probleme": "P&L en dollars positif mais P&L en pips negatif"
+    },
+    {
+      "nom": "0xFx",
+      "probleme": "plus de trades gagnants que de trades, winRate incoherent avec gagnants/total, moins de 50 trades, P&L en dollars positif mais P&L en pips negatif"
+    },
+    {
+      "nom": "CnTraderT",
+      "probleme": "winRate incoherent avec gagnants/total, P&L en dollars positif mais P&L en pips negatif"
+    },
+    {
+      "nom": "拉盘猴",
+      "probleme": "winRate incoherent avec gagnants/total, P&L en dollars positif mais P&L en pips negatif"
+    },
+    {
+      "nom": "Fisher",
+      "probleme": "winRate incoherent avec gagnants/total"
+    },
+    {
+      "nom": "Winstreakable",
+      "probleme": "plus de trades gagnants que de trades, winRate incoherent avec gagnants/total, moins de 50 trades, P&L en dollars positif mais P&L en pips negatif"
+    },
+    {
+      "nom": "陈阳",
+      "probleme": "plus de trades gagnants que de trades, winRate incoherent avec gagnants/total, moins de 50 trades, P&L en dollars positif mais P&L en pips negatif"
+    },
+    {
+      "nom": "Whale33",
+      "probleme": "winRate incoherent avec gagnants/total, P&L en dollars positif mais P&L en pips negatif"
+    }
+  ],
+  "note": "MoonX n'expose pas les positions ouvertes de ces traders : aucune confirmation directionnelle possible."
+}
