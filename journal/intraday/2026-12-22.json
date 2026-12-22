@@ -527,6 +527,203 @@
         "15m": 7
       },
       "evalue_le": "2026-12-22T14:52:00+00:00"
+    },
+    {
+      "symbole": "BTC",
+      "prix": 45433.98,
+      "date": "2026-12-22",
+      "heure": "17:51",
+      "jour": "mardi",
+      "sens": "short",
+      "verdict": "bloque",
+      "conditions": {
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "repli_15m": true,
+        "elan_15m": true,
+        "elan_1h": false,
+        "force_1h": false,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": true,
+      "bonus": 3,
+      "conditions_manquantes": [],
+      "plan": {
+        "type": "au prix",
+        "entree": 45434.0,
+        "stop": 45838.0,
+        "cible": 44626.0,
+        "ratio": 2.0,
+        "distance_stop_pct": 0.89
+      },
+      "session": "session ouverte (14:30-19:00)",
+      "filtres": [
+        "position deja ouverte dans le meme groupe : BTC short (swing) (une seule par groupe)"
+      ],
+      "atr_1h_pct": 0.89,
+      "age_bougies_min": {
+        "4h": 52,
+        "1h": 52,
+        "15m": 7
+      },
+      "evalue_le": "2026-12-22T16:51:45+00:00"
+    },
+    {
+      "symbole": "ETH",
+      "prix": 1471.87,
+      "date": "2026-12-22",
+      "heure": "17:51",
+      "jour": "mardi",
+      "verdict": "pas de tendance",
+      "sens": null,
+      "age_bougies_min": {
+        "4h": 52,
+        "1h": 52,
+        "15m": 7
+      },
+      "session": "session ouverte (14:30-19:00)",
+      "filtres": [],
+      "notes": [
+        "4h sans sens clair (prix et EMA 20 de part et d'autre de l'EMA 50) : on ne trade pas ce marche aujourd'hui"
+      ],
+      "evalue_le": "2026-12-22T16:51:45+00:00"
+    },
+    {
+      "symbole": "SOL",
+      "prix": 57.55,
+      "date": "2026-12-22",
+      "heure": "17:51",
+      "jour": "mardi",
+      "verdict": "pas de tendance",
+      "sens": null,
+      "age_bougies_min": {
+        "4h": 52,
+        "1h": 52,
+        "15m": 7
+      },
+      "session": "session ouverte (14:30-19:00)",
+      "filtres": [],
+      "notes": [
+        "4h sans sens clair (prix et EMA 20 de part et d'autre de l'EMA 50) : on ne trade pas ce marche aujourd'hui"
+      ],
+      "evalue_le": "2026-12-22T16:51:45+00:00"
+    },
+    {
+      "symbole": "XAUUSD",
+      "prix": 3597.0299999999997,
+      "date": "2026-12-22",
+      "heure": "17:51",
+      "jour": "mardi",
+      "sens": "short",
+      "verdict": "a surveiller",
+      "conditions": {
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "repli_15m": true,
+        "elan_15m": false,
+        "elan_1h": false,
+        "force_1h": false,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": true,
+      "bonus": 2,
+      "conditions_manquantes": [],
+      "plan": {
+        "type": "au prix",
+        "entree": 3597.03,
+        "stop": 3613.04,
+        "cible": 3565.0,
+        "ratio": 2.0,
+        "distance_stop_pct": 0.45
+      },
+      "session": "session ouverte (14:30-18:00)",
+      "filtres": [],
+      "atr_1h_pct": 0.44,
+      "age_bougies_min": {
+        "4h": 52,
+        "1h": 52,
+        "15m": 7
+      },
+      "evalue_le": "2026-12-22T16:51:45+00:00"
+    },
+    {
+      "symbole": "NAS100",
+      "prix": 27458.55,
+      "date": "2026-12-22",
+      "heure": "17:51",
+      "jour": "mardi",
+      "sens": "long",
+      "verdict": "pas de setup",
+      "conditions": {
+        "sens_4h": true,
+        "aligne_1h": false,
+        "pas_etire": true,
+        "volatilite": true,
+        "repli_15m": true,
+        "elan_15m": false,
+        "elan_1h": false,
+        "force_1h": false,
+        "rsi_sain": false
+      },
+      "obligatoires_ok": false,
+      "bonus": 1,
+      "conditions_manquantes": [
+        "1h dans le même sens : prix et EMA 20 1h du même côté de l'EMA 50 1h."
+      ],
+      "plan": null,
+      "session": "session ouverte (15:45-19:00)",
+      "filtres": [],
+      "atr_1h_pct": 0.37,
+      "age_bougies_min": {
+        "4h": 52,
+        "1h": 52,
+        "15m": 7
+      },
+      "evalue_le": "2026-12-22T16:51:45+00:00"
+    },
+    {
+      "symbole": "SPX500",
+      "prix": 7309.049999999999,
+      "date": "2026-12-22",
+      "heure": "17:51",
+      "jour": "mardi",
+      "sens": "long",
+      "verdict": "a surveiller",
+      "conditions": {
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "repli_15m": true,
+        "elan_15m": false,
+        "elan_1h": false,
+        "force_1h": false,
+        "rsi_sain": false
+      },
+      "obligatoires_ok": true,
+      "bonus": 1,
+      "conditions_manquantes": [],
+      "plan": {
+        "type": "au prix",
+        "entree": 7309.05,
+        "stop": 7292.93,
+        "cible": 7341.3,
+        "ratio": 2.0,
+        "distance_stop_pct": 0.22
+      },
+      "session": "session ouverte (15:45-19:00)",
+      "filtres": [],
+      "atr_1h_pct": 0.22,
+      "age_bougies_min": {
+        "4h": 52,
+        "1h": 52,
+        "15m": 7
+      },
+      "evalue_le": "2026-12-22T16:51:45+00:00"
     }
   ]
 }
