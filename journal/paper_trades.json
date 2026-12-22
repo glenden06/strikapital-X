@@ -15,7 +15,7 @@
     "raison": "Tendance 1d et 4h baissieres alignees (sous EMA 20/50/200), rebond rejete a 51100 le 09/12, Fed restrictive et aversion au risque. Stop au-dessus de l'EMA 20 4h et du plus haut 4h du 10/12 (48823), cible au-dessus du creux du 06/12. Risque identifie : stochastique 4h en survente.",
     "statut": "ouvert",
     "ouvert_le": "2026-12-11T07:14:09+00:00",
-    "verifie_le": "2026-12-22T08:45:00+00:00",
+    "verifie_le": "2026-12-22T09:00:00+00:00",
     "modifications": [
       {
         "le": "2026-12-22T06:35:53+00:00",
@@ -30,7 +30,7 @@
         "raison": "Niveau +1R (44747.4) atteint : regle de gestion, stop loss ramene au prix d'entree avant l'inflation PCE du 23/12"
       }
     ],
-    "pnl_latent_usdt": 6.56,
-    "dernier_prix": 45470.13
+    "pnl_latent_usdt": 6.09,
+    "dernier_prix": 45569.63
   }
 ]
