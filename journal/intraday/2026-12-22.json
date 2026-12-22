@@ -208,6 +208,128 @@
         "15m": 11
       },
       "evalue_le": "2026-12-22T07:41:11+00:00"
+    },
+    {
+      "symbole": "BTC",
+      "prix": 45454.01,
+      "date": "2026-12-22",
+      "heure": "09:51",
+      "jour": "mardi",
+      "sens": "short",
+      "verdict": "a surveiller",
+      "conditions": {
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "repli_15m": false,
+        "elan_15m": false,
+        "elan_1h": false,
+        "force_1h": true,
+        "rsi_sain": false
+      },
+      "obligatoires_ok": true,
+      "bonus": 1,
+      "conditions_manquantes": [],
+      "plan": {
+        "type": "au prix",
+        "entree": 45454.0,
+        "stop": 45855.0,
+        "cible": 44652.0,
+        "ratio": 2.0,
+        "distance_stop_pct": 0.88
+      },
+      "session": "session ouverte (09:00-12:00)",
+      "filtres": [
+        "position deja ouverte dans le meme groupe : BTC short (swing) (une seule par groupe)"
+      ],
+      "atr_1h_pct": 0.89,
+      "age_bougies_min": {
+        "4h": 52,
+        "1h": 52,
+        "15m": 7
+      },
+      "evalue_le": "2026-12-22T08:51:52+00:00"
+    },
+    {
+      "symbole": "ETH",
+      "prix": 1467.97,
+      "date": "2026-12-22",
+      "heure": "09:51",
+      "jour": "mardi",
+      "verdict": "pas de tendance",
+      "sens": null,
+      "age_bougies_min": {
+        "4h": 52,
+        "1h": 52,
+        "15m": 7
+      },
+      "session": "session ouverte (09:00-12:00)",
+      "filtres": [],
+      "notes": [
+        "4h sans sens clair (prix et EMA 20 de part et d'autre de l'EMA 50) : on ne trade pas ce marche aujourd'hui"
+      ],
+      "evalue_le": "2026-12-22T08:51:52+00:00"
+    },
+    {
+      "symbole": "SOL",
+      "prix": 57.35,
+      "date": "2026-12-22",
+      "heure": "09:51",
+      "jour": "mardi",
+      "verdict": "pas de tendance",
+      "sens": null,
+      "age_bougies_min": {
+        "4h": 52,
+        "1h": 52,
+        "15m": 7
+      },
+      "session": "session ouverte (09:00-12:00)",
+      "filtres": [],
+      "notes": [
+        "4h sans sens clair (prix et EMA 20 de part et d'autre de l'EMA 50) : on ne trade pas ce marche aujourd'hui"
+      ],
+      "evalue_le": "2026-12-22T08:51:52+00:00"
+    },
+    {
+      "symbole": "XAUUSD",
+      "prix": 3593.27,
+      "date": "2026-12-22",
+      "heure": "09:51",
+      "jour": "mardi",
+      "sens": "short",
+      "verdict": "setup valide",
+      "conditions": {
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "repli_15m": false,
+        "elan_15m": false,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": true,
+      "bonus": 3,
+      "conditions_manquantes": [],
+      "plan": {
+        "type": "ordre limite sur l'EMA 20 15 min",
+        "entree": 3600.73,
+        "stop": 3614.67,
+        "cible": 3572.85,
+        "ratio": 2.0,
+        "distance_stop_pct": 0.39
+      },
+      "session": "session ouverte (09:00-12:00)",
+      "filtres": [],
+      "atr_1h_pct": 0.39,
+      "age_bougies_min": {
+        "4h": 52,
+        "1h": 52,
+        "15m": 7
+      },
+      "evalue_le": "2026-12-22T08:51:52+00:00"
     }
   ]
 }
