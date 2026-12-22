@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-22",
+  "jour": "mardi",
+  "enregistre_le": "2026-12-22T07:42:11+00:00",
+  "evenements": [
+    {
+      "heure": "14:15",
+      "titre": "ADP hebdomadaire US (emploi prive, estimation preliminaire)",
+      "importance": "moyen",
+      "marches": [
+        "NAS100",
+        "SPX500",
+        "XAUUSD"
+      ],
+      "source": "ADP via Morningstar, https://www.morningstar.com/news/pr-newswire/20261215ny20327/adp-national-employment-report-preliminary-estimate-for-november-28-2026"
+    },
+    {
+      "heure": "16:00",
+      "titre": "Confiance des consommateurs US (Conference Board, decembre)",
+      "importance": "moyen",
+      "marches": [
+        "NAS100",
+        "SPX500",
+        "XAUUSD"
+      ],
+      "source": "Investrade, https://investrade.com/weekly-event-calendar-12-21-2026-12-25-2026/ ; FinPip, https://finpip.com/news/economic-calendar-dec-21-25-2026/"
+    },
+    {
+      "heure": "16:00",
+      "titre": "Indice Richmond Fed US (decembre)",
+      "importance": "moyen",
+      "marches": [
+        "NAS100",
+        "SPX500",
+        "XAUUSD"
+      ],
+      "source": "Investrade, https://investrade.com/weekly-event-calendar-12-21-2026-12-25-2026/"
+    },
+    {
+      "heure": "19:00",
+      "titre": "Adjudication US obligations 20 ans (16 Md$)",
+      "importance": "moyen",
+      "marches": [
+        "NAS100",
+        "SPX500",
+        "XAUUSD"
+      ],
+      "source": "Investrade (source unique), https://investrade.com/weekly-event-calendar-12-21-2026-12-25-2026/"
+    }
+  ]
+}
