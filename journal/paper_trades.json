@@ -69,5 +69,26 @@
     "pnl_usdt": -10.85,
     "pnl_pct_capital": -1.08,
     "r_multiple": -1.0
+  },
+  {
+    "id": "20261223-64b799",
+    "symbole": "BTC",
+    "marche": "crypto",
+    "sens": "long",
+    "entree": 46923.0,
+    "stop": 46401.4,
+    "cible": 47966.2,
+    "rr": 2.0,
+    "risque_usdt": 9.89,
+    "notionnel_usdt": 889.7,
+    "levier_implicite": 0.9,
+    "type": "intraday",
+    "date_jour": "2026-12-23",
+    "horizon": "intraday, fermeture forcee le soir",
+    "raison": "Tendance 4h haussiere, 1h alignee, repli 15 min fait, ratio 2.0",
+    "statut": "ouvert",
+    "ouvert_le": "2026-12-23T16:52:42+00:00",
+    "verifie_le": "2026-12-23T16:52:42+00:00",
+    "modifications": []
   }
 ]
