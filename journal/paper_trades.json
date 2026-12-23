@@ -58,9 +58,9 @@
     "raison": "Setup valide 09:51 : tendance 4h haussiere, 1h aligne, repli 15 min, ratio 2.0",
     "statut": "ouvert",
     "ouvert_le": "2026-12-23T08:52:01+00:00",
-    "verifie_le": "2026-12-23T11:00:00+00:00",
+    "verifie_le": "2026-12-23T12:00:00+00:00",
     "modifications": [],
-    "pnl_latent_usdt": -2.62,
-    "dernier_prix": 1518.28
+    "pnl_latent_usdt": -1.43,
+    "dernier_prix": 1520.41
   }
 ]
