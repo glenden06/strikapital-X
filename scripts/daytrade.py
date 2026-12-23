@@ -13,7 +13,7 @@ Usage :
   python -I scripts/daytrade.py regles
   python -I scripts/daytrade.py agenda --fichier F.json         # enregistre l'agenda du jour (veilleur news)
   python -I scripts/daytrade.py agenda                          # affiche l'agenda du jour
-  python -I scripts/daytrade.py evaluer SYMBOLE F4H F1H F15M     # verdict intraday
+  python -I scripts/daytrade.py evaluer SYMBOLE F4H F1H F15M --f1d F1D --bougies B15M   # verdict intraday
   python -I scripts/daytrade.py jour                            # bilan du jour, verrou, gestion suggeree
   python -I scripts/daytrade.py cloture [--raison "..."]        # ferme les positions fictives intraday au dernier prix
 """
@@ -30,7 +30,7 @@ import journal as J  # noqa: E402
 REGLES = J.ROOT / "config" / "daytrade.json"
 DOSSIER = J.JOURNAL / "intraday"
 PRIX_MAX_AGE = timedelta(minutes=30)
-TF_MINUTES = {"15m": 15, "1h": 60, "4h": 240}
+TF_MINUTES = {"15m": 15, "1h": 60, "4h": 240, "1d": 1440}
 
 
 def regles():
@@ -191,15 +191,53 @@ def controle_ouverture(sym, sens, entree, stop, trades):
     return refus
 
 
-def evaluer(sym, d4, d1, d15, cfg, dt):
+def bougies_fermees(bougies, dt_utc, n):
+    """Les n dernieres bougies 15 min FERMEES (la bougie en formation est exclue)."""
+    if isinstance(bougies, dict):
+        bougies = bougies.get("candles", [])
+    fin_max = dt_utc.timestamp() * 1000
+    ok = [c for c in bougies if isinstance(c, dict) and c.get("time") is not None and c["time"] + 15 * 60000 <= fin_max]
+    return sorted(ok, key=lambda c: c["time"])[-n:]
+
+
+def stop_structure(sens, entree, bougies, atr1, cfg, frais_pct):
+    """Stop loss sous le dernier creux (achat) ou au-dessus du dernier sommet (vente) des bougies 15 min fermees.
+    Renvoie (stop, distance, note, ok). ok = False si le creux/sommet est trop loin (stop loss trop large)."""
+    ss = cfg["setup"]["stop_structure"]
+    h = sens == "long"
+    marge = ss["marge_atr_1h"] * atr1
+    d_min = max(ss["min_atr_1h"] * atr1, entree * frais_pct / cfg["setup"]["frais_max_pct_du_risque"])
+    d_max = ss["max_atr_1h"] * atr1
+    if not bougies:
+        return None, None, "bougies 15 min absentes : stop loss de structure impossible", False
+    if h:
+        creux = min(c["low"] for c in bougies)
+        stop = creux - marge
+        dist = entree - stop
+        note = f"stop loss sous le creux 15 min de {creux:g}"
+    else:
+        sommet = max(c["high"] for c in bougies)
+        stop = sommet + marge
+        dist = stop - entree
+        note = f"stop loss au-dessus du sommet 15 min de {sommet:g}"
+    if dist < d_min:
+        dist = d_min
+        stop = entree - dist if h else entree + dist
+        note += " (elargi au minimum : bruit du marche et frais)"
+    if dist > d_max:
+        return (entree - dist if h else entree + dist), dist, note + f" : trop loin ({dist / atr1:.2f} ATR 1h, max {ss['max_atr_1h']})", False
+    return stop, dist, note, True
+
+
+def evaluer(sym, d1d, d4, d1, d15, bougies15, cfg, dt):
+    """Meme logique que evaluerJour() dans scripts/mobile_template.html : garder les deux identiques."""
     st = cfg["setup"]
     dt_utc = dt.astimezone(timezone.utc)
     p = d15.get("lastPrice") or d1.get("lastPrice") or d4.get("lastPrice")
     base = {"symbole": sym, "prix": p, "date": dt.date().isoformat(), "heure": dt.strftime("%H:%M"),
-            "jour": J.JOURS[dt.weekday()]}
-    perimes = []
-    ages = {}
-    for d, tf in ((d4, "4h"), (d1, "1h"), (d15, "15m")):
+            "jour": J.JOURS[dt.weekday()], "version_strategie": cfg.get("version")}
+    perimes, ages = [], {}
+    for d, tf in ((d1d, "1d"), (d4, "4h"), (d1, "1h"), (d15, "15m")):
         age, err = fraicheur(d, tf, cfg, dt_utc)
         ages[tf] = None if age is None else round(age)
         if err:
@@ -209,37 +247,49 @@ def evaluer(sym, d4, d1, d15, cfg, dt):
     if perimes:
         return {**base, "verdict": "donnees perimees", "sens": None, "age_bougies_min": ages,
                 "notes": perimes + ["rappelle MoonX : aucun verdict sur des donnees anciennes"]}
-    e20_4, e50_4 = _ind(d4, "indicators", "ema", "ema20"), _ind(d4, "indicators", "ema", "ema50")
-    e20_1, e50_1 = _ind(d1, "indicators", "ema", "ema20"), _ind(d1, "indicators", "ema", "ema50")
-    atr1 = _ind(d1, "indicators", "atr", "value")
-    atr1_pct = _ind(d1, "indicators", "atr", "percentOfPrice")
-    adx1 = _ind(d1, "indicators", "adx", "adx")
-    dir1 = _ind(d1, "indicators", "adx", "direction")
-    macd1 = _ind(d1, "indicators", "macd", "trend")
-    e20_15 = _ind(d15, "indicators", "ema", "ema20")
-    atr15 = _ind(d15, "indicators", "atr", "value")
-    k15 = _ind(d15, "indicators", "stochastic", "k")
-    rsi15 = _ind(d15, "indicators", "rsi", "value")
-    macd15 = _ind(d15, "indicators", "macd", "trend")
+    g = _ind
+    e20_d, e50_d = g(d1d, "indicators", "ema", "ema20"), g(d1d, "indicators", "ema", "ema50")
+    e20_4, e50_4 = g(d4, "indicators", "ema", "ema20"), g(d4, "indicators", "ema", "ema50")
+    e20_1, e50_1 = g(d1, "indicators", "ema", "ema20"), g(d1, "indicators", "ema", "ema50")
+    atr1 = g(d1, "indicators", "atr", "value")
+    atr1_pct = g(d1, "indicators", "atr", "percentOfPrice")
+    adx1, dir1 = g(d1, "indicators", "adx", "adx"), g(d1, "indicators", "adx", "direction")
+    macd1 = g(d1, "indicators", "macd", "trend")
+    e20_15, atr15 = g(d15, "indicators", "ema", "ema20"), g(d15, "indicators", "atr", "value")
+    k15, rsi15 = g(d15, "indicators", "stochastic", "k"), g(d15, "indicators", "rsi", "value")
+    macd15 = g(d15, "indicators", "macd", "trend")
     if None in (e20_4, e50_4, e20_1, e50_1, atr1):
         return {**base, "verdict": "donnee indisponible", "sens": None, "notes": ["EMA ou ATR manquants"]}
+    tendance_1d = None
+    if e20_d is not None and e50_d is not None:
+        tendance_1d = "hausse" if p > e50_d and e20_d > e50_d else "baisse" if p < e50_d and e20_d < e50_d else "neutre"
     if p > e50_4 and e20_4 > e50_4:
         sens = "long"
     elif p < e50_4 and e20_4 < e50_4:
         sens = "short"
     else:
-        return {**base, "verdict": "pas de tendance", "sens": None, "age_bougies_min": ages,
+        return {**base, "verdict": "pas de tendance", "sens": None, "age_bougies_min": ages, "tendance_1d": tendance_1d,
                 "session": etat_session(cfg, sym, dt)[1], "filtres": [],
                 "notes": ["4h sans sens clair (prix et EMA 20 de part et d'autre de l'EMA 50) : on ne trade pas ce marche aujourd'hui"]}
     h = sens == "long"
     fam = famille(cfg, sym)
     vmin, vmax = cfg["volatilite_atr_1h_pct"][fam]
+    # prix d'entree : au prix si repli fait, sinon ordre limite sur l'EMA 20 15 min
+    repli = e20_15 is not None and atr15 is not None and abs(p - e20_15) <= atr15
+    entree = p
+    if not repli and e20_15 is not None and ((h and e20_15 < p) or (not h and e20_15 > p)):
+        entree = e20_15
+    frais_pct = J.config()["frais_aller_retour_pct"] / 100.0 * 100  # en %
+    stop, dist, note_stop, stop_ok = stop_structure(sens, entree, bougies_fermees(bougies15, dt_utc, st["stop_structure"]["bougies_15m"]),
+                                                    atr1, cfg, frais_pct / 100.0)
     c = {
+        "pas_contre_1d": tendance_1d is not None and tendance_1d != ("baisse" if h else "hausse"),
         "sens_4h": True,
         "aligne_1h": (p > e50_1 and e20_1 > e50_1) if h else (p < e50_1 and e20_1 < e50_1),
         "pas_etire": k15 is not None and rsi15 is not None and ((k15 < 80 and rsi15 < 70) if h else (k15 > 20 and rsi15 > 30)),
         "volatilite": atr1_pct is not None and vmin <= atr1_pct <= vmax,
-        "repli_15m": e20_15 is not None and atr15 is not None and abs(p - e20_15) <= atr15,
+        "stop_structure": bool(stop_ok),
+        "repli_15m": repli,
         "elan_15m": macd15 == ("bullish" if h else "bearish"),
         "elan_1h": macd1 == ("bullish" if h else "bearish"),
         "force_1h": adx1 is not None and adx1 >= 20 and dir1 == ("up" if h else "down"),
@@ -255,18 +305,14 @@ def evaluer(sym, d4, d1, d15, cfg, dt):
     else:
         verdict = "pas de setup"
     plan = None
-    if verdict != "pas de setup":
-        entree = p
-        # hors zone de repli : on attend le retour du prix sur l'EMA 20 15 min (ordre limite), sans courir apres
-        if not c["repli_15m"] and e20_15 is not None and ((h and e20_15 < p) or (not h and e20_15 > p)):
-            entree = e20_15
+    if stop is not None and dist:
         sg = 1 if h else -1
+        rr = st["rr_cible"]
         plan = {"type": "au prix" if entree == p else "ordre limite sur l'EMA 20 15 min",
-                "entree": arrondi(entree, p), "stop": arrondi(entree - sg * st["stop_atr_1h"] * atr1, p),
-                "cible": arrondi(entree + sg * st["cible_atr_1h"] * atr1, p),
-                "ratio": round(st["cible_atr_1h"] / st["stop_atr_1h"], 2),
-                "distance_stop_pct": round(st["stop_atr_1h"] * atr1 / entree * 100, 2)}
-    # filtres : session, news, journee
+                "entree": arrondi(entree, p), "stop": arrondi(stop, p), "cible": arrondi(entree + sg * rr * dist, p),
+                "ratio": rr, "distance_stop_pct": round(dist / entree * 100, 2),
+                "distance_stop_atr_1h": round(dist / atr1, 2), "stop_loss": note_stop,
+                "plus_1r": arrondi(entree + sg * dist, p), "plus_2r": arrondi(entree + sg * 2 * dist, p)}
     filtres = []
     ouverte, txt_sess = etat_session(cfg, sym, dt)
     if not ouverte:
@@ -282,15 +328,15 @@ def evaluer(sym, d4, d1, d15, cfg, dt):
     if b["verrou"]:
         filtres.append("journee arretee : " + ", ".join(b["raisons_verrou"]))
     groupes = J.load_json(J.ROOT / "config" / "strategie.json", {}).get("groupes_correles", [])
-    for g in groupes:
-        if sym in g:
-            deja = [f"{t['symbole']} {t['sens']} ({t.get('type', 'swing')})" for t in J.ouverts(trades) if t["symbole"] in g]
+    for gr in groupes:
+        if sym in gr:
+            deja = [f"{t['symbole']} {t['sens']} ({t.get('type', 'swing')})" for t in J.ouverts(trades) if t["symbole"] in gr]
             if deja:
                 filtres.append(f"position deja ouverte dans le meme groupe : {', '.join(deja)} (une seule par groupe)")
     if verdict == "setup valide" and filtres:
         verdict = "bloque"
-    return {**base, "sens": sens, "verdict": verdict, "conditions": c, "obligatoires_ok": oblig, "bonus": bonus,
-            "conditions_manquantes": manquantes, "plan": plan, "session": txt_sess, "filtres": filtres,
+    return {**base, "sens": sens, "tendance_1d": tendance_1d, "verdict": verdict, "conditions": c, "obligatoires_ok": oblig,
+            "bonus": bonus, "conditions_manquantes": manquantes, "plan": plan, "session": txt_sess, "filtres": filtres,
             "atr_1h_pct": atr1_pct, "age_bougies_min": ages}
 
 
@@ -353,20 +399,25 @@ def cmd_agenda(a):
 
 def cmd_evaluer(a):
     cfg = regles()
-    fichiers = [Path(a.f4h), Path(a.f1h), Path(a.f15m)]
+    fichiers = [Path(a.f1d), Path(a.f4h), Path(a.f1h), Path(a.f15m)]
     ds = [J.load_json(f, None) for f in fichiers]
     if not all(isinstance(d, dict) for d in ds):
-        J.die("Fichiers d'indicateurs illisibles (sorties brutes de get_technical_indicators en 4h, 1h, 15m attendues)")
+        J.die("Fichiers d'indicateurs illisibles (sorties brutes de get_technical_indicators en 1d, 4h, 1h, 15m attendues)")
+    bougies = J.load_json(Path(a.bougies), None)
+    if isinstance(bougies, dict) and bougies.get("interval") not in (None, "15m"):
+        J.die(f"Le fichier de bougies doit etre en 15m, pas {bougies.get('interval')}")
+    if not (isinstance(bougies, list) or (isinstance(bougies, dict) and isinstance(bougies.get("candles"), list))):
+        J.die("Fichier de bougies illisible (sortie brute de get_candles en 15m attendue)")
     sym = a.symbole.upper()
-    for d, tf in zip(ds, ("4h", "1h", "15m")):
+    for d, tf in zip(ds, ("1d", "4h", "1h", "15m")):
         if d.get("interval") != tf:
-            J.die(f"Ordre des fichiers : 4h, 1h, 15m. Le fichier attendu en {tf} contient l'intervalle {d.get('interval')}")
+            J.die(f"Le fichier attendu en {tf} contient l'intervalle {d.get('interval')}")
     for d in ds:
         norm = str(d.get("symbol", sym)).replace("/", "").upper()
         if not norm.startswith(sym):
             J.die(f"Le fichier contient {d.get('symbol')} et non {sym}")
     dt = maintenant()
-    res = evaluer(sym, *ds, cfg, dt)
+    res = evaluer(sym, *ds, bougies, cfg, dt)
     DOSSIER.mkdir(parents=True, exist_ok=True)
     f = DOSSIER / f"{dt.date().isoformat()}.json"
     tout = J.load_json(f, {"date": dt.date().isoformat(), "scans": []})
@@ -394,10 +445,16 @@ def cmd_jour(_):
         r = abs(t["entree"] - t["stop"])
         gain_r = round((px - t["entree"]) * (1 if t["sens"] == "long" else -1) / r, 2) if r else 0
         stop_au_be = (t["stop"] >= t["entree"]) if t["sens"] == "long" else (t["stop"] <= t["entree"])
-        if gain_r >= 1 and not stop_au_be:
-            actions.append({"id": t["id"], "action": "monter le stop loss au prix d'entree",
-                            "commande": f"python -I scripts/journal.py modifier {t['id']} --stop {t['entree']} --raison \"+1R atteint : stop loss au prix d'entree\"",
+        r_init = abs(t["entree"] - (t["modifications"][0]["avant"]["stop"] if t.get("modifications") else t["stop"]))
+        plus1 = t["entree"] + (r_init if t["sens"] == "long" else -r_init)
+        stop_a_1r = (t["stop"] >= plus1) if t["sens"] == "long" else (t["stop"] <= plus1)
+        gain_r = round((px - t["entree"]) * (1 if t["sens"] == "long" else -1) / r_init, 2) if r_init else 0
+        if gain_r >= 2 and not stop_a_1r:
+            p1 = round(plus1, 8)
+            actions.append({"id": t["id"], "action": "remonter le stop loss a +1R (gain garanti)",
+                            "commande": f"python -I scripts/journal.py modifier {t['id']} --stop {p1} --raison \"+2R atteint : stop loss a +1R\"",
                             "gain_r": gain_r})
+
         else:
             actions.append({"id": t["id"], "action": "garder", "gain_r": gain_r})
     if minutes_du_jour(dt) >= hm(cfg["cloture_forcee"]) and b["ouverts"]:
@@ -437,6 +494,8 @@ def main():
     sub.add_parser("regles").set_defaults(f=cmd_regles)
     s = sub.add_parser("agenda"); s.add_argument("--fichier"); s.set_defaults(f=cmd_agenda)
     s = sub.add_parser("evaluer"); s.add_argument("symbole"); s.add_argument("f4h"); s.add_argument("f1h"); s.add_argument("f15m")
+    s.add_argument("--f1d", required=True, help="sortie brute de get_technical_indicators en 1d")
+    s.add_argument("--bougies", required=True, help="sortie brute de get_candles en 15m (limit 20)")
     s.set_defaults(f=cmd_evaluer)
     sub.add_parser("jour").set_defaults(f=cmd_jour)
     s = sub.add_parser("cloture"); s.add_argument("--raison"); s.set_defaults(f=cmd_cloture)

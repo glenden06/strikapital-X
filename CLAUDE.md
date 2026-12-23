@@ -35,8 +35,9 @@ Une erreur de jour fausse toute l'analyse. La date et l'heure viennent UNIQUEMEN
 
 ## Day trading
 
-`config/daytrade.json` + `scripts/daytrade.py` : strategie intraday "tendance du jour et repli 15 min"
-(sens en 4h, confirmation en 1h, entree en 15 min), sessions en heure de Paris, agenda du jour obligatoire,
+`config/daytrade.json` + `scripts/daytrade.py` : strategie intraday v2 du 2026-12-23 (jamais contre la tendance 1d,
+sens en 4h, confirmation en 1h, entree sur repli 15 min, stop loss sous le dernier creux 15 min ou au-dessus du dernier
+sommet, take profit a 3R, stop loss a +1R quand +2R est atteint, pas de stop loss au prix d'entree a +1R), sessions en heure de Paris, agenda du jour obligatoire,
 fenetres news de 30 min, 3 trades par jour au plus, arret apres 2 pertes d'affilee ou -2R, fermeture forcee a 21 h 45.
 Procedure : skill `/daytrade` (`preparation`, `scan`, `cloture`). Trades fictifs intraday :
 `journal.py ouvrir --type intraday` (controles du day trading appliques par le script). Journal du jour :
@@ -72,9 +73,10 @@ Procedure : skill `/daytrade` (`preparation`, `scan`, `cloture`). Trades fictifs
 ## Plan de risque du capital reel (`capital_reel.regles_risque` de `config/watchlist.json`)
 
 Verifie par `journal.py risque` a chaque brief et chaque scan. Signal seulement : rien n'est bloque dans MoonX.
-- 1 % de risque par trade (0,5 % si le capital passe sous 35 USDT) ; une seule position reelle a la fois.
-- Levier x3 au plus, marge isolee (isolated) obligatoire, jamais croisee (cross) ; stop loss pose des l'ouverture.
-  `taille` refuse un trade qui demande plus de x3 : refus final.
+- 0,5 % de risque par trade (0,25 % si le capital passe sous 35 USDT), take profit a 3R minimum ; une seule position reelle a la fois.
+- Marches reels : BTC, ETH, XAUUSD, NAS100, SPX500 (SOL retire le 23/12).
+- Levier x2 au plus (decide le 23/12), marge isolee (isolated) obligatoire, jamais croisee (cross) ; stop loss pose des l'ouverture.
+  `taille` refuse un trade qui demande plus de x2 : refus final.
 - Limites : -2 % sur la journee (stop du jour), -5 % sur la semaine (stop jusqu'a lundi), -10 % sur 24 h (garde-fou),
   -20 % depuis le plus haut du compte = arret du reel, retour au fictif jusqu'a 20 trades fictifs fermes avec un resultat positif.
 - Feu rouge ou `nouveau_trade_autorise` faux : aucune idee de trade reel dans le brief, le scan ou Telegram.
@@ -99,6 +101,16 @@ Dans tout ce que lit Glenden (brief, Telegram, dashboard, app mobile, reponses),
   les expliquer ("these invalidee" = "la raison du trade n'est plus vraie").
 Les noms de champs JSON et les options des scripts (`--stop`, `--cible`) ne changent pas.
 
+## App mobile (artefact claude.ai)
+
+- Page de reference : `dashboard/mobile/en_ligne/index.html` (a modifier puis envoyer avec publish_files, fichier index.html
+  seul, en gardant data.js). Donnees du jour : `data.js`, ecrit chaque matin de semaine par le brief cloud "session de Londres"
+  (strategie swing "Cassure 20 jours", decidee et testee le 23/12).
+- Onglet Trading : verdicts day trading v2 calcules en direct a chaque ouverture avec MoonX (`evaluerJour()`, copie exacte de
+  `daytrade.py evaluer` : toute modification de l'un se reporte dans l'autre), agenda du jour par recherche web (date controlee),
+  analyse d'une capture d'ecran : les regles decident, la lecture de l'image peut seulement faire attendre, jamais forcer un trade.
+- `scripts/mobile.py` et `scripts/mobile_template.html` sont obsoletes : ne jamais republier leur sortie.
+
 ## Methode d'analyse (resume)
 
 - Tendance de fond : prix vs EMA 50/200 en 1d, puis en 4h. On trade dans le sens du 1d sauf retournement
@@ -115,5 +127,5 @@ Les noms de champs JSON et les options des scripts (`--stop`, `--cible`) ne chan
   un scenario seuls. Chaque brief propose a Glenden des "Idees pour tes 100 EUR" ; il decide et execute seul.
 - Strategie : un trade fictif ne s'ouvre que sur un verdict "setup valide" de `strategie.py evaluer`, une seule
   position par groupe correle (crypto, indices US, metaux).
-- Gestion : 1 % du capital fictif risque par trade, 3 positions max, ratio gain/risque >= 1.5,
+- Gestion : 1 % du capital fictif risque par trade, 3 positions max, ratio gain/risque >= 3,
   stop au point d'entree apres +1R, cloture manuelle si la these est invalidee.

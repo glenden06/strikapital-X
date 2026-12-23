@@ -2,20 +2,20 @@
   "capital_fictif_usdt": 1000,
   "risque_par_trade_pct": 1.0,
   "max_positions_ouvertes": 3,
-  "rr_minimum": 1.5,
-  "frais_aller_retour_pct": 0.10,
+  "rr_minimum": 3.0,
+  "frais_aller_retour_pct": 0.1,
   "capital_reel": {
     "montant": 40.39,
     "devise": "USDT",
-    "risque_par_trade_pct": 1.0,
+    "risque_par_trade_pct": 0.5,
     "max_positions_ouvertes": 1,
     "perte_max_pct": 10.0,
     "pause_heures": 24,
     "regles_risque": {
-      "note": "Plan de gestion du risque du 2026-12-21 (verifie par journal.py risque). Aucun ordre : l'outil signale seulement.",
-      "risque_reduit_pct": 0.5,
+      "note": "Plan de gestion du risque du 2026-12-21 (verifie par journal.py risque). Aucun ordre : l'outil signale seulement. Mis a jour le 2026-12-23 a la demande de Glenden : 0,5 % de risque par trade (0,25 % sous 35 USDT), take profit a 3R minimum. Le 23/12 aussi : SOL retire des marches reels, levier 1 a 2x en marge isolee (decisions de Glenden, appliquees aussi par le brief de Londres).",
+      "risque_reduit_pct": 0.25,
       "seuil_risque_reduit_usdt": 35,
-      "levier_max": 3,
+      "levier_max": 2,
       "marge_obligatoire": "isolated",
       "stop_loss_obligatoire": true,
       "tolerance_risque": 1.25,
@@ -26,24 +26,78 @@
       "pic_depart_usdt": 40.39,
       "pic_depart_date": "2026-12-21",
       "trades_fictifs_pour_revenir": 20,
-      "rr_minimum": 1.5,
+      "rr_minimum": 3.0,
       "frais_max_pct_du_risque": 25,
       "compte_age_max_heures": 2
     },
-    "symboles": ["BTC", "ETH", "SOL", "XAUUSD", "NAS100", "SPX500"],
+    "symboles": [
+      "BTC",
+      "ETH",
+      "XAUUSD",
+      "NAS100",
+      "SPX500"
+    ],
     "note": "Capital reel que Glenden trade lui-meme. L'agent ne fait que calculer des tailles indicatives ; aucun ordre, aucun depot."
   },
   "instruments": [
-    {"symbole": "BTC",    "nom": "Bitcoin",        "marche": "crypto", "actif": true},
-    {"symbole": "ETH",    "nom": "Ethereum",       "marche": "crypto", "actif": true},
-    {"symbole": "SOL",    "nom": "Solana",         "marche": "crypto", "actif": true},
-    {"symbole": "XAUUSD", "nom": "Or",             "marche": "forex",  "actif": true},
-    {"symbole": "XAGUSD", "nom": "Argent",         "marche": "forex",  "actif": true},
-    {"symbole": "NAS100", "nom": "Nasdaq 100",     "marche": "forex",  "actif": true},
-    {"symbole": "SPX500", "nom": "S&P 500",        "marche": "forex",  "actif": true},
-    {"symbole": "EURUSD", "nom": "Euro / Dollar",  "marche": "forex",  "actif": true},
-    {"symbole": "USOIL",  "nom": "Petrole WTI",    "marche": "forex",  "actif": true}
+    {
+      "symbole": "BTC",
+      "nom": "Bitcoin",
+      "marche": "crypto",
+      "actif": true
+    },
+    {
+      "symbole": "ETH",
+      "nom": "Ethereum",
+      "marche": "crypto",
+      "actif": true
+    },
+    {
+      "symbole": "SOL",
+      "nom": "Solana",
+      "marche": "crypto",
+      "actif": true
+    },
+    {
+      "symbole": "XAUUSD",
+      "nom": "Or",
+      "marche": "forex",
+      "actif": true
+    },
+    {
+      "symbole": "XAGUSD",
+      "nom": "Argent",
+      "marche": "forex",
+      "actif": true
+    },
+    {
+      "symbole": "NAS100",
+      "nom": "Nasdaq 100",
+      "marche": "forex",
+      "actif": true
+    },
+    {
+      "symbole": "SPX500",
+      "nom": "S&P 500",
+      "marche": "forex",
+      "actif": true
+    },
+    {
+      "symbole": "EURUSD",
+      "nom": "Euro / Dollar",
+      "marche": "forex",
+      "actif": true
+    },
+    {
+      "symbole": "USOIL",
+      "nom": "Petrole WTI",
+      "marche": "forex",
+      "actif": true
+    }
   ],
-  "timeframes_analyse": ["4h", "1d"],
+  "timeframes_analyse": [
+    "4h",
+    "1d"
+  ],
   "timeframe_suivi": "1h"
 }

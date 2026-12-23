@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
 """
+OBSOLETE depuis le 2026-12-23 : NE PAS PUBLIER sa sortie sur l'artefact. La page de reference est
+dashboard/mobile/en_ligne/index.html et les donnees du jour (data.js) viennent du brief de Londres.
+
 App mobile Strikapital X (lecture seule).
 
 Genere dashboard/mobile/index.html a partir du dernier brief et du journal, en
@@ -127,7 +130,8 @@ def generer():
         "regles": {"rr_minimum": cfg["rr_minimum"], "frais_pct": cfg["frais_aller_retour_pct"],
                    "risque_pct": cfg["risque_par_trade_pct"], "max_positions": cfg["max_positions_ouvertes"]},
         "capital_reel": {k: cr.get(k) for k in ("montant", "devise", "risque_par_trade_pct", "perte_max_pct", "pause_heures",
-                                                "symboles")},
+                                                "symboles", "regles_risque")},
+        "daytrade": J.load_json(J.ROOT / "config" / "daytrade.json", {}),
         "garde_fou": J.bilan_mois_reel(cfg) if cr else None,
         "compte": {"maj": compte.get("maj"), **(compte.get("resume") or {})},
         "instruments": [{"symbole": i["symbole"], "nom": i["nom"], "marche": i["marche"]}

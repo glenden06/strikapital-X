@@ -217,13 +217,13 @@ Supprime tous les fichiers `tmp_*.json` (journal/prix/bougies, journal/reel, jou
 `python -I scripts/dashboard.py` (apres la validation du brief) : regenere `dashboard/index.html`, page locale
 en lecture seule. Une erreur ici se note dans le message final sans bloquer le reste.
 
-## Etape 7a bis : app mobile
+## Etape 7a bis : app mobile (ne rien publier)
 
-`python -I scripts/mobile.py` : regenere `dashboard/mobile/index.html` (page mobile en lecture seule) depuis le brief valide.
-Puis republie-la sur la page privee existante, sans en creer une nouvelle : `get_artifact` avec le `slug` de
-`config/mobile.json` pour lire la version en ligne, puis `publish_files` avec ce `slug`, `base_version` = cette version,
-et le fichier `dashboard/mobile/index.html` servi en `index.html`. Ne change jamais ses capacites declarees
-(outils MoonX de lecture, chat, et `desktop` pour les notifications de bureau des prix d'entree / stop loss / take profit). Une erreur ici se note dans le message final sans bloquer le reste.
+L'app mobile (artefact claude.ai, slug dans `config/mobile.json`) n'est plus generee par `scripts/mobile.py` :
+- sa page `index.html` de reference est `dashboard/mobile/en_ligne/index.html` (onglet Trading calcule en direct
+  avec MoonX, analyse de capture, agenda du jour par recherche web) ;
+- ses donnees du jour (`data.js`) sont ecrites par le brief cloud "Brief Strikapital X (session de Londres)".
+Ne republie JAMAIS la page depuis `scripts/mobile.py` : l'ancien modele effacerait l'onglet Trading et les donnees du jour.
 
 ## Etape 7b : envoi Telegram
 

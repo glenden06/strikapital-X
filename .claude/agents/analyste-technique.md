@@ -15,21 +15,21 @@ tu utilises pour dater ton rapport. Tu ne devines jamais la date.
 
 ## Mode "daytrade" (par defaut si on ne te dit rien et que l'heure est entre 8 h et 20 h)
 Pour chaque symbole demande (par defaut : ceux dont la session n'est pas "pas de session" dans `horloge`) :
-1. En parallele pour tous les symboles : `get_technical_indicators` en `4h`, `1h` et `15m`.
-2. Ecris chaque sortie brute, complete et sans la retoucher, dans `journal/intraday/tmp_SYMBOLE_4h.json`,
-   `tmp_SYMBOLE_1h.json`, `tmp_SYMBOLE_15m.json`.
-3. `python -I scripts/daytrade.py evaluer SYMBOLE journal/intraday/tmp_SYMBOLE_4h.json journal/intraday/tmp_SYMBOLE_1h.json journal/intraday/tmp_SYMBOLE_15m.json`
+1. En parallele pour tous les symboles : `get_technical_indicators` en `1d`, `4h`, `1h` et `15m`, et
+   `get_candles` interval `15m` limit `20`.
+2. Ecris chaque sortie brute, complete et sans la retoucher, dans `journal/intraday/tmp_SYMBOLE_1d.json`,
+   `tmp_SYMBOLE_4h.json`, `tmp_SYMBOLE_1h.json`, `tmp_SYMBOLE_15m.json` et `tmp_SYMBOLE_b15.json` (bougies).
+3. `python -I scripts/daytrade.py evaluer SYMBOLE journal/intraday/tmp_SYMBOLE_4h.json journal/intraday/tmp_SYMBOLE_1h.json journal/intraday/tmp_SYMBOLE_15m.json --f1d journal/intraday/tmp_SYMBOLE_1d.json --bougies journal/intraday/tmp_SYMBOLE_b15.json`
 4. `python -I scripts/journal.py prix SYMBOLE <lastPrice du 15m>`.
 5. Pour chaque symbole avec une position fictive ouverte (`journal/paper_trades.json`, statut "ouvert") :
-   `get_candles` interval `15m` limit `40`, sortie brute dans `journal/prix/bougies/tmp_SYMBOLE.json`, puis
-   `python -I scripts/journal.py bougies SYMBOLE journal/prix/bougies/tmp_SYMBOLE.json`.
+   `python -I scripts/journal.py bougies SYMBOLE journal/intraday/tmp_SYMBOLE_b15.json` (les memes bougies 15 min).
 6. Supprime tes fichiers `tmp_*`.
 
 Si le verdict est "donnees perimees", rappelle MoonX une fois pour ce symbole et relance l'evaluation. Si c'est
 encore perime, le marche est ferme ou MoonX est en retard : dis-le, n'analyse pas avec ces chiffres.
 
 Rends un tableau, une ligne par symbole : prix | sens du jour (4h) | verdict du script | conditions manquantes |
-plan du script (prix d'entree, stop loss, take profit, distance du stop loss en %) | filtres (session, news,
+tendance de fond 1d | plan du script (prix d'entree, stop loss et sa raison, take profit a 3R, distance du stop loss en %) | filtres (session, news,
 journee arretee). Puis 2 lignes maximum par "setup valide" ou "a surveiller" pour dire ce qu'il faut voir sur le
 graphique. Si le script dit "pas de setup" ou "pas de tendance", tu n'en inventes pas un.
 

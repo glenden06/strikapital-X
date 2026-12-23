@@ -1,44 +1,179 @@
 {
-  "nom": "Day trading : tendance du jour et repli 15 min",
-  "resume": "On fixe le sens de la journée sur les bougies de 4 heures, on le confirme sur les bougies d'1 heure, et on entre sur un petit repli en 15 minutes, seulement pendant les heures où le marché bouge vraiment. Toutes les positions sont fermées le soir : on ne garde rien la nuit.",
+  "nom": "Day trading v2 : tendance du jour, repli 15 min, stop loss sous le creux, take profit à 3R",
+  "resume": "On ne trade que dans le sens de la tendance de fond (bougies d'un jour), confirmée en 4 h et en 1 h. On entre sur un petit repli en 15 min. Le stop loss se pose juste sous le dernier creux (ou au-dessus du dernier sommet pour une vente) : on perd peu quand on a tort. Le take profit vise 3 fois le risque : on gagne beaucoup quand on a raison. Toutes les positions sont fermées le soir.",
   "fuseau": "Europe/Paris",
-  "symboles": ["BTC", "ETH", "SOL", "XAUUSD", "NAS100", "SPX500"],
+  "symboles": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "XAUUSD",
+    "NAS100",
+    "SPX500"
+  ],
   "sessions": {
-    "crypto":  {"jours": [0, 1, 2, 3, 4, 5, 6], "plages": [["09:00", "12:00"], ["14:30", "19:00"]]},
-    "metaux":  {"jours": [0, 1, 2, 3, 4], "plages": [["09:00", "12:00"], ["14:30", "18:00"]]},
-    "indices": {"jours": [0, 1, 2, 3, 4], "plages": [["15:45", "19:00"]]}
+    "crypto": {
+      "jours": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "plages": [
+        [
+          "09:00",
+          "12:00"
+        ],
+        [
+          "14:30",
+          "19:00"
+        ]
+      ]
+    },
+    "metaux": {
+      "jours": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "plages": [
+        [
+          "09:00",
+          "12:00"
+        ],
+        [
+          "14:30",
+          "18:00"
+        ]
+      ]
+    },
+    "indices": {
+      "jours": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "plages": [
+        [
+          "15:45",
+          "19:00"
+        ]
+      ]
+    }
   },
-  "famille": {"BTC": "crypto", "ETH": "crypto", "SOL": "crypto", "XAUUSD": "metaux", "XAGUSD": "metaux", "NAS100": "indices", "SPX500": "indices"},
+  "famille": {
+    "BTC": "crypto",
+    "ETH": "crypto",
+    "SOL": "crypto",
+    "XAUUSD": "metaux",
+    "XAGUSD": "metaux",
+    "NAS100": "indices",
+    "SPX500": "indices"
+  },
   "fin_nouvelles_entrees": "19:00",
   "cloture_forcee": "21:45",
-  "fraicheur_max_minutes": {"15m": 20, "1h": 75, "4h": 300},
-  "volatilite_atr_1h_pct": {"crypto": [0.30, 3.0], "metaux": [0.10, 1.5], "indices": [0.10, 1.5]},
+  "fraicheur_max_minutes": {
+    "15m": 20,
+    "1h": 75,
+    "4h": 300,
+    "1d": 1560
+  },
+  "volatilite_atr_1h_pct": {
+    "crypto": [
+      0.3,
+      3.0
+    ],
+    "metaux": [
+      0.1,
+      1.5
+    ],
+    "indices": [
+      0.1,
+      1.5
+    ]
+  },
   "setup": {
     "conditions_obligatoires": [
-      {"id": "sens_4h", "texte": "Sens du jour en 4h : prix et EMA 20 du même côté de l'EMA 50."},
-      {"id": "aligne_1h", "texte": "1h dans le même sens : prix et EMA 20 1h du même côté de l'EMA 50 1h."},
-      {"id": "pas_etire", "texte": "Pas de course après le prix en 15 min : stochastique sous 80 et RSI sous 70 pour un achat (au-dessus de 20 et de 30 pour une vente)."},
-      {"id": "volatilite", "texte": "Le marché bouge assez sans s'affoler : ATR 1h dans la fourchette de sa famille."}
+      {
+        "id": "pas_contre_1d",
+        "texte": "Jamais contre la tendance de fond : pas d'achat si le prix et l'EMA 20 1d sont sous l'EMA 50 1d, pas de vente dans le cas inverse."
+      },
+      {
+        "id": "sens_4h",
+        "texte": "Sens du jour en 4h : prix et EMA 20 du même côté de l'EMA 50."
+      },
+      {
+        "id": "aligne_1h",
+        "texte": "1h dans le même sens : prix et EMA 20 1h du même côté de l'EMA 50 1h."
+      },
+      {
+        "id": "pas_etire",
+        "texte": "Pas de course après le prix en 15 min : stochastique sous 80 et RSI sous 70 pour un achat (au-dessus de 20 et de 30 pour une vente)."
+      },
+      {
+        "id": "volatilite",
+        "texte": "Le marché bouge assez sans s'affoler : ATR 1h dans la fourchette de sa famille."
+      },
+      {
+        "id": "stop_structure",
+        "texte": "Un creux (achat) ou un sommet (vente) récent en 15 min permet un stop loss proche : entre 0,3 et 1 ATR 1 h, et assez loin pour que les frais restent sous 25 % du risque."
+      }
     ],
     "conditions_bonus": [
-      {"id": "repli_15m", "texte": "Prix à moins d'un ATR 15 min de l'EMA 20 15 min (petit repli)."},
-      {"id": "elan_15m", "texte": "MACD 15 min dans le sens du trade."},
-      {"id": "elan_1h", "texte": "MACD 1h dans le sens du trade."},
-      {"id": "force_1h", "texte": "ADX 1h d'au moins 20 et dans le sens du trade."},
-      {"id": "rsi_sain", "texte": "RSI 15 min entre 40 et 65 pour un achat, entre 35 et 60 pour une vente."}
+      {
+        "id": "repli_15m",
+        "texte": "Prix à moins d'un ATR 15 min de l'EMA 20 15 min (petit repli)."
+      },
+      {
+        "id": "elan_15m",
+        "texte": "MACD 15 min dans le sens du trade."
+      },
+      {
+        "id": "elan_1h",
+        "texte": "MACD 1h dans le sens du trade."
+      },
+      {
+        "id": "force_1h",
+        "texte": "ADX 1h d'au moins 20 et dans le sens du trade."
+      },
+      {
+        "id": "rsi_sain",
+        "texte": "RSI 15 min entre 40 et 65 pour un achat, entre 35 et 60 pour une vente."
+      }
     ],
     "bonus_minimum": 3,
-    "stop_atr_1h": 1.0,
-    "cible_atr_1h": 2.0,
-    "frais_max_pct_du_risque": 25
+    "frais_max_pct_du_risque": 25,
+    "stop_structure": {
+      "bougies_15m": 12,
+      "marge_atr_1h": 0.1,
+      "min_atr_1h": 0.3,
+      "max_atr_1h": 1.0
+    },
+    "rr_cible": 3.0
   },
-  "news": {"minutes_avant": 30, "minutes_apres": 30, "agenda_obligatoire": true},
-  "limites_jour": {"trades_max": 3, "pertes_consecutives_max": 2, "perte_max_r": -2.0},
+  "news": {
+    "minutes_avant": 30,
+    "minutes_apres": 30,
+    "agenda_obligatoire": true
+  },
+  "limites_jour": {
+    "trades_max": 3,
+    "pertes_consecutives_max": 2,
+    "perte_max_r": -2.0
+  },
   "gestion": [
-    "Stop loss posé dès l'entrée, jamais déplacé contre toi.",
-    "À +1R : stop loss ramené au prix d'entrée.",
-    "Si la bougie 1h ferme de l'autre côté de l'EMA 50 1h : sortie, la raison du trade n'est plus vraie.",
-    "À 21:45 (heure de Paris) : tout ce qui est encore ouvert est fermé au prix du marché.",
+    "Stop loss posé dès l'entrée, sous le creux (achat) ou au-dessus du sommet (vente), jamais déplacé contre toi.",
+    "Take profit à 3R : 3 fois ce que tu risques.",
+    "À +2R : stop loss remonté à +1R (un gain est garanti). Pas de stop loss au prix d'entrée à +1R : le test du 23/12 montre que ça coupe trop de trades gagnants.",
+    "Si la bougie 1 h ferme de l'autre côté de l'EMA 50 1 h : sortie, la raison du trade n'est plus vraie.",
+    "À 21 h 45 (heure de Paris) : tout ce qui est encore ouvert est fermé au prix du marché.",
     "Journée arrêtée après 3 trades, 2 pertes d'affilée ou -2R cumulés : plus aucune entrée jusqu'au lendemain."
-  ]
+  ],
+  "version": "2026-12-23"
 }

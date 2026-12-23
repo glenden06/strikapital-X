@@ -171,7 +171,9 @@ def cloturer(t, prix, motif, quand=None):
     t["frais_usdt"] = round(frais, 4)
     t["pnl_usdt"] = round(brut - frais, 2)
     t["pnl_pct_capital"] = round(t["pnl_usdt"] / cfg["capital_fictif_usdt"] * 100, 2)
-    r = abs(t["entree"] - t["stop"])
+    # R mesure sur le risque de depart : un stop loss remonte au prix d'entree ne fait pas disparaitre le R
+    stop0 = t.get("stop_initial") or (t["modifications"][0]["avant"]["stop"] if t.get("modifications") else t["stop"])
+    r = abs(t["entree"] - stop0)
     t["r_multiple"] = round(((prix - t["entree"]) * (1 if t["sens"] == "long" else -1)) / r, 2) if r else None
     return t
 
@@ -445,7 +447,7 @@ def cmd_ouvrir(a):
     t = {
         "id": datetime.now().strftime("%Y%m%d") + "-" + uuid.uuid4().hex[:6],
         "symbole": sym, "marche": inst["marche"], "sens": a.sens,
-        "entree": e, "stop": s, "cible": c, "rr": round(rr, 2),
+        "entree": e, "stop": s, "stop_initial": s, "cible": c, "rr": round(rr, 2),
         "risque_usdt": risque, "notionnel_usdt": notionnel,
         "levier_implicite": round(notionnel / eq, 1),
         "type": type_trade,

@@ -30,7 +30,7 @@ qu'on te donne porte une autre date que celle du jour, tu le rejettes et tu le d
      `python -I scripts/journal.py ouvrir --type intraday --symbole X --sens long|short --entree E --stop S --cible C --raison "..."`
    - la taille pour le capital reel de Glenden : `python -I scripts/journal.py taille --symbole X --sens ... --entree E --stop S --cible C`
      (recopie quantite, levier minimum, perte si stop loss, gain si take profit, avertissements).
-5. Gestion : recopie les `actions` de `daytrade.py jour` (stop loss au prix d'entree a +1R, cloture du soir,
+5. Gestion : recopie les `actions` de `daytrade.py jour` (stop loss a +1R quand +2R est atteint, cloture du soir,
    position d'un autre jour a fermer) avec leur commande.
 6. Pour les "a surveiller" : une ligne chacun avec la condition qui manque (champ `conditions_manquantes`).
 
