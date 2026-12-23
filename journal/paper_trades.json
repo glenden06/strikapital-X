@@ -88,9 +88,9 @@
     "raison": "Tendance 4h haussiere, 1h alignee, repli 15 min fait, ratio 2.0",
     "statut": "ouvert",
     "ouvert_le": "2026-12-23T16:52:42+00:00",
-    "verifie_le": "2026-12-23T17:00:00+00:00",
+    "verifie_le": "2026-12-23T18:00:00+00:00",
     "modifications": [],
-    "pnl_latent_usdt": -1.11,
-    "dernier_prix": 46864.5
+    "pnl_latent_usdt": -0.64,
+    "dernier_prix": 46889.11
   }
 ]
