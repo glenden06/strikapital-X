@@ -56,11 +56,18 @@
     "date_jour": "2026-12-23",
     "horizon": "intraday, fermeture forcee le soir",
     "raison": "Setup valide 09:51 : tendance 4h haussiere, 1h aligne, repli 15 min, ratio 2.0",
-    "statut": "ouvert",
+    "statut": "ferme",
     "ouvert_le": "2026-12-23T08:52:01+00:00",
     "verifie_le": "2026-12-23T13:00:00+00:00",
     "modifications": [],
     "pnl_latent_usdt": 0.5,
-    "dernier_prix": 1523.89
+    "dernier_prix": 1523.89,
+    "ferme_le": "2026-12-23T13:00:00+00:00",
+    "prix_sortie": 1504.98,
+    "motif_sortie": "stop",
+    "frais_usdt": 0.8456,
+    "pnl_usdt": -10.85,
+    "pnl_pct_capital": -1.08,
+    "r_multiple": -1.0
   }
 ]
