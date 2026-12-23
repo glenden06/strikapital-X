@@ -39,5 +39,26 @@
     "pnl_usdt": -0.22,
     "pnl_pct_capital": -0.02,
     "r_multiple": null
+  },
+  {
+    "id": "20261223-b9c9dc",
+    "symbole": "ETH",
+    "marche": "crypto",
+    "sens": "long",
+    "entree": 1522.99,
+    "stop": 1504.98,
+    "cible": 1559.02,
+    "rr": 2.0,
+    "risque_usdt": 10.0,
+    "notionnel_usdt": 845.64,
+    "levier_implicite": 0.8,
+    "type": "intraday",
+    "date_jour": "2026-12-23",
+    "horizon": "intraday, fermeture forcee le soir",
+    "raison": "Setup valide 09:51 : tendance 4h haussiere, 1h aligne, repli 15 min, ratio 2.0",
+    "statut": "ouvert",
+    "ouvert_le": "2026-12-23T08:52:01+00:00",
+    "verifie_le": "2026-12-23T08:52:01+00:00",
+    "modifications": []
   }
 ]
