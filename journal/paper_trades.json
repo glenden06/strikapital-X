@@ -5,7 +5,7 @@
     "marche": "crypto",
     "sens": "short",
     "entree": 46848.7,
-    "stop": 48950.0,
+    "stop": 46848.7,
     "cible": 43000.0,
     "rr": 1.83,
     "risque_usdt": 10.0,
@@ -13,11 +13,31 @@
     "levier_implicite": 0.2,
     "horizon": "2-5 jours",
     "raison": "Tendance 1d et 4h baissieres alignees (sous EMA 20/50/200), rebond rejete a 51100 le 09/12, Fed restrictive et aversion au risque. Stop au-dessus de l'EMA 20 4h et du plus haut 4h du 10/12 (48823), cible au-dessus du creux du 06/12. Risque identifie : stochastique 4h en survente.",
-    "statut": "ouvert",
+    "statut": "ferme",
     "ouvert_le": "2026-12-11T07:14:09+00:00",
-    "verifie_le": "2026-12-22T21:00:00+00:00",
-    "modifications": [],
-    "pnl_latent_usdt": -2.37,
-    "dernier_prix": 47347.24
+    "verifie_le": "2026-12-22T10:00:00+00:00",
+    "modifications": [
+      {
+        "le": "2026-12-22T06:35:53+00:00",
+        "avant": {
+          "stop": 48950.0,
+          "cible": 43000.0
+        },
+        "apres": {
+          "stop": 46848.7,
+          "cible": 43000.0
+        },
+        "raison": "Niveau +1R (44747.4) atteint : regle de gestion, stop loss ramene au prix d'entree avant l'inflation PCE du 23/12"
+      }
+    ],
+    "pnl_latent_usdt": 6.88,
+    "dernier_prix": 45403.72,
+    "ferme_le": "2026-12-22T20:00:00+00:00",
+    "prix_sortie": 46848.7,
+    "motif_sortie": "stop",
+    "frais_usdt": 0.223,
+    "pnl_usdt": -0.22,
+    "pnl_pct_capital": -0.02,
+    "r_multiple": null
   }
 ]
