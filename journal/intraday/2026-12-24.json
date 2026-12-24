@@ -716,6 +716,322 @@
         "15m": 8
       },
       "evalue_le": "2026-12-24T14:52:51+00:00"
+    },
+    {
+      "symbole": "BTC",
+      "prix": 49777.84,
+      "date": "2026-12-24",
+      "heure": "17:52",
+      "jour": "jeudi",
+      "version_strategie": "2026-12-23",
+      "sens": "long",
+      "tendance_1d": "baisse",
+      "verdict": "pas de setup",
+      "conditions": {
+        "pas_contre_1d": false,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": false,
+        "volatilite": true,
+        "stop_structure": false,
+        "repli_15m": false,
+        "elan_15m": true,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": false
+      },
+      "obligatoires_ok": false,
+      "bonus": 3,
+      "conditions_manquantes": [
+        "Jamais contre la tendance de fond : pas d'achat si le prix et l'EMA 20 1d sont sous l'EMA 50 1d, pas de vente dans le cas inverse.",
+        "Pas de course après le prix en 15 min : stochastique sous 80 et RSI sous 70 pour un achat (au-dessus de 20 et de 30 pour une vente).",
+        "Un creux (achat) ou un sommet (vente) récent en 15 min permet un stop loss proche : entre 0,3 et 1 ATR 1 h, et assez loin pour que les frais restent sous 25 % du risque."
+      ],
+      "plan": {
+        "type": "ordre limite sur l'EMA 20 15 min",
+        "entree": 49031.2,
+        "stop": 48110.2,
+        "cible": 51794.2,
+        "ratio": 3.0,
+        "distance_stop_pct": 1.88,
+        "distance_stop_atr_1h": 2.04,
+        "stop_loss": "stop loss sous le creux 15 min de 48155.2 : trop loin (2.04 ATR 1h, max 1.0)",
+        "plus_1r": 49952.2,
+        "plus_2r": 50873.2
+      },
+      "session": "session ouverte (14:30-19:00)",
+      "filtres": [],
+      "atr_1h_pct": 0.91,
+      "age_bougies_min": {
+        "1d": 1013,
+        "4h": 53,
+        "1h": 53,
+        "15m": 8
+      },
+      "evalue_le": "2026-12-24T16:52:47+00:00"
+    },
+    {
+      "symbole": "ETH",
+      "prix": 1581.37,
+      "date": "2026-12-24",
+      "heure": "17:52",
+      "jour": "jeudi",
+      "version_strategie": "2026-12-23",
+      "sens": "long",
+      "tendance_1d": "baisse",
+      "verdict": "pas de setup",
+      "conditions": {
+        "pas_contre_1d": false,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": false,
+        "repli_15m": true,
+        "elan_15m": false,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": false,
+      "bonus": 4,
+      "conditions_manquantes": [
+        "Jamais contre la tendance de fond : pas d'achat si le prix et l'EMA 20 1d sont sous l'EMA 50 1d, pas de vente dans le cas inverse.",
+        "Un creux (achat) ou un sommet (vente) récent en 15 min permet un stop loss proche : entre 0,3 et 1 ATR 1 h, et assez loin pour que les frais restent sous 25 % du risque."
+      ],
+      "plan": {
+        "type": "au prix",
+        "entree": 1581.37,
+        "stop": 1555.85,
+        "cible": 1657.94,
+        "ratio": 3.0,
+        "distance_stop_pct": 1.61,
+        "distance_stop_atr_1h": 1.65,
+        "stop_loss": "stop loss sous le creux 15 min de 1557.39 : trop loin (1.65 ATR 1h, max 1.0)",
+        "plus_1r": 1606.89,
+        "plus_2r": 1632.42
+      },
+      "session": "session ouverte (14:30-19:00)",
+      "filtres": [],
+      "atr_1h_pct": 0.98,
+      "age_bougies_min": {
+        "1d": 1013,
+        "4h": 53,
+        "1h": 53,
+        "15m": 8
+      },
+      "evalue_le": "2026-12-24T16:52:47+00:00"
+    },
+    {
+      "symbole": "SOL",
+      "prix": 61.52,
+      "date": "2026-12-24",
+      "heure": "17:52",
+      "jour": "jeudi",
+      "version_strategie": "2026-12-23",
+      "sens": "long",
+      "tendance_1d": "baisse",
+      "verdict": "pas de setup",
+      "conditions": {
+        "pas_contre_1d": false,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": false,
+        "repli_15m": false,
+        "elan_15m": true,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": false,
+      "bonus": 4,
+      "conditions_manquantes": [
+        "Jamais contre la tendance de fond : pas d'achat si le prix et l'EMA 20 1d sont sous l'EMA 50 1d, pas de vente dans le cas inverse.",
+        "Un creux (achat) ou un sommet (vente) récent en 15 min permet un stop loss proche : entre 0,3 et 1 ATR 1 h, et assez loin pour que les frais restent sous 25 % du risque."
+      ],
+      "plan": {
+        "type": "ordre limite sur l'EMA 20 15 min",
+        "entree": 61.085,
+        "stop": 60.14,
+        "cible": 63.92,
+        "ratio": 3.0,
+        "distance_stop_pct": 1.55,
+        "distance_stop_atr_1h": 1.57,
+        "stop_loss": "stop loss sous le creux 15 min de 60.2 : trop loin (1.57 ATR 1h, max 1.0)",
+        "plus_1r": 62.03,
+        "plus_2r": 62.975
+      },
+      "session": "session ouverte (14:30-19:00)",
+      "filtres": [],
+      "atr_1h_pct": 0.98,
+      "age_bougies_min": {
+        "1d": 1013,
+        "4h": 53,
+        "1h": 53,
+        "15m": 8
+      },
+      "evalue_le": "2026-12-24T16:52:47+00:00"
+    },
+    {
+      "symbole": "XAUUSD",
+      "prix": 3630.0950000000003,
+      "date": "2026-12-24",
+      "heure": "17:52",
+      "jour": "jeudi",
+      "version_strategie": "2026-12-23",
+      "sens": "short",
+      "tendance_1d": null,
+      "verdict": "pas de setup",
+      "conditions": {
+        "pas_contre_1d": false,
+        "sens_4h": true,
+        "aligne_1h": false,
+        "pas_etire": false,
+        "volatilite": true,
+        "stop_structure": true,
+        "repli_15m": false,
+        "elan_15m": true,
+        "elan_1h": true,
+        "force_1h": false,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": false,
+      "bonus": 3,
+      "conditions_manquantes": [
+        "Jamais contre la tendance de fond : pas d'achat si le prix et l'EMA 20 1d sont sous l'EMA 50 1d, pas de vente dans le cas inverse.",
+        "1h dans le même sens : prix et EMA 20 1h du même côté de l'EMA 50 1h.",
+        "Pas de course après le prix en 15 min : stochastique sous 80 et RSI sous 70 pour un achat (au-dessus de 20 et de 30 pour une vente)."
+      ],
+      "plan": {
+        "type": "ordre limite sur l'EMA 20 15 min",
+        "entree": 3638.66,
+        "stop": 3650.23,
+        "cible": 3603.96,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.32,
+        "distance_stop_atr_1h": 0.89,
+        "stop_loss": "stop loss au-dessus du sommet 15 min de 3648.93",
+        "plus_1r": 3627.09,
+        "plus_2r": 3615.53
+      },
+      "session": "session ouverte (14:30-18:00)",
+      "filtres": [],
+      "atr_1h_pct": 0.36,
+      "age_bougies_min": {
+        "1d": 1013,
+        "4h": 53,
+        "1h": 53,
+        "15m": 8
+      },
+      "evalue_le": "2026-12-24T16:52:48+00:00"
+    },
+    {
+      "symbole": "NAS100",
+      "prix": 28073.9,
+      "date": "2026-12-24",
+      "heure": "17:52",
+      "jour": "jeudi",
+      "version_strategie": "2026-12-23",
+      "sens": "long",
+      "tendance_1d": null,
+      "verdict": "pas de setup",
+      "conditions": {
+        "pas_contre_1d": false,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": false,
+        "volatilite": true,
+        "stop_structure": false,
+        "repli_15m": true,
+        "elan_15m": true,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": false,
+      "bonus": 5,
+      "conditions_manquantes": [
+        "Jamais contre la tendance de fond : pas d'achat si le prix et l'EMA 20 1d sont sous l'EMA 50 1d, pas de vente dans le cas inverse.",
+        "Pas de course après le prix en 15 min : stochastique sous 80 et RSI sous 70 pour un achat (au-dessus de 20 et de 30 pour une vente).",
+        "Un creux (achat) ou un sommet (vente) récent en 15 min permet un stop loss proche : entre 0,3 et 1 ATR 1 h, et assez loin pour que les frais restent sous 25 % du risque."
+      ],
+      "plan": {
+        "type": "au prix",
+        "entree": 28073.9,
+        "stop": 27928.9,
+        "cible": 28508.9,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.52,
+        "distance_stop_atr_1h": 1.72,
+        "stop_loss": "stop loss sous le creux 15 min de 27937.3 : trop loin (1.72 ATR 1h, max 1.0)",
+        "plus_1r": 28218.9,
+        "plus_2r": 28363.9
+      },
+      "session": "session ouverte (15:45-19:00)",
+      "filtres": [],
+      "atr_1h_pct": 0.3,
+      "age_bougies_min": {
+        "1d": 1013,
+        "4h": 53,
+        "1h": 53,
+        "15m": 8
+      },
+      "evalue_le": "2026-12-24T16:52:48+00:00"
+    },
+    {
+      "symbole": "SPX500",
+      "prix": 7430.799999999999,
+      "date": "2026-12-24",
+      "heure": "17:52",
+      "jour": "jeudi",
+      "version_strategie": "2026-12-23",
+      "sens": "long",
+      "tendance_1d": null,
+      "verdict": "pas de setup",
+      "conditions": {
+        "pas_contre_1d": false,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": false,
+        "volatilite": true,
+        "stop_structure": false,
+        "repli_15m": false,
+        "elan_15m": true,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": false
+      },
+      "obligatoires_ok": false,
+      "bonus": 3,
+      "conditions_manquantes": [
+        "Jamais contre la tendance de fond : pas d'achat si le prix et l'EMA 20 1d sont sous l'EMA 50 1d, pas de vente dans le cas inverse.",
+        "Pas de course après le prix en 15 min : stochastique sous 80 et RSI sous 70 pour un achat (au-dessus de 20 et de 30 pour une vente).",
+        "Un creux (achat) ou un sommet (vente) récent en 15 min permet un stop loss proche : entre 0,3 et 1 ATR 1 h, et assez loin pour que les frais restent sous 25 % du risque."
+      ],
+      "plan": {
+        "type": "ordre limite sur l'EMA 20 15 min",
+        "entree": 7421.05,
+        "stop": 7399.45,
+        "cible": 7485.86,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.29,
+        "distance_stop_atr_1h": 1.59,
+        "stop_loss": "stop loss sous le creux 15 min de 7400.8 : trop loin (1.59 ATR 1h, max 1.0)",
+        "plus_1r": 7442.65,
+        "plus_2r": 7464.25
+      },
+      "session": "session ouverte (15:45-19:00)",
+      "filtres": [],
+      "atr_1h_pct": 0.18,
+      "age_bougies_min": {
+        "1d": 1013,
+        "4h": 53,
+        "1h": 53,
+        "15m": 8
+      },
+      "evalue_le": "2026-12-24T16:52:48+00:00"
     }
   ]
 }
