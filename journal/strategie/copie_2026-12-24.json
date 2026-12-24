@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-24",
+  "futures": {
+    "releves": 9,
+    "dernier_releve": "2026-12-24",
+    "suivis": 13,
+    "candidats": [],
+    "ecartes": 13,
+    "exemples_ecartes": [
+      {
+        "nom": "ETHPhantom",
+        "raisons": [
+          "aucun nouveau trade sur la periode : impossible de juger"
+        ]
+      },
+      {
+        "nom": "WAGMIKing",
+        "raisons": [
+          "aucun nouveau trade sur la periode : impossible de juger"
+        ]
+      },
+      {
+        "nom": "TonyCrypto",
+        "raisons": [
+          "win rate 44.19 % hors de 45-80 %",
+          "aucun nouveau trade sur la periode : impossible de juger"
+        ]
+      },
+      {
+        "nom": "ApeBanana69",
+        "raisons": [
+          "aucun nouveau trade sur la periode : impossible de juger"
+        ]
+      },
+      {
+        "nom": "GhostTrader",
+        "raisons": [
+          "aucun nouveau trade sur la periode : impossible de juger"
+        ]
+      }
+    ]
+  },
+  "forex": {
+    "releves": 9,
+    "dernier_releve": "2026-12-24",
+    "suivis": 3,
+    "candidats": [],
+    "ecartes": 3,
+    "exemples_ecartes": [
+      {
+        "nom": "Alex09",
+        "raisons": [
+          "aucun nouveau trade sur la periode : impossible de juger"
+        ]
+      },
+      {
+        "nom": "Helios777",
+        "raisons": [
+          "aucun nouveau trade sur la periode : impossible de juger"
+        ]
+      },
+      {
+        "nom": "LerisTCHO",
+        "raisons": [
+          "aucun nouveau trade sur la periode : impossible de juger"
+        ]
+      }
+    ]
+  },
+  "avertissement": "Variation du P&L publie par MoonX entre deux releves, en dollars, sans le capital engage : ce n'est pas un rendement et le passe ne garantit rien. MoonX ne montre pas leurs positions.",
+  "regles_si_tu_copies": [
+    "Un seul trader à la fois, choisi parmi les candidats, jamais sur le seul classement.",
+    "Montant que tu acceptes de perdre en entier : au plus 20 % de ton capital réel.",
+    "Arrêt de la copie si le trader perd 15 % de son P&L suivi, ou s'il sort de la liste des crédibles.",
+    "Le copy trading compte dans le garde-fou : à -10 % sur 24 heures glissantes, tout s'arrête 24 h."
+  ]
+}

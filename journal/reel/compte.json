@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-23T06:34:32+00:00",
+  "maj": "2026-12-24T06:34:19+00:00",
   "overview": {
     "spotBalances": {
       "USDT": 39.9689
@@ -29,6 +29,7 @@
   },
   "positions_futures": [],
   "positions_forex": [],
+  "tpsl_futures": [],
   "resume": {
     "solde_unifie_usdt": 39.9689,
     "forex_equity": 0,
