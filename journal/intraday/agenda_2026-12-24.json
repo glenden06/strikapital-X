@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-24",
+  "jour": "jeudi",
+  "enregistre_le": "2026-12-24T07:42:38+00:00",
+  "evenements": [
+    {
+      "heure": "19:00",
+      "titre": "Wall Street (NYSE et Nasdaq) : fermeture anticipee, 13:00 New York, 18:00 UTC",
+      "importance": "moyen",
+      "marches": [
+        "NAS100",
+        "SPX500"
+      ],
+      "source": "NYSE, https://www.nyse.com/trade/hours-calendars ; Kiplinger, https://www.kiplinger.com/investing/stock-market-holidays"
+    },
+    {
+      "heure": "19:15",
+      "titre": "CME : fermeture anticipee des futures sur indices US, 13:15 New York, 18:15 UTC (source secondaire, non confirmee sur le site CME)",
+      "importance": "moyen",
+      "marches": [
+        "NAS100",
+        "SPX500"
+      ],
+      "source": "investingLive, https://investinglive.com/education/christmas-and-new-year-futures-trading-hours-when-es-oil-gold-and-fx-close ; PipBack, https://pipback.com/tools/cme-holiday-schedule"
+    },
+    {
+      "heure": "19:45",
+      "titre": "CME : fermeture anticipee des futures sur l'or, 13:45 New York, 18:45 UTC (source secondaire, non confirmee sur le site CME)",
+      "importance": "moyen",
+      "marches": [
+        "XAUUSD"
+      ],
+      "source": "investingLive, https://investinglive.com/education/christmas-and-new-year-futures-trading-hours-when-es-oil-gold-and-fx-close ; MQL5, https://www.mql5.com/en/blogs/post/785308"
+    }
+  ]
+}
