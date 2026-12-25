@@ -14,6 +14,7 @@ Usage :
   python -I scripts/daytrade.py agenda --fichier F.json         # enregistre l'agenda du jour (veilleur news)
   python -I scripts/daytrade.py agenda                          # affiche l'agenda du jour
   python -I scripts/daytrade.py evaluer SYMBOLE F4H F1H F15M --f1d F1D --bougies B15M   # verdict intraday
+  python -I scripts/daytrade.py confirmer SYMBOLE --sens long|short F5M   # confirmation d'entree en 5 min (Master V2)
   python -I scripts/daytrade.py jour                            # bilan du jour, verrou, gestion suggeree
   python -I scripts/daytrade.py cloture [--raison "..."]        # ferme les positions fictives intraday au dernier prix
 """
@@ -229,6 +230,51 @@ def stop_structure(sens, entree, bougies, atr1, cfg, frais_pct):
     return stop, dist, note, True
 
 
+TP_MASTER = (J.load_json(J.ROOT / "config" / "master_v2.json", {}).get("take_profit") or {}).get("niveaux") or [
+    {"nom": "TP1", "r": 1.5, "part_pct": 40}, {"nom": "TP2", "r": 3.0, "part_pct": 30}, {"nom": "TP3", "r": 4.5, "part_pct": 30}]
+
+
+def score_master(c, tendance_1d, h, fermees15):
+    """Score MoonX Master Strategy V2 sur 100. Meme calcul que scoreMaster() dans l'app : garder les deux identiques."""
+    vols = [x.get("volume") for x in fermees15]
+    if len(vols) >= 2 and all(isinstance(v, (int, float)) for v in vols) and sum(vols[:-1]) > 0:
+        moy = sum(vols[:-1]) / len(vols[:-1])
+        ratio = vols[-1] / moy
+        vol = 10 if ratio >= 1 else 5 if ratio >= 0.7 else 0
+        note_vol = f"volume 15 min a {ratio * 100:.0f} % de la moyenne"
+    else:
+        vol, note_vol = 5, "volume non fourni par MoonX : 5 points par defaut"
+    d = {
+        "tendance": 20 if tendance_1d == ("hausse" if h else "baisse") else 10 if tendance_1d == "neutre" else 0,
+        "structure": (10 if c["stop_structure"] else 0) + (10 if c["repli_15m"] else 0),
+        "momentum": (5 if c["elan_15m"] else 0) + (5 if c["elan_1h"] else 0) + (5 if c["rsi_sain"] else 0),
+        "volume": vol,
+        "liquidite": 10 if c["volatilite"] else 0,
+        "multi_timeframe": (10 if c["aligne_1h"] else 0) + (5 if c["force_1h"] else 0),
+        "rendement_risque": 10 if c["stop_structure"] else 0,
+    }
+    tot = sum(d.values())
+    return {"total": tot, "detail": d, "note_volume": note_vol,
+            "lecture": "excellente" if tot >= 90 else "interessante" if tot >= 80 else "a surveiller" if tot >= 70 else "aucune entree"}
+
+
+def confirmer_5m(d5, sens, cfg, dt):
+    """Confirmation d'entree en 5 min (Master V2). Meme logique que confirmer5m() dans l'app."""
+    dt_utc = dt.astimezone(timezone.utc)
+    if d5.get("interval") != "5m":
+        return {"confirme": False, "raison": f"fichier 5 min attendu, intervalle {d5.get('interval')}"}
+    fin = _ind(d5, "basedOn", "closesAt")
+    if fin and (dt_utc - J.parse_iso(fin.replace("Z", "+00:00"))).total_seconds() > 15 * 60:
+        return {"confirme": False, "raison": "bougie 5 min de plus de 15 min : donnees perimees"}
+    p, e20, macd = d5.get("lastPrice"), _ind(d5, "indicators", "ema", "ema20"), _ind(d5, "indicators", "macd", "trend")
+    if None in (p, e20, macd):
+        return {"confirme": False, "raison": "EMA 20 ou MACD 5 min absents"}
+    h = sens == "long"
+    ok = (p > e20 and macd == "bullish") if h else (p < e20 and macd == "bearish")
+    return {"confirme": ok, "raison": ("5 min confirme : prix " + ("au-dessus" if h else "en dessous") + " de l'EMA 20 et MACD dans le bon sens") if ok
+            else "5 min pas encore d'accord : attendre (prix ou MACD 5 min contre le trade)"}
+
+
 def evaluer(sym, d1d, d4, d1, d15, bougies15, cfg, dt):
     """Meme logique que evaluerJour() dans scripts/mobile_template.html : garder les deux identiques."""
     st = cfg["setup"]
@@ -298,9 +344,12 @@ def evaluer(sym, d1d, d4, d1, d15, bougies15, cfg, dt):
     oblig = all(c[x["id"]] for x in st["conditions_obligatoires"])
     bonus = sum(1 for x in st["conditions_bonus"] if c[x["id"]])
     manquantes = [x["texte"] for x in st["conditions_obligatoires"] if not c[x["id"]]]
-    if oblig and bonus >= st["bonus_minimum"]:
+    fermees15 = bougies_fermees(bougies15, dt_utc, 13)
+    sc = score_master(c, tendance_1d, h, fermees15)
+    vol_anormale = atr1_pct is not None and atr1_pct > vmax * st["volatilite_anormale_part_du_max"]
+    if oblig and sc["total"] >= st["score_entree"]:
         verdict = "setup valide"
-    elif oblig:
+    elif oblig and sc["total"] >= st["score_surveiller"]:
         verdict = "a surveiller"
     else:
         verdict = "pas de setup"
@@ -312,7 +361,9 @@ def evaluer(sym, d1d, d4, d1, d15, bougies15, cfg, dt):
                 "entree": arrondi(entree, p), "stop": arrondi(stop, p), "cible": arrondi(entree + sg * rr * dist, p),
                 "ratio": rr, "distance_stop_pct": round(dist / entree * 100, 2),
                 "distance_stop_atr_1h": round(dist / atr1, 2), "stop_loss": note_stop,
-                "plus_1r": arrondi(entree + sg * dist, p), "plus_2r": arrondi(entree + sg * 2 * dist, p)}
+                "plus_1r": arrondi(entree + sg * dist, p), "plus_2r": arrondi(entree + sg * 2 * dist, p),
+                "take_profits": [{"nom": x["nom"], "prix": arrondi(entree + sg * x["r"] * dist, p), "r": x["r"], "part_pct": x["part_pct"]}
+                                 for x in TP_MASTER]}
     filtres = []
     ouverte, txt_sess = etat_session(cfg, sym, dt)
     if not ouverte:
@@ -336,7 +387,8 @@ def evaluer(sym, d1d, d4, d1, d15, bougies15, cfg, dt):
     if verdict == "setup valide" and filtres:
         verdict = "bloque"
     return {**base, "sens": sens, "tendance_1d": tendance_1d, "verdict": verdict, "conditions": c, "obligatoires_ok": oblig,
-            "bonus": bonus, "conditions_manquantes": manquantes, "plan": plan, "session": txt_sess, "filtres": filtres,
+            "bonus": bonus, "score": sc, "volatilite_anormale": vol_anormale,
+            "conditions_manquantes": manquantes, "plan": plan, "session": txt_sess, "filtres": filtres,
             "atr_1h_pct": atr1_pct, "age_bougies_min": ages}
 
 
@@ -426,6 +478,15 @@ def cmd_evaluer(a):
     J.out({"ok": True, **res})
 
 
+def cmd_confirmer(a):
+    d5 = J.load_json(Path(a.f5m), None)
+    if not isinstance(d5, dict):
+        J.die("Fichier 5 min illisible (sortie brute de get_technical_indicators en 5m attendue)")
+    if a.sens not in ("long", "short"):
+        J.die("--sens long ou short")
+    J.out({"ok": True, "symbole": a.symbole.upper(), "sens": a.sens, **confirmer_5m(d5, a.sens, regles(), maintenant())})
+
+
 def cmd_jour(_):
     cfg = regles()
     dt = maintenant()
@@ -497,6 +558,8 @@ def main():
     s.add_argument("--f1d", required=True, help="sortie brute de get_technical_indicators en 1d")
     s.add_argument("--bougies", required=True, help="sortie brute de get_candles en 15m (limit 20)")
     s.set_defaults(f=cmd_evaluer)
+    s = sub.add_parser("confirmer"); s.add_argument("symbole"); s.add_argument("--sens", required=True); s.add_argument("f5m")
+    s.set_defaults(f=cmd_confirmer)
     sub.add_parser("jour").set_defaults(f=cmd_jour)
     s = sub.add_parser("cloture"); s.add_argument("--raison"); s.set_defaults(f=cmd_cloture)
     a = p.parse_args()

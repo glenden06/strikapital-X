@@ -1,16 +1,19 @@
 # -*- coding: utf-8 -*-
 """
-Strategie Strikapital X : evaluation deterministe des setups et suivi du copy trading.
+Strategie Strikapital X "Cassure 20 jours dans la tendance" (depuis le 2026-12-25 pour le brief) : evaluation
+deterministe des setups, sortie anticipee et suivi du copy trading.
 
 Les regles sont dans config/strategie.json. Ce script ne passe aucun ordre et ne lance
 jamais de copie : il lit des sorties MoonX deja enregistrees et ecrit un verdict.
 
 Usage :
   python -I scripts/strategie.py regles
-  python -I scripts/strategie.py evaluer SYMBOLE FICHIER_1D FICHIER_4H   # sorties brutes de get_technical_indicators
+  python -I scripts/strategie.py evaluer SYMBOLE FICHIER_1D BOUGIES_1D        # indicateurs 1d + get_candles 1d (limit 30)
+  python -I scripts/strategie.py sortie SYMBOLE --sens long|short BOUGIES_1D    # sortie anticipee sur le canal de 10 jours
   python -I scripts/strategie.py copie                                   # classement des traders a surveiller
 """
 import argparse
+from datetime import datetime, timezone
 import json
 import sys
 from pathlib import Path
@@ -41,84 +44,114 @@ def _ind(d, *chemin):
     return d
 
 
-def evaluer(sym, d1, d4, cfg):
-    """Meme logique que evaluer() dans scripts/mobile_template.html : garder les deux identiques."""
-    st = cfg["setup"]
-    p = d4.get("lastPrice") or d1.get("lastPrice")
-    e20, e50, e200 = (_ind(d1, "indicators", "ema", k) for k in ("ema20", "ema50", "ema200"))
-    h20, h50 = _ind(d4, "indicators", "ema", "ema20"), _ind(d4, "indicators", "ema", "ema50")
-    atr = _ind(d4, "indicators", "atr", "value")
-    k4 = _ind(d4, "indicators", "stochastic", "k")
-    rsi4 = _ind(d4, "indicators", "rsi", "value")
-    macd = _ind(d4, "indicators", "macd", "trend")
-    adx = _ind(d1, "indicators", "adx", "adx")
-    notes, partielle, sens = [], False, None
-    if p is None:
-        return {"symbole": sym, "verdict": "donnee indisponible", "sens": None, "notes": ["prix absent"]}
-    if e50 is not None and e200 is not None:
-        if p > e200 and e50 > e200:
-            sens = "long"
-        elif p < e200 and e50 < e200:
-            sens = "short"
-    elif e50 is not None and e20 is not None:
+def _fermees(bougies, maintenant_ms):
+    if isinstance(bougies, dict):
+        bougies = bougies.get("candles", [])
+    ok = [c for c in bougies or [] if isinstance(c, dict) and c.get("time") is not None and c["time"] + 86400000 <= maintenant_ms]
+    return sorted(ok, key=lambda c: c["time"])
+
+
+def _fr(x):
+    d = 4 if abs(x) < 10 else 2
+    return f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
+
+
+def evaluer(sym, d1, bougies, cfg, maintenant=None):
+    """Cassure 20 jours. Meme logique que evaluer() dans dashboard/mobile/en_ligne/index.html : garder les deux identiques."""
+    S = cfg["setup"]
+    maintenant = maintenant or J.now_local()
+    m_ms = maintenant.timestamp() * 1000
+    notes = []
+    fermees = _fermees(bougies, m_ms)
+    N = S["canal_jours"]
+    dern = fermees[-1] if fermees else None
+    p = d1.get("lastPrice")
+    if p is None or not dern:
+        return {"symbole": sym, "verdict": "donnee indisponible", "sens": None, "conditions": {}, "notes": ["prix ou bougies 1d absents"]}
+    if len(fermees) < N + 1:
+        return {"symbole": sym, "prix": p, "verdict": "donnee indisponible", "sens": None, "conditions": {}, "notes": [f"moins de {N + 1} bougies 1d cloturees"]}
+    avant = fermees[-N - 1:-1]
+    haut, bas = max(c["high"] for c in avant), min(c["low"] for c in avant)
+    e200, e50, e20 = (_ind(d1, "indicators", "ema", k) for k in ("ema200", "ema50", "ema20"))
+    atr = _ind(d1, "indicators", "atr", "value")
+    ref, partielle = e200, False
+    if ref is None:
+        ref = e50 if e50 is not None else e20
         partielle = True
-        sens = "long" if p > e20 and p > e50 else "short" if p < e20 and p < e50 else None
-    elif e20 is not None:
-        partielle = True
-        sens = "long" if p > e20 else "short"
-    if partielle:
-        notes.append("historique 1d trop court : tendance lue sur les EMA courtes, verdict plafonne a 'a surveiller'")
-    if sens is None:
-        return {"symbole": sym, "prix": p, "verdict": "pas de tendance", "sens": None, "conditions": {},
-                "notes": notes + ["tendance 1d sans direction nette : on ne trade pas"]}
-    hausse = sens == "long"
-    c = {
-        "tendance_1d": True,
-        "aligne_4h": h50 is not None and (p > h50 if hausse else p < h50),
-        "pas_etire": k4 is not None and (k4 < 80 if hausse else k4 > 20),
-        "repli": atr is not None and h20 is not None and abs(p - h20) <= atr,
-        "momentum": macd == ("bullish" if hausse else "bearish"),
-        "force": adx is not None and adx >= 20,
-        "rsi_sain": rsi4 is not None and (40 <= rsi4 <= 65 if hausse else 35 <= rsi4 <= 60),
-    }
-    if adx is None:
-        notes.append("ADX 1d indisponible")
-    obligatoires = all(c[x["id"]] for x in st["conditions_obligatoires"])
-    bonus = sum(1 for x in st["conditions_bonus"] if c[x["id"]])
-    if obligatoires and bonus >= st["bonus_minimum"] and not partielle:
+        notes.append(f"historique 1d trop court sur MoonX (pas d'EMA 200, tendance lue sur l'EMA {50 if e50 is not None else 20}) : verdict plafonne a « a surveiller »")
+    if ref is None:
+        return {"symbole": sym, "prix": p, "verdict": "donnee indisponible", "sens": None, "conditions": {}, "notes": notes + ["aucune EMA 1d disponible"]}
+    c = dern["close"]
+    sens = "long" if c > ref else "short"
+    h = sens == "long"
+    niveau = haut if h else bas
+    cond = {"tendance_1d": True, "cassure_20j": c > haut if h else c < bas}
+    reel = sym in J.config().get("capital_reel", {}).get("symboles", [])
+    if cond["cassure_20j"] and not partielle:
         verdict = "setup valide"
-    elif obligatoires:
+    elif cond["cassure_20j"] or (atr and abs(p - niveau) <= atr):
         verdict = "a surveiller"
     else:
         verdict = "pas de setup"
     plan = None
     if atr and verdict != "pas de setup":
-        entree = p
-        if not c["repli"] and h20 is not None and (h20 < p if hausse else h20 > p):
-            entree = h20
-        sgn = 1 if hausse else -1
-        plan = {"type": "au prix" if entree == p else "limite sur EMA 20 4h",
-                "entree": arrondi(entree, p), "stop": arrondi(entree - sgn * st["stop_atr_4h"] * atr, p),
-                "cible": arrondi(entree + sgn * st["cible_atr_4h"] * atr, p),
-                "ratio": round(st["cible_atr_4h"] / st["stop_atr_4h"], 2)}
-    return {"symbole": sym, "prix": p, "sens": sens, "verdict": verdict, "conditions": c,
-            "obligatoires_ok": obligatoires, "bonus": bonus, "plan": plan, "notes": notes}
+        e = p if verdict == "setup valide" else niveau
+        sg = 1 if h else -1
+        plan = {"type": "au prix" if verdict == "setup valide" else "declencheur : cloture 1d au-dela de ce niveau",
+                "entree": e, "stop": e - sg * S["stop_atr_1d"] * atr, "cible": e + sg * S["cible_atr_1d"] * atr,
+                "ratio": round(S["cible_atr_1d"] / S["stop_atr_1d"], 2)}
+    elif not atr:
+        notes.append("ATR 1d indisponible")
+    dist = f"{abs(p - niveau) / p * 100:.1f}".replace(".", ",")
+    jour_c = datetime.fromtimestamp(dern["time"] / 1000, timezone.utc).astimezone().strftime("%d/%m/%Y")
+    notes.append(f"cloture du {jour_c} {'au-dessus du plus haut' if h else 'sous le plus bas'} des {N} jours ({_fr(niveau)})" if cond["cassure_20j"]
+                 else f"pas de cassure : il faut une cloture 1d {'au-dessus de' if h else 'sous'} {_fr(niveau)} (a {dist} % du prix)")
+    if not reel:
+        notes.append("hors de tes marches reels : information seulement")
+    mn = maintenant.hour * 60 + maintenant.minute
+    if verdict == "setup valide" and (maintenant.weekday() >= 5 or mn < 540 or mn > 960):
+        notes.append("hors de la fenetre d'entree (lundi-vendredi 9 h-16 h) : attends l'ouverture de Londres")
+    return {"symbole": sym, "prix": p, "sens": sens, "verdict": verdict, "conditions": cond, "obligatoires_ok": cond["cassure_20j"],
+            "bonus": 0, "niveau": niveau, "plan": plan, "reel": reel, "notes": notes}
+
+
+def sortie_canal(sens, bougies, cfg, maintenant=None):
+    """Sortie anticipee : derniere cloture 1d sous le plus bas (achat) ou au-dessus du plus haut (vente) des 10 bougies precedentes."""
+    maintenant = maintenant or J.now_local()
+    fermees = _fermees(bougies, maintenant.timestamp() * 1000)
+    n = cfg["setup"]["sortie_canal_jours"]
+    if len(fermees) < n + 1:
+        return {"sortir": None, "raison": f"moins de {n + 1} bougies 1d cloturees"}
+    dern, avant = fermees[-1], fermees[-n - 1:-1]
+    if sens == "long":
+        seuil = min(c["low"] for c in avant); sortir = dern["close"] < seuil
+    else:
+        seuil = max(c["high"] for c in avant); sortir = dern["close"] > seuil
+    return {"sortir": sortir, "cloture": dern["close"], "seuil": seuil,
+            "raison": (f"cloture {_fr(dern['close'])} {'sous' if sens == 'long' else 'au-dessus de'} {_fr(seuil)} : sortie, la raison du trade n'est plus vraie"
+                       if sortir else f"pas de sortie : cloture {_fr(dern['close'])}, seuil {_fr(seuil)}")}
 
 
 def cmd_regles(_):
     J.out(regles())
 
 
+def _lire_bougies(f):
+    b = J.load_json(Path(f), None)
+    if isinstance(b, dict) and b.get("interval") not in (None, "1d"):
+        J.die(f"Les bougies doivent etre en 1d, pas {b.get('interval')}")
+    if not (isinstance(b, list) or (isinstance(b, dict) and isinstance(b.get("candles"), list))):
+        J.die("Fichier de bougies illisible (sortie brute de get_candles en 1d attendue)")
+    return b
+
+
 def cmd_evaluer(a):
     cfg = regles()
-    d1, d4 = J.load_json(Path(a.fichier_1d), None), J.load_json(Path(a.fichier_4h), None)
-    if not isinstance(d1, dict) or not isinstance(d4, dict):
-        J.die("Fichiers d'indicateurs illisibles (sortie brute de get_technical_indicators attendue)")
-    for d, tf in ((d1, "1d"), (d4, "4h")):
-        if d.get("interval") not in (None, tf):
-            J.die(f"Le fichier {tf} contient l'intervalle {d.get('interval')}")
+    d1 = J.load_json(Path(a.fichier_1d), None)
+    if not isinstance(d1, dict) or d1.get("interval") not in (None, "1d"):
+        J.die("Fichier d'indicateurs 1d illisible (sortie brute de get_technical_indicators en 1d attendue)")
     sym = a.symbole.upper()
-    res = evaluer(sym, d1, d4, cfg)
+    res = evaluer(sym, d1, _lire_bougies(a.bougies_1d), cfg)
     date = J.now_local().strftime("%Y-%m-%d")
     DOSSIER.mkdir(parents=True, exist_ok=True)
     f = DOSSIER / f"{date}.json"
@@ -126,6 +159,12 @@ def cmd_evaluer(a):
     tout[sym] = {**res, "evalue_le": J.iso(J.now_utc())}
     J.save_json(f, tout)
     J.out({"ok": True, **res})
+
+
+def cmd_sortie(a):
+    if a.sens not in ("long", "short"):
+        J.die("--sens long ou short")
+    J.out({"ok": True, "symbole": a.symbole.upper(), "sens": a.sens, **sortie_canal(a.sens, _lire_bougies(a.bougies_1d), regles())})
 
 
 def _cle(t):
@@ -192,8 +231,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("regles").set_defaults(f=cmd_regles)
-    s = sub.add_parser("evaluer"); s.add_argument("symbole"); s.add_argument("fichier_1d"); s.add_argument("fichier_4h")
+    s = sub.add_parser("evaluer"); s.add_argument("symbole"); s.add_argument("fichier_1d"); s.add_argument("bougies_1d")
     s.set_defaults(f=cmd_evaluer)
+    s = sub.add_parser("sortie"); s.add_argument("symbole"); s.add_argument("--sens", required=True); s.add_argument("bougies_1d")
+    s.set_defaults(f=cmd_sortie)
     sub.add_parser("copie").set_defaults(f=cmd_copie)
     a = p.parse_args()
     a.f(a)

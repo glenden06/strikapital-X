@@ -1,6 +1,6 @@
 ---
 name: daytrade
-description: Day trading Strikapital X avec l'equipe d'agents (analyste technique, veilleur news, stratege) - argument "preparation" (matin : agenda du jour et sens de chaque marche), "scan" (pendant les sessions : verdicts 4h/1h/15 min, gestion, entrees fictives, alerte Telegram) ou "cloture" (soir : fermeture des positions intraday et bilan du jour). Aucun ordre reel.
+description: Day trading Strikapital X selon le MoonX Master Strategy V2, avec l'equipe d'agents (analyste technique, veilleur news, stratege, gestionnaire de risque avec veto) - argument "preparation" (matin : agenda du jour et sens de chaque marche), "scan" (pendant les sessions : verdicts 4h/1h/15 min, gestion, entrees fictives, alerte Telegram) ou "cloture" (soir : fermeture des positions intraday et bilan du jour). Aucun ordre reel.
 ---
 
 # Day trading Strikapital X
@@ -57,11 +57,15 @@ Le journal du jour est `journal/intraday/<date>.md`. Il commence par la ligne
    `tmp_pos_futures.json`, `tmp_pos_forex.json`, `tmp_tpsl.json`, puis
    `python -I scripts/journal.py compte --overview journal/reel/tmp_overview.json --futures journal/reel/tmp_pos_futures.json --forex journal/reel/tmp_pos_forex.json --tpsl journal/reel/tmp_tpsl.json`
    et `python -I scripts/journal.py risque`. Supprime ensuite ces fichiers `tmp_*`.
-5. Agent `stratege` (mode daytrade) avec le rapport de l'analyste, l'agenda et la sortie de `journal.py risque`.
+5. Agent `stratege` (mode daytrade) avec le rapport de l'analyste (scores sur 100, confirmations 5 min), l'agenda et la
+   sortie de `journal.py risque`.
+5 bis. Agent `gestionnaire-risque` avec les idees du stratege : ACCORD ou VETO pour chacune (droit de veto du
+   MoonX Master Strategy V2). Une idee sans ACCORD n'est ni ouverte en fictif, ni proposee a Glenden.
 6. Execute toi-meme dans le journal fictif ce que le stratege propose, commande par commande :
-   - gestion d'abord (`journal.py modifier` pour un stop loss au prix d'entree, `journal.py fermer` si la raison
-     du trade n'est plus vraie) ;
-   - puis entrees : `python -I scripts/journal.py ouvrir --type intraday ...` avec le plan du script tel quel.
+   - gestion d'abord (`journal.py modifier` pour le stop loss a +1R quand +2R est atteint, `journal.py fermer` si la
+     raison du trade n'est plus vraie) ;
+   - puis entrees, seulement avec l'ACCORD du gestionnaire de risque : `python -I scripts/journal.py ouvrir --type intraday ...`
+     avec le plan du script tel quel (take profit = TP2, 3R).
      Le script refuse hors session, sans agenda, en fenetre news, journee arretee, stop loss trop serre : refus final.
 7. Ajoute au journal du jour la section `## <heure_paris> scan` : verdicts par marche, entrees fictives ouvertes ou
    refusees (avec la raison du script), gestion faite, plan de risque (feu et alertes de `journal.py risque`),
@@ -69,8 +73,8 @@ Le journal du jour est `journal/intraday/<date>.md`. Il commence par la ligne
 8. Telegram SEULEMENT s'il y a du nouveau (entree fictive ouverte, setup valide, position fermee, stop loss deplace,
    feu du plan de risque passe a orange ou rouge depuis le passage precedent ; le message commence alors par ce feu) :
    message court dans `journal/intraday/tmp_telegram.txt` avec pour chaque setup : marche, achat (long) ou vente
-   (short), prix d'entree, stop loss, take profit, et pour le capital reel la quantite, la perte si stop loss et le
-   gain si take profit. Termine par "Decision et ordre : toi seul, dans MoonX. Aucun ordre passe par l'agent."
+   (short), score sur 100, prix d'entree, stop loss, les trois take profit (TP1 40 %, TP2 30 %, TP3 30 %), et pour le
+   capital reel la quantite, la perte si stop loss et le gain si les trois take profit sont touches (`journal.py taille --score N`). Termine par "Decision et ordre : toi seul, dans MoonX. Aucun ordre passe par l'agent."
    Controle `journal.py dates`, envoi `telegram.py envoyer --fichier`, suppression du fichier. Rien de nouveau :
    aucun message.
 

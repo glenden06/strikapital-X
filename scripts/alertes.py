@@ -124,7 +124,7 @@ def calculer(maintenant_utc=None):
             if gain_r >= 1:
                 ajouter(f"1R|{t['id']}",
                         f"🧪 <b>Position fictive {t['symbole']} {t['sens']} à +1R</b> ({fr(px, t['entree'])}). "
-                        f"Selon la stratégie, le stop loss remonte au prix d'entrée ({fr(t['entree'])}) au prochain brief.")
+                        f"On laisse courir : pas de stop loss au prix d'entrée à +1R (nos tests montrent que ça coupe les gagnants).")
 
     # 3. Evenement a risque dans l'heure qui vient
     _, agenda = M.T.puce(s1, "Agenda a risque")

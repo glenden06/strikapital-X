@@ -1,0 +1,179 @@
+{
+  "nom": "MoonX Master Strategy V2",
+  "version": "2.0",
+  "applique_le": "2026-12-25",
+  "source": "Document de Glenden MoonX_Master_Strategy_V2.pdf (directive centrale des agents).",
+  "devise": "Protéger avant de gagner. Analyser avant d'entrer. Valider avant d'exécuter. Sécuriser avant de réinvestir. Mesurer avant d'augmenter le capital.",
+  "exception_execution": "Les agents ne passent AUCUN ordre réel. L'Agent 6 (Execution Manager) du document devient un guide d'exécution : il explique l'ordre pas à pas, Glenden le passe lui-même dans MoonX.",
+  "money_management": {
+    "risque_standard_pct": 0.25,
+    "risque_max_pct": 0.5,
+    "risque_volatilite_anormale_pct": 0.1,
+    "score_pour_risque_max": 90,
+    "perte_jour_max_pct": 1.5,
+    "perte_semaine_max_pct": 4.0,
+    "exposition_max_pct": 2.0,
+    "pertes_consecutives_suspension": 3,
+    "note": "Plafonds indicatifs à valider en simulation (document, section 7). Taille calculée depuis le risque accepté, jamais depuis le levier disponible."
+  },
+  "score": {
+    "criteres": [
+      {
+        "id": "tendance",
+        "points": 20,
+        "texte": "Tendance : 20 si le trade va dans le sens de la tendance 1 jour, 10 si elle est neutre."
+      },
+      {
+        "id": "structure",
+        "points": 20,
+        "texte": "Structure : 10 pour un creux ou sommet 15 min qui donne un stop loss propre, 10 pour un repli fait sur l'EMA 20 15 min."
+      },
+      {
+        "id": "momentum",
+        "points": 15,
+        "texte": "Momentum : 5 pour le MACD 15 min dans le bon sens, 5 pour le MACD 1 h, 5 pour un RSI 15 min sain."
+      },
+      {
+        "id": "volume",
+        "points": 10,
+        "texte": "Volume : 10 si la dernière bougie 15 min a au moins le volume moyen des 12 précédentes, 5 à partir de 70 %. Volume non fourni (CFD) : 5."
+      },
+      {
+        "id": "liquidite",
+        "points": 10,
+        "texte": "Liquidité : 10 si le mouvement moyen d'1 h est dans la fourchette normale du marché (MoonX ne donne pas le spread)."
+      },
+      {
+        "id": "multi_timeframe",
+        "points": 15,
+        "texte": "Confirmation : 10 si le 1 h va dans le même sens que le 4 h, 5 si la force (ADX 1 h) le confirme."
+      },
+      {
+        "id": "rendement_risque",
+        "points": 10,
+        "texte": "Rendement/risque : 10 si le plan vise au moins 3R avec des frais sous 25 % du risque."
+      }
+    ],
+    "seuils": {
+      "excellente": 90,
+      "interessante": 80,
+      "a_surveiller": 70
+    },
+    "regle": "Moins de 70 : aucune entrée. 70 à 79 : à surveiller. 80 et plus avec toutes les conditions critiques : entrée possible. Le score n'est pas une probabilité et ne contourne jamais les règles de risque."
+  },
+  "take_profit": {
+    "niveaux": [
+      {
+        "nom": "TP1",
+        "r": 1.5,
+        "part_pct": 40
+      },
+      {
+        "nom": "TP2",
+        "r": 3.0,
+        "part_pct": 30
+      },
+      {
+        "nom": "TP3",
+        "r": 4.5,
+        "part_pct": 30,
+        "ou": "trailing stop"
+      }
+    ],
+    "apres_tp1": "Réévaluer le stop loss, sans le mettre mécaniquement au prix d'entrée (nos tests du 23/12 montrent que ça coupe les gagnants).",
+    "apres_tp2": "Remonter le stop loss au niveau du TP1 et laisser courir le reste si la tendance reste valide.",
+    "si_un_seul_take_profit": "Si MoonX ne permet qu'un take profit : le poser au TP2 (3R), qui est le plan testé.",
+    "a_tester": "Sorties en 3 morceaux : exemple du document, à valider sur le journal fictif avant d'en faire la règle unique."
+  },
+  "multi_timeframe": {
+    "contexte": [
+      "1d",
+      "4h"
+    ],
+    "configuration": [
+      "1h",
+      "15m"
+    ],
+    "entree": [
+      "5m"
+    ],
+    "regle": "Les unités courtes ne servent jamais seules : la confirmation 5 min ne s'utilise que sur un marché déjà validé en 1d/4h/1h/15m."
+  },
+  "confirmation_5m": "Achat : prix au-dessus de l'EMA 20 5 min et MACD 5 min haussier. Vente : l'inverse. Sinon : attendre.",
+  "suspension": [
+    "Limite du jour (-1,5 %) ou de la semaine (-4 %) atteinte.",
+    "Trois pertes réelles d'affilée.",
+    "Données MoonX périmées ou incohérentes.",
+    "Stop loss impossible à poser ou absent.",
+    "Volatilité anormale extrême, liquidité faible ou glissement de prix excessif.",
+    "Prix de liquidation trop proche, ou incohérence du portefeuille.",
+    "La suspension bloque les nouvelles entrées ; les positions ouvertes restent gérées par leurs protections, jamais liquidées à l'aveugle."
+  ],
+  "audit": {
+    "champs": [
+      "marche",
+      "actif",
+      "sens",
+      "strategie",
+      "unite_de_temps",
+      "prix_entree",
+      "prix_sortie",
+      "levier",
+      "taille",
+      "risque_initial",
+      "stop_loss",
+      "take_profit",
+      "frais",
+      "funding",
+      "glissement",
+      "resultat_net",
+      "duree",
+      "motif_sortie",
+      "score"
+    ],
+    "rapport": "Chaque semaine : stratégies gagnantes et perdantes, marchés les plus intéressants, erreurs, pertes évitables, sorties trop tôt, performance nette.",
+    "regle": "Tester toute modification importante avant de la déployer ; ne pas changer plusieurs réglages à la fois sans pouvoir mesurer leur effet."
+  },
+  "agents": [
+    {
+      "role": "Agent 1 — Global Market Scanner",
+      "chez_nous": "analyste-technique (balayage des marchés)"
+    },
+    {
+      "role": "Agent 2 — Technical Analyst",
+      "chez_nous": "analyste-technique (multi-unités de temps)"
+    },
+    {
+      "role": "Agent 3 — Momentum & Trend Detector",
+      "chez_nous": "analyste-technique (score : tendance, momentum)"
+    },
+    {
+      "role": "Agent 4 — LONG/SHORT Strategist",
+      "chez_nous": "stratege"
+    },
+    {
+      "role": "Agent 5 — Risk Manager (droit de veto)",
+      "chez_nous": "gestionnaire-risque"
+    },
+    {
+      "role": "Agent 6 — Execution Manager",
+      "chez_nous": "guide d'exécution seulement : aucun ordre passé par un agent"
+    },
+    {
+      "role": "Agent 7 — Take Profit Optimizer",
+      "chez_nous": "stratege (TP1, TP2, TP3)"
+    },
+    {
+      "role": "Agent 8 — Portfolio Manager",
+      "chez_nous": "gestionnaire-risque (exposition, corrélations)"
+    },
+    {
+      "role": "Agent 9 — Performance Auditor",
+      "chez_nous": "auditeur-performance (rapport hebdomadaire)"
+    },
+    {
+      "role": "News",
+      "chez_nous": "veilleur-news (agenda et fenêtres à risque)"
+    }
+  ]
+}

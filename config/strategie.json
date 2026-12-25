@@ -1,55 +1,43 @@
 {
-  "nom": "Tendance et repli",
-  "resume": "On ne trade que dans le sens de la tendance de fond (1d), confirmée en 4h, et on entre sur un repli vers la moyenne plutôt qu'en courant après le prix. Le risque est fixé avant le gain, on coupe vite les pertes et on laisse courir les gagnants.",
+  "nom": "Cassure 20 jours dans la tendance",
+  "depuis": "2026-12-24",
+  "resume": "On attend qu'une crypto casse le plus haut ou le plus bas des 20 derniers jours, en clôture journalière, dans le sens de la tendance de fond (EMA 200 1d). Marchés : BTC, ETH, SOL, BNB et DOGE, au plus 2 positions crypto en même temps. Entrée dans la fenêtre d'entrée du jour suivant, stop à 2 fois le mouvement moyen d'une journée, objectif à 4 fois. Environ 2 trades par mois : beaucoup de jours sans signal, c'est normal.",
   "setup": {
     "conditions_obligatoires": [
       {
         "id": "tendance_1d",
-        "texte": "Tendance 1d nette : prix et EMA 50 du même côté de l'EMA 200 (si l'EMA 200 manque, prix du même côté des EMA 20 et 50)."
+        "texte": "Tendance 1d : dernière clôture au-dessus de l'EMA 200 1d pour un achat, en dessous pour une vente."
       },
       {
-        "id": "aligne_4h",
-        "texte": "4h dans le même sens : prix du même côté de l'EMA 50 4h."
-      },
-      {
-        "id": "pas_etire",
-        "texte": "Pas de course après le prix : stochastique 4h sous 80 pour un achat, au-dessus de 20 pour une vente."
+        "id": "cassure_20j",
+        "texte": "Cassure : la dernière bougie 1d clôturée (minuit UTC, 1 h à Paris) termine au-dessus du plus haut des 20 jours précédents pour un achat, sous le plus bas pour une vente."
       }
     ],
-    "conditions_bonus": [
-      {
-        "id": "repli",
-        "texte": "Prix à moins de 1 ATR 4h de l'EMA 20 4h (zone de repli)."
-      },
-      {
-        "id": "momentum",
-        "texte": "MACD 4h dans le sens de la tendance."
-      },
-      {
-        "id": "force",
-        "texte": "ADX 1d d'au moins 20 (tendance qui a de la force)."
-      },
-      {
-        "id": "rsi_sain",
-        "texte": "RSI 4h entre 40 et 65 pour un achat, entre 35 et 60 pour une vente."
-      }
-    ],
-    "bonus_minimum": 2,
-    "stop_atr_4h": 1.5,
-    "cible_atr_4h": 4.5,
-    "entree": "au prix si le prix est dans la zone de repli, sinon ordre limite sur l'EMA 20 4h"
+    "conditions_bonus": [],
+    "bonus_minimum": 0,
+    "canal_jours": 20,
+    "sortie_canal_jours": 10,
+    "stop_atr_1d": 1.5,
+    "cible_atr_1d": 4.5,
+    "entree": "au prix, dans la fenêtre d'entrée du jour qui suit la clôture de cassure (en général à l'ouverture de Londres, 9 h) ; si la fenêtre est fermée ce jour-là, le signal est perdu",
+    "sortie": "clôture 1d sous le plus bas des 10 derniers jours (achat) ou au-dessus du plus haut des 10 derniers jours (vente) : sortie sans attendre le stop"
   },
   "filtres": [
-    "Pas de nouveau trade dans les 12 h avant un événement majeur sur l'instrument (Fed, BCE, CPI, NFP, PIB).",
-    "Une seule position par groupe corrélé (crypto, indices US, métaux).",
-    "Pas de contre-tendance : un signal opposé au 1d ne compte jamais, même très survendu.",
-    "Marché fermé ou week-end pour le forex/CFD : pas d'ouverture."
+    "Session de Londres seulement : nouvelles entrées du lundi au vendredi entre 9 h et 16 h (heure de Paris), crypto compris ; rien de nouveau le week-end. Le signal vaut pour le jour qui suit la clôture de cassure.",
+    "Jour d'annonce américaine à 14 h 30 (PIB, PCE, CPI, NFP, ventes au détail) : entrée seulement de 9 h à 12 h 30 avec un risque de 0,5 %, ou de 15 h 30 à 16 h 30 après la clôture de la bougie 1h de 15 h ; rien de 14 h à 15 h 30. Décision Fed, BCE ou BoE : pas de nouvelle entrée dans les 12 h qui précèdent.",
+    "Compte réel (décidé par Glenden le 23/12, stratégie revue le 23/12) : seulement les setups valides de la stratégie Cassure 20 jours ; SOL retiré ; levier 1 à 2x en marge isolée, stop loss et take profit posés dès l'ouverture, jamais 25x. Mis à jour le 23/12 au soir : 0,5 % de risque par trade, take profit à 3R.",
+    "Cryptos (BTC, ETH, SOL, BNB, DOGE) : 2 positions au plus en même temps, jamais deux sur la même crypto ; si plusieurs cassent le même jour, on prend celles qui ont cassé le plus nettement (écart au niveau rapporté à l'ATR). Indices US : une position ; or et argent : une position.",
+    "Pas de contre-tendance : une cassure contre l'EMA 200 1d ne compte jamais.",
+    "Marchés CFD (or, Nasdaq, S&P 500) : MoonX n'a pas assez d'historique 1d et ses bougies 4h sont irrégulières ; verdict plafonné à « à surveiller » tant que l'EMA 200 1d manque.",
+    "Projet (brief de 7 h 30 et journal fictif) : une seule position par groupe corrélé, plus strict que les 2 positions crypto de l'app."
   ],
   "groupes_correles": [
     [
       "BTC",
       "ETH",
-      "SOL"
+      "SOL",
+      "BNB",
+      "DOGE"
     ],
     [
       "NAS100",
@@ -61,12 +49,35 @@
     ]
   ],
   "gestion": [
-    "Risque fixe : 1 % du capital par trade, 3 positions au plus.",
-    "À +1R : stop ramené au point d'entrée (le trade ne peut plus perdre).",
-    "À +2R : stop remonté à +1R, on laisse courir vers le take profit a 3R.",
-    "Thèse invalidée (clôture 1d de l'autre côté de l'EMA 50) : sortie manuelle sans attendre le stop.",
-    "Après 3 pertes d'affilée : une semaine sans nouveau trade, puis relecture des erreurs."
+    "Risque fixe : 0,5 % du solde réel par trade (0,25 % sous 35 USDT ou le matin d'un jour d'annonce), décidé le 23/12 au soir.",
+    "Stop loss à 1,5 ATR 1d, take profit à 4,5 ATR 1d (3R), posés dès l'ouverture et jamais éloignés.",
+    "Pas de stop remonté à l'entrée : le test montre que la méthode a besoin de laisser respirer le trade.",
+    "Sortie anticipée sur clôture 1d de l'autre côté du canal de 10 jours.",
+    "Perte max 3 % du solde par jour, 2 trades réels par jour au plus ; pause de 24 h si la perte réelle sur 24 h glissantes atteint 10 % du solde.",
+    "Après 3 pertes réelles pleines d'affilée : une semaine sans nouveau trade réel."
   ],
+  "test": {
+    "fait_le": "2026-12-24",
+    "donnees": "bougies 1d MoonX de BTC, ETH, SOL, BNB, DOGE et XRP, du 11/08/2025 au 23/12/2026, frais 0,1 % à l'entrée et à la sortie, une décision par jour sur la clôture 1d",
+    "resultat": "Portefeuille BTC, ETH, SOL, BNB, DOGE avec 2 positions crypto au plus : 33 trades, 55 % gagnants, +15,2R au total, plus forte baisse 4,8R, pire journée -1,8R. Positif sur chaque moitié (+3,8R puis +11,4R).",
+    "par_marche": "Chaque crypto seule (canal 20, stop 2, cible 4) : BTC +11R (11 trades), ETH +10,5R (14), SOL +6,2R (12), BNB +4,7R (13), DOGE +4,4R (10), XRP +0,7R (13, 31 % gagnants) ; positif sur 26 à 27 des 27 réglages testés sauf XRP (21/27). XRP est écarté.",
+    "positions": "1 position crypto au plus : 18 trades, +10R, baisse max 2,7R. 2 positions : 33 trades, +15,2R, baisse max 4,8R. 3 positions : 44 trades, +25,1R, baisse max 4,8R. 5 positions : 60 trades, +36,9R, baisse max 7,6R. Retenu : 2, pour rester dans la limite de 3 % de perte par jour et de 2 trades par jour.",
+    "reglages": "Variantes testées sur le portefeuille (canal 15/30, stop 1,5/2,5, cible 3/5, sortie 5/20 jours, filtre ADX, EMA 50, ventes seules) : aucune ne fait nettement mieux de façon stable ; on garde 20 jours, stop 2, cible 4, sortie 10 jours pour ne pas sur-ajuster.",
+    "limites": "Presque tout le gain vient des ventes pendant une année de baisse ; les achats sont proches de zéro. Les cryptos bougent ensemble : 2 positions = jusqu'à 2 % de risque ouvert. Échantillon de 33 trades : correct, pas une garantie."
+  },
+  "retest_23_12_soir": {
+    "demande": "Glenden, le 23/12 au soir : perdre moins quand on a tort, gagner 2,5R à 3R quand on a raison.",
+    "donnees": "bougies 1d MoonX de BTC et ETH, période testable du 27/02/2026 au 22/12/2026, frais 0,1 % à l'entrée et à la sortie",
+    "resultat": "Stop 2 ATR / take profit 4 ATR (ancien réglage, 2R) : 17 trades, 65 % gagnants, +13,2R. Stop 1,5 ATR / take profit 4,5 ATR (3R) : 15 trades, 67 % gagnants, +17,1R, positif sur les deux moitiés (+6,3R puis +10,8R). Garder le stop à 2 ATR et pousser le take profit à 6 ATR fait perdre (+8,1R). Stop loss au prix d'entrée dès +1R : moins bon dans les 3 réglages testés.",
+    "choix": "Stop 1,5 ATR 1d, take profit 4,5 ATR 1d (3R), pas de stop loss au prix d'entrée à +1R.",
+    "limites": "13 à 21 trades seulement, BTC et ETH bougent ensemble, année surtout baissière : à confirmer sur le journal fictif."
+  },
+  "qualite_a": "Setup valide = tendance 1d + cassure 20 jours sur la dernière clôture 1d, sur BTC, ETH, SOL, BNB ou DOGE (EMA 200 1d disponible).",
+  "ancienne_strategie": {
+    "nom": "Tendance et repli",
+    "remplacee_le": "2026-12-25",
+    "raison": "Tendance et repli : +2,5 à +3,1R sur 18 à 35 trades et négative sur la seconde moitié du test du 23/12."
+  },
   "copie": {
     "principe": "Le copy trading n'est jamais lancé par l'agent. On mesure seulement, relevé après relevé, quels traders du classement MoonX restent crédibles et gagnent encore, pour que tu décides en connaissance de cause.",
     "snapshots_minimum": 3,

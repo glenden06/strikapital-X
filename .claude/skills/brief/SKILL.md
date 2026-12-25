@@ -15,6 +15,7 @@ Trois agents specialises peuvent faire le travail en parallele (`.claude/agents/
 - `analyste-technique` : etape 2 et l'evaluation de la strategie (etape 4b) pour tous les instruments actifs ;
 - `veilleur-news` : etapes 3 et 3b (news datees, agenda a risque, avis d'analystes) ;
 - `stratege` : apres eux, propositions de decisions (etape 5), tailles (etape 5b) et point copy trading (etape 2c).
+- `gestionnaire-risque` : apres le stratege, ACCORD ou VETO sur chaque idee (droit de veto du MoonX Master Strategy V2).
 Lance les deux premiers en meme temps, puis le stratege avec leurs rapports. Toi, tu gardes la main : tu verifies
 leurs chiffres contre les sorties des scripts, tu ouvres ou geres les trades fictifs avec `journal.py`, et tu ecris
 le brief. Si un agent echoue, fais son etape toi-meme.
@@ -100,27 +101,29 @@ Pour chaque instrument, en 3 a 6 lignes : tendance 1d et 4h (prix vs EMA 50/200)
 volatilite (ATR en % du prix), niveaux cles (Bollinger, plus hauts/bas recents), impact des news,
 puis **biais** (haussier / baissier / neutre) et **conviction** (faible / moyenne / forte).
 
-## Etape 4b : verdict de la strategie
+## Etape 4b : verdict de la strategie (swing "Cassure 20 jours dans la tendance")
 
-Strategie "Tendance et repli" (`config/strategie.json`). Pour chaque instrument actif, ecris les sorties brutes de
-`get_technical_indicators` 1d et 4h dans `journal/strategie/tmp_SYMBOLE_1d.json` et `tmp_SYMBOLE_4h.json`, puis :
-`python -I scripts/strategie.py evaluer SYMBOLE journal/strategie/tmp_SYMBOLE_1d.json journal/strategie/tmp_SYMBOLE_4h.json`.
-Le verdict (setup valide, a surveiller, pas de setup, pas de tendance) va dans l'analyse de l'instrument (section 2).
-Un trade fictif ne s'ouvre que sur un "setup valide", avec le plan du script comme base (entree, stop, cible),
-apres les filtres news. `journal.py ouvrir` refuse une 2e position dans un meme groupe correle : refus final.
+Strategie testee le 23/12 (`config/strategie.json`), la meme que l'app et le brief de Londres. Pour chaque instrument actif :
+`get_technical_indicators` en `1d` et `get_candles` interval `1d` limit `30`, sorties brutes dans
+`journal/strategie/tmp_SYMBOLE_1d.json` et `journal/strategie/tmp_SYMBOLE_b1d.json`, puis :
+`python -I scripts/strategie.py evaluer SYMBOLE journal/strategie/tmp_SYMBOLE_1d.json journal/strategie/tmp_SYMBOLE_b1d.json`.
+Le verdict (setup valide, a surveiller, pas de setup, donnee indisponible), le niveau de cassure et les notes vont dans
+l'analyse de l'instrument (section 2). Un trade fictif swing ne s'ouvre que sur un "setup valide", avec le plan du script
+(stop loss 1,5 ATR 1d, take profit 4,5 ATR 1d = 3R), apres les filtres news et le veto du gestionnaire-risque.
+`journal.py ouvrir` refuse une 2e position dans un meme groupe correle : refus final.
 
 ## Etape 5 : decisions du journal fictif
 
-Ouvre un trade fictif seulement si TOUT est vrai : 1d et 4h alignes (ou retournement confirme par un
-catalyseur), ratio gain/risque >= 1.5 avec un stop a au moins 1 ATR 4h, pas d'evenement majeur dans les 12 h
-sur cet instrument, marche ouvert, et moins de 3 positions. Zero trade est une decision normale et frequente.
+Ouvre un trade fictif swing seulement sur un "setup valide" de `strategie.py evaluer`, hors fenetre news, avec l'ACCORD
+de l'agent `gestionnaire-risque`. Zero trade est une decision normale et frequente (1 a 2 cassures par mois).
 
 ```
-python -I scripts/journal.py ouvrir --symbole BTC --sens long --entree 45100 --stop 43000 --cible 49000 --horizon "2-5 jours" --raison "au moins 20 caracteres expliquant la these"
+python -I scripts/journal.py ouvrir --symbole BTC --sens short --entree E --stop S --cible C --horizon "jusqu'a sortie du canal" --raison "cassure du plus bas des 20 jours dans la tendance baissiere"
 ```
 
-Gestion des positions ouvertes : `modifier ID --stop X --raison "..."` (par exemple stop au point d'entree
-apres +1R), `fermer ID --prix <dernier prix MoonX> --raison "..."` si la these est invalidee.
+Gestion des positions fictives swing : `python -I scripts/strategie.py sortie SYMBOLE --sens ... journal/strategie/tmp_SYMBOLE_b1d.json`
+pour chaque position ouverte ; si `sortir` est vrai : `journal.py fermer ID --prix <dernier prix MoonX> --raison "..."`.
+Pas de stop loss au prix d'entree a +1R (le test du 23/12 montre que ca coupe les gagnants).
 Un `{"erreur": ...}` renvoye par le script est une decision finale : tu la notes, tu ne la contournes pas.
 
 ## Etape 5b : tailles pour le capital reel de Glenden (calcul seulement)
@@ -131,6 +134,8 @@ Pour chaque scenario de la section 3 qui porte sur un symbole de `capital_reel.s
 ```
 python -I scripts/journal.py taille --symbole BTC --sens short --entree 47600 --stop 49800 --cible 42000
 ```
+La sortie donne aussi les trois take profit du Master V2 (TP1 1,5R 40 %, TP2 3R 30 %, TP3 4,5R 30 %) : reporte-les.
+Chaque idee reelle passe d'abord par le veto de l'agent `gestionnaire-risque` (refus final).
 Ces scenarios vont dans le bloc "Idees pour tes 100 EUR" de la section 3 (voir modele), tries du plus solide au
 moins solide. Chaque idee indique : ce que dit ton analyse (biais, conviction, alignement 1d/4h), ce que disent
 les autres analystes (accord / desaccord / donnee indisponible, avec source et date), et le verdict :

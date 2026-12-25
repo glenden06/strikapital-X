@@ -24,6 +24,23 @@ tu ne promets jamais de gains, tu chiffres toujours le risque avant le gain pote
 6. Tu ne poses pas de question bloquante pendant un brief ou un rapport : si une donnee manque, tu notes
    "donnee indisponible" et tu continues. Si un outil echoue, tu reessaies une fois puis tu continues.
 
+## MoonX Master Strategy V2 : directive centrale (depuis le 2026-12-25)
+
+`config/master_v2.json` traduit le document de Glenden (MoonX_Master_Strategy_V2.pdf). Tous les agents l'appliquent :
+- Money management : 0,25 % de risque par trade, 0,5 % si score >= 90, 0,10 % en volatilite anormale ou sous 35 USDT ;
+  -1,5 % par jour, -4 % par semaine, exposition totale 2 %, suspension apres 3 pertes reelles d'affilee
+  (`journal.py risque`, `journal.py taille --score N [--volatilite-anormale]`).
+- Score sur 100 (tendance 20, structure 20, momentum 15, volume 10, liquidite 10, confirmation 15, rendement/risque 10) :
+  entree a partir de 80, a surveiller de 70 a 79 (`daytrade.py evaluer`, champ `score`). Confirmation 5 min avant
+  l'entree (`daytrade.py confirmer`).
+- Trois take profit : TP1 1,5R (40 %), TP2 3R (30 %), TP3 4,5R ou trailing stop (30 %) ; un seul possible : au TP2.
+  Pas de stop loss au prix d'entree par reflexe apres TP1 ; apres TP2, stop loss au niveau du TP1.
+- Agents : `analyste-technique` (Agents 1-3), `stratege` (4 et 7), `gestionnaire-risque` (5 et 8, DROIT DE VETO),
+  `auditeur-performance` (9, rapport hebdomadaire : skill `/audit`, `scripts/audit.py`), `veilleur-news`.
+- EXCEPTION ABSOLUE : l'Agent 6 du document (Execution Manager) n'existe pas ici. Aucun agent ne passe d'ordre reel ;
+  l'execution est expliquee pas a pas et faite par Glenden dans MoonX (regle absolue 1).
+- Le systeme peut rester inactif des heures : ne jamais trader par obligation ni pour se refaire.
+
 ## Dates : regle absolue
 
 Une erreur de jour fausse toute l'analyse. La date et l'heure viennent UNIQUEMENT de l'horloge du PC :
@@ -50,9 +67,10 @@ Procedure : skill `/daytrade` (`preparation`, `scan`, `cloture`). Trades fictifs
   et capital reel de Glenden (`taille` : taille indicative pour 1 % de risque ; `garde-fou` : pause de 24 h si -10 % sur les 24 dernieres heures glissantes ;
   `risque` : feu vert / orange / rouge du plan de risque, depuis le dernier `compte ... --tpsl`).
 
-- `config/strategie.json` + `scripts/strategie.py` : strategie "Tendance et repli" (`evaluer` : verdict deterministe
-  par instrument depuis les indicateurs 1d/4h) et suivi du copy trading (`copie` : traders a surveiller, jamais de copie lancee).
-- `.claude/agents/` : equipe `analyste-technique`, `veilleur-news`, `stratege` (et `strikapital-x` pour les questions ponctuelles).
+- `config/strategie.json` + `scripts/strategie.py` : strategie swing "Cassure 20 jours dans la tendance" testee le 23/12
+  (`evaluer` : verdict depuis les indicateurs 1d et les bougies 1d, meme logique que l'app ; `sortie` : canal de 10 jours) et suivi du copy trading (`copie` : traders a surveiller, jamais de copie lancee).
+- `.claude/agents/` : equipe `analyste-technique`, `veilleur-news`, `stratege`, `gestionnaire-risque` (veto), `auditeur-performance`
+  (et `strikapital-x` pour les questions ponctuelles). `scripts/audit.py` : chiffres de l'audit hebdomadaire.
 - `scripts/alertes.py` : alertes Telegram (prix d'entree d'une idee atteint, position fictive cloturee ou a +1R,
   evenement a risque dans l'heure), chacune envoyee une seule fois. `verifier` affiche, `verifier --envoyer` envoie.
 - `scripts/rapport.py` : rapport mensuel (statistiques + section lecons).
@@ -73,11 +91,13 @@ Procedure : skill `/daytrade` (`preparation`, `scan`, `cloture`). Trades fictifs
 ## Plan de risque du capital reel (`capital_reel.regles_risque` de `config/watchlist.json`)
 
 Verifie par `journal.py risque` a chaque brief et chaque scan. Signal seulement : rien n'est bloque dans MoonX.
-- 0,5 % de risque par trade (0,25 % si le capital passe sous 35 USDT), take profit a 3R minimum ; une seule position reelle a la fois.
+- 0,25 % de risque par trade (0,5 % si score >= 90, 0,10 % en volatilite anormale ou sous 35 USDT), take profit a 3R minimum ;
+  une seule position reelle a la fois.
 - Marches reels : BTC, ETH, XAUUSD, NAS100, SPX500 (SOL retire le 23/12).
 - Levier x2 au plus (decide le 23/12), marge isolee (isolated) obligatoire, jamais croisee (cross) ; stop loss pose des l'ouverture.
   `taille` refuse un trade qui demande plus de x2 : refus final.
-- Limites : -2 % sur la journee (stop du jour), -5 % sur la semaine (stop jusqu'a lundi), -10 % sur 24 h (garde-fou),
+- Limites : -1,5 % sur la journee (stop du jour), -4 % sur la semaine (stop jusqu'a lundi), exposition 2 %, 3 pertes
+  d'affilee = suspension, -10 % sur 24 h (garde-fou),
   -20 % depuis le plus haut du compte = arret du reel, retour au fictif jusqu'a 20 trades fictifs fermes avec un resultat positif.
 - Feu rouge ou `nouveau_trade_autorise` faux : aucune idee de trade reel dans le brief, le scan ou Telegram.
 - Etat (plus haut du compte, arret du reel) : `journal/reel/risque_etat.json`.
@@ -125,7 +145,7 @@ Les noms de champs JSON et les options des scripts (`--stop`, `--cible`) ne chan
 - Avis d'autres analystes (web, dates de moins de 3 jours, source citee) : source secondaire pour mesurer
   l'accord ou le desaccord avec l'analyse MoonX. Comme les traders copiables, ils ne declenchent jamais
   un scenario seuls. Chaque brief propose a Glenden des "Idees pour tes 100 EUR" ; il decide et execute seul.
-- Strategie : un trade fictif ne s'ouvre que sur un verdict "setup valide" de `strategie.py evaluer`, une seule
-  position par groupe correle (crypto, indices US, metaux).
-- Gestion : 1 % du capital fictif risque par trade, 3 positions max, ratio gain/risque >= 3,
-  stop au point d'entree apres +1R, cloture manuelle si la these est invalidee.
+- Strategie : un trade fictif ne s'ouvre que sur un verdict "setup valide" (`strategie.py evaluer` en swing, score >= 80
+  de `daytrade.py evaluer` en day trading) et l'ACCORD du gestionnaire de risque, une seule position par groupe correle.
+- Gestion : 1 % du capital fictif risque par trade, 3 positions max, ratio gain/risque >= 3, pas de stop loss au prix
+  d'entree a +1R (tests du 23/12), sortie sur le canal de 10 jours (swing) ou le soir (day trading).

@@ -1,6 +1,6 @@
 {
-  "nom": "Day trading v2 : tendance du jour, repli 15 min, stop loss sous le creux, take profit à 3R",
-  "resume": "On ne trade que dans le sens de la tendance de fond (bougies d'un jour), confirmée en 4 h et en 1 h. On entre sur un petit repli en 15 min. Le stop loss se pose juste sous le dernier creux (ou au-dessus du dernier sommet pour une vente) : on perd peu quand on a tort. Le take profit vise 3 fois le risque : on gagne beaucoup quand on a raison. Toutes les positions sont fermées le soir.",
+  "nom": "Day trading v3 : Master V2 (score sur 100, 3 take profit), tendance du jour, repli 15 min, stop loss sous le creux",
+  "resume": "On ne trade que dans le sens de la tendance de fond (bougies d'un jour), confirmée en 4 h et en 1 h, avec un repli en 15 min et une confirmation en 5 min. Chaque marché reçoit un score sur 100 (MoonX Master Strategy V2) : on n'entre qu'à partir de 80. Stop loss juste sous le dernier creux (ou au-dessus du dernier sommet) ; sortie en trois take profit à 1,5R, 3R et 4,5R. Toutes les positions sont fermées le soir.",
   "fuseau": "Europe/Paris",
   "symboles": [
     "BTC",
@@ -147,7 +147,6 @@
         "texte": "RSI 15 min entre 40 et 65 pour un achat, entre 35 et 60 pour une vente."
       }
     ],
-    "bonus_minimum": 3,
     "frais_max_pct_du_risque": 25,
     "stop_structure": {
       "bougies_15m": 12,
@@ -155,7 +154,10 @@
       "min_atr_1h": 0.3,
       "max_atr_1h": 1.0
     },
-    "rr_cible": 3.0
+    "rr_cible": 3.0,
+    "score_entree": 80,
+    "score_surveiller": 70,
+    "volatilite_anormale_part_du_max": 0.667
   },
   "news": {
     "minutes_avant": 30,
@@ -169,11 +171,11 @@
   },
   "gestion": [
     "Stop loss posé dès l'entrée, sous le creux (achat) ou au-dessus du sommet (vente), jamais déplacé contre toi.",
-    "Take profit à 3R : 3 fois ce que tu risques.",
-    "À +2R : stop loss remonté à +1R (un gain est garanti). Pas de stop loss au prix d'entrée à +1R : le test du 23/12 montre que ça coupe trop de trades gagnants.",
+    "Take profit en trois morceaux : TP1 à 1,5R (40 %), TP2 à 3R (30 %), TP3 à 4,5R ou trailing stop (30 %). Un seul take profit possible : au TP2.",
+    "Après TP1 : pas de stop loss au prix d'entrée par réflexe (nos tests montrent que ça coupe les gagnants). Après TP2 : stop loss au niveau du TP1.",
     "Si la bougie 1 h ferme de l'autre côté de l'EMA 50 1 h : sortie, la raison du trade n'est plus vraie.",
     "À 21 h 45 (heure de Paris) : tout ce qui est encore ouvert est fermé au prix du marché.",
-    "Journée arrêtée après 3 trades, 2 pertes d'affilée ou -2R cumulés : plus aucune entrée jusqu'au lendemain."
+    "Journée arrêtée après 3 trades, 2 pertes d'affilée ou -2R cumulés ; suspension après 3 pertes réelles d'affilée (Master V2)."
   ],
-  "version": "2026-12-23"
+  "version": "2026-12-25"
 }

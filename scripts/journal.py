@@ -16,7 +16,7 @@ Usage :
   python scripts/journal.py reel --type futures|forex FICHIER_JSON
   python scripts/journal.py traders --type futures|forex FICHIER_JSON
   python scripts/journal.py compte --overview F1 --futures F2 --forex F3 [--tpsl F4]
-  python scripts/journal.py taille --symbole BTC --sens short --entree 47600 --stop 49800 [--cible 42000]
+  python scripts/journal.py taille --symbole BTC --sens short --entree 47600 --stop 49800 [--cible 42000] [--score 85] [--volatilite-anormale]
   python scripts/journal.py garde-fou
   python scripts/journal.py risque     # feu vert/orange/rouge du capital reel (plan de risque)
   python scripts/journal.py resume
@@ -742,6 +742,13 @@ def cmd_taille(a):
     capital_usdt = cr["montant"] * taux
     rr_regles = cr.get("regles_risque") or {}
     pct, reduit = risque_pct_effectif(cr, rr_regles, capital_usdt) if rr_regles else (cr["risque_par_trade_pct"], False)
+    motif_risque = "capital sous le seuil : risque reduit" if reduit else "risque standard"
+    score = getattr(a, "score", None)
+    if rr_regles and not reduit:
+        if getattr(a, "volatilite_anormale", False):
+            pct, motif_risque = float(rr_regles.get("risque_volatilite_anormale_pct", pct)), "volatilite anormale : risque reduit (Master V2)"
+        elif score is not None and rr_regles.get("score_pour_risque_max") is not None and float(score) >= float(rr_regles["score_pour_risque_max"]):
+            pct, motif_risque = float(rr_regles.get("risque_max_pct", pct)), f"score {float(score):g}/100 : risque maximal (Master V2)"
     risque_dev = cr["montant"] * pct / 100.0
     risque_usdt = risque_dev * taux
     distance_pct = abs(e - s) / e
@@ -772,8 +779,26 @@ def cmd_taille(a):
         "perte_si_stop_usdt": round(notionnel * distance_pct + frais, 2),
         "gain_si_cible_usdt": round(notionnel * distance_pct * rr - frais, 2) if rr else None,
         "taux_source": src,
+        "risque_pct": pct, "motif_risque": motif_risque,
         "avertissements": avert,
     }
+    # Master V2 : trois take profit (TP1 40 %, TP2 30 %, TP3 30 % ou trailing stop), en R du stop loss
+    tps = (master_v2().get("take_profit") or {}).get("niveaux") or []
+    if tps:
+        sg = 1 if a.sens == "long" else -1
+        dist = abs(e - s)
+        q = notionnel / e
+        lst, total = [], 0.0
+        for tp in tps:
+            px = e + sg * float(tp["r"]) * dist
+            part = float(tp["part_pct"]) / 100.0
+            g = q * part * abs(px - e) - frais * part
+            total += g
+            lst.append({"nom": tp["nom"], "prix": round(px, 8 if e < 10 else 2), "r": tp["r"], "part_pct": tp["part_pct"],
+                        "quantite": round(q * part, 8), "gain_usdt": round(g, 2), **({"ou": tp["ou"]} if tp.get("ou") else {})})
+        res["take_profits"] = lst
+        res["gain_si_tous_les_tp_usdt"] = round(total, 2)
+        res["note_tp"] = "Si MoonX ne permet qu'un take profit, pose-le au TP2 (3R). Apres TP1 : ne remonte pas le stop loss au prix d'entree par reflexe ; apres TP2 : stop loss au niveau du TP1."
     out(res)
 
 
@@ -841,6 +866,28 @@ def _pnl_reel_depuis(debut_utc):
             if d >= debut_utc:
                 total += p; n += 1
     return round(total, 4), n
+
+
+def pertes_reelles_d_affilee():
+    """Nombre de trades reels perdants a la suite, du plus recent vers le plus ancien."""
+    reel = load_json(REEL, {"futures": [], "forex": []})
+    lst = []
+    for typ in ("futures", "forex"):
+        for tr in reel.get(typ, []):
+            d, pn = _date_trade_reel(tr), _pnl_trade_reel(tr)
+            if d is not None and pn is not None:
+                lst.append((d if d.tzinfo else d.replace(tzinfo=timezone.utc), pn))
+    n = 0
+    for _, pn in sorted(lst, key=lambda x: x[0], reverse=True):
+        if pn < 0:
+            n += 1
+        else:
+            break
+    return n
+
+
+def master_v2():
+    return load_json(ROOT / "config" / "master_v2.json", {})
 
 
 def _analyse_position(p, typ, tpsl, cfg, r, risque_max_usdt):
@@ -962,6 +1009,17 @@ def evaluer_risque(cfg=None):
                 al = [x for x in al if "aucun stop loss" not in x[1]]
             positions.append(d); alertes += al
     pos_max = int(cr.get("max_positions_ouvertes", 1))
+    # Master V2 : exposition totale et suspension apres pertes d'affilee
+    expo = sum(x["perte_si_stop_loss_usdt"] or 0 for x in positions)
+    expo_pct = round(expo / capital * 100.0, 2) if capital else 0.0
+    if r.get("exposition_max_pct") and expo_pct > float(r["exposition_max_pct"]):
+        alertes.append(("rouge", f"Exposition totale {expo_pct:g} % du capital (pertes possibles aux stop loss) : au-dessus du plafond de {float(r['exposition_max_pct']):g} %."))
+    suite = pertes_reelles_d_affilee()
+    n_susp = int(r.get("pertes_consecutives_suspension") or 0)
+    if n_susp and suite >= n_susp:
+        alertes.append(("rouge", f"{suite} pertes reelles d'affilee : suspension des nouvelles entrees (Master V2). Analyse les trades avant de reprendre."))
+    elif n_susp and suite == n_susp - 1:
+        alertes.append(("orange", f"{suite} pertes reelles d'affilee : encore une et c'est la suspension."))
     if len(positions) > pos_max:
         alertes.append(("orange", f"{len(positions)} positions reelles ouvertes pour un maximum de {pos_max}."))
 
@@ -986,6 +1044,8 @@ def evaluer_risque(cfg=None):
         "semaine": {"pnl_usdt": round(pnl_sem, 2), "trades": n_sem, "limite_usdt": -round(lim_sem, 2)},
         "garde_fou_24h": {"pause": gf["pause_obligatoire"], "pnl_usdt": gf["pnl_periode_usdt"], "fin_pause": gf["fin_pause"]},
         "positions": positions, "positions_max": pos_max,
+        "exposition_pct": expo_pct, "exposition_max_pct": r.get("exposition_max_pct"),
+        "pertes_reelles_d_affilee": suite,
         "alertes": [{"niveau": n, "message": m} for n, m in alertes],
         "infos": infos,
         "compte_maj": snap["maj"],
@@ -1076,7 +1136,9 @@ def main():
     s = sub.add_parser("taille")
     for n in ("--symbole", "--sens", "--entree", "--stop"):
         s.add_argument(n, required=True)
-    s.add_argument("--cible"); s.set_defaults(f=cmd_taille)
+    s.add_argument("--cible"); s.add_argument("--score", type=float, help="score Master V2 sur 100 (>= 90 : risque maximal)")
+    s.add_argument("--volatilite-anormale", action="store_true", dest="volatilite_anormale", help="risque reduit a 0,10 %%")
+    s.set_defaults(f=cmd_taille)
     sub.add_parser("garde-fou").set_defaults(f=cmd_garde_fou)
     sub.add_parser("risque").set_defaults(f=cmd_risque)
     sub.add_parser("resume").set_defaults(f=cmd_resume)
