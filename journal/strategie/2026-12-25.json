@@ -1,7 +1,7 @@
 {
   "BTC": {
     "symbole": "BTC",
-    "prix": 49794.03,
+    "prix": 49785.69,
     "sens": "short",
     "verdict": "pas de setup",
     "conditions": {
@@ -17,11 +17,11 @@
     "bonus": 1,
     "plan": null,
     "notes": [],
-    "evalue_le": "2026-12-25T06:08:10+00:00"
+    "evalue_le": "2026-12-25T06:34:33+00:00"
   },
   "ETH": {
     "symbole": "ETH",
-    "prix": 1577.68,
+    "prix": 1574.81,
     "sens": "short",
     "verdict": "pas de setup",
     "conditions": {
@@ -37,7 +37,7 @@
     "bonus": 2,
     "plan": null,
     "notes": [],
-    "evalue_le": "2026-12-25T06:08:10+00:00"
+    "evalue_le": "2026-12-25T06:34:34+00:00"
   },
   "SOL": {
     "symbole": "SOL",
@@ -57,7 +57,7 @@
     "bonus": 1,
     "plan": null,
     "notes": [],
-    "evalue_le": "2026-12-25T06:08:10+00:00"
+    "evalue_le": "2026-12-25T06:34:34+00:00"
   },
   "XAUUSD": {
     "symbole": "XAUUSD",
@@ -80,7 +80,7 @@
       "historique 1d trop court : tendance lue sur les EMA courtes, verdict plafonne a 'a surveiller'",
       "ADX 1d indisponible"
     ],
-    "evalue_le": "2026-12-25T06:08:10+00:00"
+    "evalue_le": "2026-12-25T06:34:34+00:00"
   },
   "XAGUSD": {
     "symbole": "XAGUSD",
@@ -100,7 +100,7 @@
     "bonus": 2,
     "plan": null,
     "notes": [],
-    "evalue_le": "2026-12-25T06:08:10+00:00"
+    "evalue_le": "2026-12-25T06:34:34+00:00"
   },
   "NAS100": {
     "symbole": "NAS100",
@@ -129,7 +129,7 @@
       "historique 1d trop court : tendance lue sur les EMA courtes, verdict plafonne a 'a surveiller'",
       "ADX 1d indisponible"
     ],
-    "evalue_le": "2026-12-25T06:08:10+00:00"
+    "evalue_le": "2026-12-25T06:34:34+00:00"
   },
   "SPX500": {
     "symbole": "SPX500",
@@ -152,7 +152,7 @@
       "historique 1d trop court : tendance lue sur les EMA courtes, verdict plafonne a 'a surveiller'",
       "ADX 1d indisponible"
     ],
-    "evalue_le": "2026-12-25T06:08:10+00:00"
+    "evalue_le": "2026-12-25T06:34:34+00:00"
   },
   "EURUSD": {
     "symbole": "EURUSD",
@@ -181,7 +181,7 @@
       "historique 1d trop court : tendance lue sur les EMA courtes, verdict plafonne a 'a surveiller'",
       "ADX 1d indisponible"
     ],
-    "evalue_le": "2026-12-25T06:08:10+00:00"
+    "evalue_le": "2026-12-25T06:34:34+00:00"
   },
   "USOIL": {
     "symbole": "USOIL",
@@ -209,6 +209,6 @@
     "notes": [
       "historique 1d trop court : tendance lue sur les EMA courtes, verdict plafonne a 'a surveiller'"
     ],
-    "evalue_le": "2026-12-25T06:08:10+00:00"
+    "evalue_le": "2026-12-25T06:34:34+00:00"
   }
 }
