@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-25",
+  "scans": [
+    {
+      "symbole": "BTC",
+      "prix": 49531.92,
+      "date": "2026-12-25",
+      "heure": "08:41",
+      "jour": "vendredi",
+      "version_strategie": "2026-12-23",
+      "sens": "long",
+      "tendance_1d": "baisse",
+      "verdict": "pas de setup",
+      "conditions": {
+        "pas_contre_1d": false,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": true,
+        "repli_15m": true,
+        "elan_15m": false,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": false,
+      "bonus": 4,
+      "conditions_manquantes": [
+        "Jamais contre la tendance de fond : pas d'achat si le prix et l'EMA 20 1d sont sous l'EMA 50 1d, pas de vente dans le cas inverse."
+      ],
+      "plan": {
+        "type": "au prix",
+        "entree": 49531.9,
+        "stop": 49168.4,
+        "cible": 50622.4,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.73,
+        "distance_stop_atr_1h": 0.86,
+        "stop_loss": "stop loss sous le creux 15 min de 49210.6",
+        "plus_1r": 49895.4,
+        "plus_2r": 50258.9
+      },
+      "session": "hors session, prochaine a 09:00",
+      "filtres": [
+        "hors session, prochaine a 09:00",
+        "agenda du 2026-12-25 absent"
+      ],
+      "atr_1h_pct": 0.85,
+      "age_bougies_min": {
+        "1d": 461,
+        "4h": 221,
+        "1h": 41,
+        "15m": 11
+      },
+      "evalue_le": "2026-12-25T07:41:06+00:00"
+    },
+    {
+      "symbole": "ETH",
+      "prix": 1569.31,
+      "date": "2026-12-25",
+      "heure": "08:41",
+      "jour": "vendredi",
+      "version_strategie": "2026-12-23",
+      "sens": "long",
+      "tendance_1d": "baisse",
+      "verdict": "pas de setup",
+      "conditions": {
+        "pas_contre_1d": false,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": true,
+        "repli_15m": true,
+        "elan_15m": false,
+        "elan_1h": false,
+        "force_1h": true,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": false,
+      "bonus": 3,
+      "conditions_manquantes": [
+        "Jamais contre la tendance de fond : pas d'achat si le prix et l'EMA 20 1d sont sous l'EMA 50 1d, pas de vente dans le cas inverse."
+      ],
+      "plan": {
+        "type": "au prix",
+        "entree": 1569.31,
+        "stop": 1560.26,
+        "cible": 1596.46,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.58,
+        "distance_stop_atr_1h": 0.65,
+        "stop_loss": "stop loss sous le creux 15 min de 1561.65",
+        "plus_1r": 1578.36,
+        "plus_2r": 1587.41
+      },
+      "session": "hors session, prochaine a 09:00",
+      "filtres": [
+        "hors session, prochaine a 09:00",
+        "agenda du 2026-12-25 absent"
+      ],
+      "atr_1h_pct": 0.88,
+      "age_bougies_min": {
+        "1d": 461,
+        "4h": 221,
+        "1h": 41,
+        "15m": 11
+      },
+      "evalue_le": "2026-12-25T07:41:06+00:00"
+    },
+    {
+      "symbole": "SOL",
+      "prix": 61.52,
+      "date": "2026-12-25",
+      "heure": "08:41",
+      "jour": "vendredi",
+      "version_strategie": "2026-12-23",
+      "sens": "long",
+      "tendance_1d": "baisse",
+      "verdict": "pas de setup",
+      "conditions": {
+        "pas_contre_1d": false,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": true,
+        "repli_15m": true,
+        "elan_15m": false,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": false,
+      "bonus": 4,
+      "conditions_manquantes": [
+        "Jamais contre la tendance de fond : pas d'achat si le prix et l'EMA 20 1d sont sous l'EMA 50 1d, pas de vente dans le cas inverse."
+      ],
+      "plan": {
+        "type": "au prix",
+        "entree": 61.52,
+        "stop": 61.215,
+        "cible": 62.434,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.5,
+        "distance_stop_atr_1h": 0.56,
+        "stop_loss": "stop loss sous le creux 15 min de 61.27",
+        "plus_1r": 61.825,
+        "plus_2r": 62.129
+      },
+      "session": "hors session, prochaine a 09:00",
+      "filtres": [
+        "hors session, prochaine a 09:00",
+        "agenda du 2026-12-25 absent"
+      ],
+      "atr_1h_pct": 0.89,
+      "age_bougies_min": {
+        "1d": 461,
+        "4h": 221,
+        "1h": 41,
+        "15m": 11
+      },
+      "evalue_le": "2026-12-25T07:41:06+00:00"
+    }
+  ]
+}

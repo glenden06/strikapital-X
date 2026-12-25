@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-25",
+  "jour": "vendredi",
+  "enregistre_le": "2026-12-25T07:42:04+00:00",
+  "evenements": [
+    {
+      "heure": "00:30",
+      "titre": "Japon : inflation (CPI) de Tokyo de decembre et chomage de novembre, deja publies (08:30 Tokyo le 25/12, 23:30 UTC le 24/12)",
+      "importance": "moyen",
+      "marches": [
+        "TOUS"
+      ],
+      "source": "ActionForex, https://www.actionforex.com/economic-calendar/664649-summary-12-21-12-25-2/ ; Yahoo Finance, https://finance.yahoo.com/economy/policy/articles/tokyo-cpi-inflation-hits-18-014645162.html"
+    },
+    {
+      "heure": "09:00",
+      "titre": "Deribit : grosse echeance d'options Bitcoin et Ethereum, 08:00 UTC (prix de reglement = moyenne de 08:30 a 09:00 heure de Paris)",
+      "importance": "moyen",
+      "marches": [
+        "BTC",
+        "ETH"
+      ],
+      "source": "FinanceFeeds, https://financefeeds.com/bitcoin-options-about-12-billion-expires-on-christmas-day-at-0800-utc/ ; CoinMarketCap, https://coinmarketcap.com/academy/article/crypto-news-today-dec-24-2026"
+    }
+  ]
+}
