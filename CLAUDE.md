@@ -129,6 +129,8 @@ Les noms de champs JSON et les options des scripts (`--stop`, `--cible`) ne chan
 - Onglet Trading : verdicts day trading v2 calcules en direct a chaque ouverture avec MoonX (`evaluerJour()`, copie exacte de
   `daytrade.py evaluer` : toute modification de l'un se reporte dans l'autre), agenda du jour par recherche web (date controlee),
   analyse d'une capture d'ecran : les regles decident, la lecture de l'image peut seulement faire attendre, jamais forcer un trade.
+- Onglet News : news des 24 dernieres heures cherchees sur le web a l'ouverture (cache 2 h, bouton Actualiser), dates et
+  liens controles par la page (`validerNews()`), et le veilleur news de l'onglet Equipe cherche aussi sur le web.
 - `scripts/mobile.py` et `scripts/mobile_template.html` sont obsoletes : ne jamais republier leur sortie.
 
 ## Methode d'analyse (resume)

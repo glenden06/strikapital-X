@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Strikapital X mobile</title>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["notifications"]}</script>
-<meta name="claude:search" content="Application mobile d'analyse de marchés en lecture seule : day trading calculé en direct sur les prix MoonX (tendance du jour, repli 15 min, stop loss sous le dernier creux, take profit à 3R), agenda économique du jour, analyse d'une capture d'écran de graphique par une équipe d'agents IA, stratégie de cassure 20 jours en swing, idées chiffrées et journal fictif. Interface noire et vert lime, barre d'onglets en bas ; aucun ordre ne peut être passé.">
+<meta name="claude:search" content="Application mobile d'analyse de marchés en lecture seule : day trading calculé en direct sur les prix MoonX (tendance du jour, repli 15 min, stop loss sous le dernier creux, take profit à 3R), agenda économique du jour, rubrique de news des dernières 24 heures avec leurs sources, analyse d'une capture d'écran de graphique par une équipe d'agents IA, stratégie de cassure 20 jours en swing, idées chiffrées et journal fictif. Interface noire et vert lime, barre d'onglets en bas ; aucun ordre ne peut être passé.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
@@ -119,10 +119,12 @@ input[type=range]{width:100%;min-height:44px;padding:0;border:0;background:none;
 form#ask{display:flex;gap:8px;padding:10px 0 12px;border-top:1px solid var(--line);background:var(--bg)}
 form#ask textarea{flex:1;width:auto;resize:none;height:48px;max-height:140px}
 form#ask button{flex:none}
-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:var(--mut);text-decoration:none;font-weight:600;font-size:12px}
+nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:var(--mut);text-decoration:none;font-weight:600;font-size:11.5px;white-space:nowrap}
 nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav a.on{color:var(--pri)}
+.nw .meta{font-size:13px;color:var(--mut);margin:4px 0 6px}.nw p{margin:0 0 6px;font-size:15px}.nw .pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.nw a.src{font-weight:600;color:var(--pri);font-size:14px}
 .sc{position:relative;display:flex;align-items:baseline;gap:10px;margin:10px 0 4px;padding:8px 12px;background:var(--bg);border-radius:12px;overflow:hidden}
 .sc b{font:700 26px/1 "Space Grotesk",sans-serif;z-index:1}.sc b small{font-size:13px;color:var(--mut)}.sc span{font-size:14px;color:var(--mut);z-index:1}
 .sc i{position:absolute;left:0;bottom:0;height:3px;background:var(--pri)}
@@ -196,6 +198,17 @@ footer{font-size:13px;color:var(--mut);margin-top:24px;text-align:center}
     <footer>Analyse, pas un conseil en investissement. Aucun ordre réel n'est passé par l'agent : tu décides et tu exécutes seul dans MoonX.</footer>
   </section>
 
+  <section id="news">
+    <h2>News</h2>
+    <p class="mut" id="nw-etat">Ouvre cet onglet dans Claude pour les news du jour.</p>
+    <button type="button" class="sec" id="nw-maj" style="width:100%">Actualiser les news</button>
+    <div class="presets" id="nw-f" role="group" aria-label="Filtrer les news" style="margin-top:12px"></div>
+    <div id="nw-list"></div>
+    <h3>Agenda du jour <small><a href="#dtrade">fenêtres sans entrée</a></small></h3>
+    <ul class="list" id="nw-agenda"><li class="mut">Agenda du jour en cours de recherche…</li></ul>
+    <footer>News cherchées sur le web par Claude, moins de 24 heures, avec leur source. Une news ne déclenche jamais un trade à elle seule : les règles de l'onglet Trading décident.</footer>
+  </section>
+
   <section id="marches">
     <h2>Marchés</h2>
     <p class="mut">Prix MoonX, variation depuis le brief et verdict de la stratégie, recalculé sur les derniers indicateurs.</p>
@@ -245,8 +258,9 @@ footer{font-size:13px;color:var(--mut);margin-top:24px;text-align:center}
   </section>
 </main>
 <nav>
-  <a href="#jour" data-v="jour"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Aujourd'hui</a>
+  <a href="#jour" data-v="jour"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Brief</a>
   <a href="#dtrade" data-v="dtrade"><svg viewBox="0 0 24 24"><path d="M7 4v16M17 4v16"/><rect x="5" y="8" width="4" height="7" rx="1"/><rect x="15" y="6" width="4" height="9" rx="1"/></svg>Trading</a>
+  <a href="#news" data-v="news"><svg viewBox="0 0 24 24"><path d="M5 4h11a1 1 0 0 1 1 1v14a1 1 0 0 0 2 0V8h1v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1z"/><path d="M8 8h6M8 12h6M8 16h4"/></svg>News</a>
   <a href="#marches" data-v="marches"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg>Marchés</a>
   <a href="#strategie" data-v="strategie"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></svg>Stratégie</a>
   <a href="#journal" data-v="journal"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6"/></svg>Journal</a>
@@ -271,7 +285,7 @@ const ST = D.strategie, CR = D.capital_reel, R = D.regles, G = D.garde_fou, CP =
 let mcp = null;
 
 /* --- navigation --- */
-const vues = ["dtrade", "jour", "marches", "strategie", "journal", "equipe"];
+const vues = ["dtrade", "news", "jour", "marches", "strategie", "journal", "equipe"];
 function montrer() {
   const v = vues.includes(location.hash.slice(1)) ? location.hash.slice(1) : "dtrade";
   for (const s of vues) $(s).classList.toggle("on", s === v);
@@ -543,9 +557,9 @@ const ROLES = {
   technique: {nom: "Analyste technique", av: "t", ini: "AT", info: "Lit les prix, indicateurs et bougies MoonX et applique la stratégie.", outils: ["prix", "indicateurs", "bougies", "setup"],
     sugg: ["Le BTC est-il en setup ?", "Analyse l'or en 4h", "Quel marché est le plus proche d'un setup ?"],
     sys: () => `Tu es l'analyste technique de l'équipe Strikapital X. Tu lis la tendance 1d (prix contre EMA 200), les plus hauts et plus bas des 20 derniers jours, le momentum (RSI, MACD, stochastique), la volatilité (ATR) et les niveaux (Bollinger, plus hauts et plus bas). Pour dire si un marché est tradable, utilise toujours l'outil setup : son verdict fait foi.\nStratégie : ${JSON.stringify(ST.setup)}\n${REGLES()}\nDonnées : ${ctx()}`},
-  news: {nom: "Veilleur news", av: "n", ini: "VN", info: "Résume les news et l'agenda du dernier brief. Pas d'accès à internet depuis le téléphone.", outils: [],
+  news: {nom: "Veilleur news", av: "n", ini: "VN", info: "Cherche l'actualité sur le web (moins de 24 h, sources citées) et résume l'agenda du jour.", outils: [], web: true,
     sugg: ["Quels événements à risque cette semaine ?", "Qu'est-ce qui a fait bouger les marchés ?", "Quand ne pas trader ?"],
-    sys: () => `Tu es le veilleur news de l'équipe Strikapital X. Tu n'as pas accès à internet : tes seules sources sont les news et l'agenda du brief du ${D.brief.date}, que tu cites avec leur date et leur source. Si on te demande une actualité plus récente, dis que tu ne l'as pas et qu'elle viendra dans le prochain brief. Signale les fenêtres sans nouveau trade (12 h avant un événement majeur).\n${REGLES()}\nBrief du ${D.brief.date} :\n${D.brief.texte}`},
+    sys: () => `Tu es le veilleur news de l'équipe Strikapital X. Nous sommes le ${paris().longue}, ${paris().hm} à Paris. Tu peux chercher sur le web : ne cite une news que si sa date de publication est lisible et récente (moins de 24 h pour l'actualité, attention aux articles de l'année précédente), toujours avec sa source et son heure. Les news déjà trouvées par l'app : ${JSON.stringify((news?.items || []).map(({titre, source, ms, sens, marches}) => ({titre, source, publie: ms ? new Date(ms).toISOString() : null, sens, marches})))}. Agenda du jour : ${JSON.stringify(agendaJour?.evenements || [])}. Signale les fenêtres sans nouvelle entrée (30 min avant et après une annonce majeure). Une news ne déclenche jamais un trade à elle seule.\n${REGLES()}\nBrief du ${D.brief.date} :\n${D.brief.texte}`},
   marches: {nom: "Marchés financiers", av: "m", ini: "MF", info: "Analyse la bourse US, l'or, l'argent, l'euro-dollar et le pétrole, et donne des signaux d'entrée chiffrés. Tu décides et tu exécutes seul dans MoonX.", outils: ["prix", "indicateurs", "bougies", "setup", "taille"],
     symboles: ["NAS100", "SPX500", "XAUUSD", "XAGUSD", "EURUSD", "USOIL"],
     sugg: ["Donne-moi les signaux d'entrée du jour", "Y a-t-il un signal sur l'or ?", "Comment va la bourse US ?"],
@@ -614,7 +628,10 @@ async function agent(r, question, h, extra) {
   const intro = A.sys() + (extra ? "\n\n" + extra : "");
   const msgs = h.length ? [{role: "user", content: intro + "\n\nQuestion : " + h[0].content}, ...h.slice(1), {role: "user", content: question}]
     : [{role: "user", content: intro + "\n\nQuestion : " + question}];
-  const res = await sample(msgs, {...(outils.length ? {tools: outils} : {}), cache: false, onText: ({text}) => { remplir(d, text); $("fil").scrollTop = $("fil").scrollHeight; }});
+  let web = false; if (A.web) { try { web = !!(await sample.limits())?.webSearch; } catch {} }
+  const res = await sample(msgs, {...(outils.length ? {tools: outils} : {}), ...(web ? {webSearch: true} : {}), cache: false, onText: ({text}) => { remplir(d, text); $("fil").scrollTop = $("fil").scrollHeight; }});
+  const src = (res.sources || []).filter(s => /^https:\/\//.test(s?.url || "")).slice(0, 5);
+  if (src.length) { const sd = document.createElement("div"); sd.className = "msg sys"; sd.innerHTML = "Sources : " + src.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a>`).join(" · "); $("fil").appendChild(sd); }
   remplir(d, res.text + (res.truncated ? "\n(réponse coupée)" : ""));
   $("fil").appendChild(d);
   return res.text;
@@ -997,7 +1014,7 @@ Réponds uniquement en JSON : {"date": "${t.date}", "evenements": [{"heure": "14
     if (!a) throw new Error("agenda d'un autre jour ou illisible");
     agendaJour = a; try { localStorage.setItem(cle, JSON.stringify(a)); } catch {}
   } catch (e) { agendaEtat = e?.code === "not_granted" ? "indispo" : "erreur"; }
-  rAgenda(); reevaluer();
+  rAgenda(); reevaluer(); rNews();
 }
 function reevaluer() {
   const t = paris();
@@ -1116,12 +1133,96 @@ if (MV2) { const M = MV2.money_management;
     <details><summary>Quand tout s'arrête (suspension)</summary>${MV2.suspension.map(x => `<p>• ${esc(x)}</p>`).join("")}</details>`; }
 majHorloge(); setInterval(() => { majHorloge(); }, 30000);
 
+/* --- News en direct : recherche web par Claude, moins de 24 h, dates controlees par la page --- */
+const NW_CAT = {tout: "Tout", crypto: "Crypto", metaux: "Or et argent", bourse: "Bourse US", forex: "Dollar, euro, pétrole", macro: "Banques centrales"};
+const NW_MK = ["BTC", "ETH", "SOL", "XAUUSD", "XAGUSD", "NAS100", "SPX500", "EURUSD", "USOIL"];
+const NW_MAX_H = 24, NW_CACHE_MS = 2 * 3600000, NW_MIN_MS = 10 * 60000;
+let news = null, nwFiltre = "tout", nwEtat = "attente", nwEnCours = false;
+const heureParis = ms => new Intl.DateTimeFormat("fr-FR", {timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit"}).format(ms);
+const ilYa = ms => { const m = Math.round((Date.now() - ms) / 60000); return m < 60 ? `il y a ${Math.max(1, m)} min` : `il y a ${Math.round(m / 60)} h`; };
+function validerNews(v, t) {
+  const liste = Array.isArray(v?.news) ? v.news : [], vues = new Set(), ok = [];
+  for (const n of liste) {
+    const titre = String(n?.titre || "").trim().slice(0, 160);
+    const brut = String(n?.publie_le || ""), ms = Date.parse(brut);
+    if (!titre || isNaN(ms)) continue;
+    const seulementDate = /^\d{4}-\d{2}-\d{2}$/.test(brut);
+    if (seulementDate) {
+      const hier = paris(new Date(Date.now() - 86400000)).date;
+      if (brut !== t.date && brut !== hier) continue;
+    } else if (ms > Date.now() + 10 * 60000 || Date.now() - ms > NW_MAX_H * 3600000) continue;
+    const cle = titre.toLowerCase().replace(/\W+/g, " ").slice(0, 60);
+    if (vues.has(cle)) continue; vues.add(cle);
+    const url = /^https:\/\//.test(n?.url || "") ? String(n.url) : "";
+    ok.push({titre, resume: String(n?.resume || "").slice(0, 400), impact: String(n?.impact || "").slice(0, 300),
+      sens: ["hausse", "baisse", "neutre", "incertain"].includes(n?.sens) ? n.sens : "incertain",
+      marches: (Array.isArray(n?.marches) ? n.marches : []).map(x => String(x).toUpperCase()).filter((x, i, a) => NW_MK.includes(x) && a.indexOf(x) === i),
+      categorie: NW_CAT[n?.categorie] && n.categorie !== "tout" ? n.categorie : "macro",
+      ms: seulementDate ? null : ms, jour: seulementDate ? brut : null, source: String(n?.source || "source non précisée").slice(0, 60), url});
+  }
+  return ok.sort((a, b) => (b.ms ?? 0) - (a.ms ?? 0)).slice(0, 15);
+}
+function newsDuBrief() {
+  const s = String(D.brief?.texte || ""), i = s.indexOf("## 1."), j = s.indexOf("## 2.", i);
+  return i < 0 ? [] : s.slice(i, j < 0 ? undefined : j).split("\n").filter(l => /^\s*- /.test(l)).map(l => l.replace(/^\s*- /, "").replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")).slice(0, 8);
+}
+function rNews() {
+  $("nw-f").innerHTML = Object.entries(NW_CAT).map(([k, v]) => `<button type="button" data-nf="${k}" aria-pressed="${k === nwFiltre}">${esc(v)}</button>`).join("");
+  if (!news) {
+    const fb = newsDuBrief();
+    $("nw-etat").textContent = nwEtat === "cherche" ? "Recherche des news des dernières 24 heures…" : nwEtat === "indispo" ? "Recherche web indisponible dans cette vue." : nwEtat === "erreur" ? "News introuvables pour l'instant : réessaie dans quelques minutes." : "Ouvre cet onglet dans Claude pour les news du jour.";
+    $("nw-list").innerHTML = fb.length && nwEtat !== "cherche" ? `<div class="warn">News du brief du ${esc(D.brief.date.split("-").reverse().join("/"))}, pas celles de maintenant :</div><ul class="list">${fb.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  } else {
+    $("nw-etat").textContent = `${news.items.length} news de moins de ${NW_MAX_H} h · cherchées à ${heureParis(news.t).slice(-5)} (heure de Paris)`;
+    const L = news.items.filter(n => nwFiltre === "tout" || n.categorie === nwFiltre);
+    $("nw-list").innerHTML = L.length ? L.map(n => `<article class="card nw"><div class="top"><b>${esc(n.titre)}</b><span class="pill ${n.sens === "hausse" ? "up" : n.sens === "baisse" ? "dn" : "gr"}">${esc(n.sens)}</span></div>
+      <div class="meta">${esc(n.source)} · ${n.ms ? `${esc(heureParis(n.ms))} · ${esc(ilYa(n.ms))}` : `publiée le ${esc(n.jour.split("-").reverse().join("/"))}, heure inconnue`}</div>
+      ${n.resume ? `<p>${esc(n.resume)}</p>` : ""}${n.impact ? `<p><b>Pour toi :</b> ${esc(n.impact)}</p>` : ""}
+      ${n.marches.length ? `<div class="pills">${n.marches.map(m => `<span class="pill gr">${esc(m)}</span>`).join("")}</div>` : ""}
+      ${n.url ? `<a class="src" href="${esc(n.url)}" target="_blank" rel="noopener">Lire la source</a>` : ""}</article>`).join("")
+      : `<div class="note">Aucune news récente dans cette catégorie.</div>`;
+  }
+  const ag = agendaJour;
+  $("nw-agenda").innerHTML = !ag ? `<li class="mut">Agenda du jour pas encore connu (onglet Trading).</li>` : ag.evenements.length
+    ? ag.evenements.map(e => `<li><b>${esc(e.heure)}</b> · ${esc(e.titre)} <span class="pill ${e.importance === "majeur" ? "dn" : "gr"}">${esc(e.importance)}</span></li>`).join("")
+    : `<li>Aucune annonce importante aujourd'hui.</li>`;
+}
+async function chercherNews(force) {
+  const t = paris();
+  try { const c = JSON.parse(localStorage.getItem("skx-news") || "null");
+    if (c?.date === t.date && Array.isArray(c.items)) { c.items = c.items.filter(n => !n.ms || Date.now() - n.ms <= NW_MAX_H * 3600000); news = c;
+      if (!force && Date.now() - c.t < NW_CACHE_MS) { rNews(); return; }
+      if (force && Date.now() - c.t < NW_MIN_MS) { $("nw-etat").textContent = "News cherchées il y a moins de 10 minutes : attends un peu avant d'actualiser."; return; } } } catch {}
+  if (nwEnCours) return;
+  if (!sample) { nwEtat = "indispo"; rNews(); return; }
+  let lim = null; try { lim = await sample.limits(); } catch {}
+  if (!lim?.webSearch) { nwEtat = "indispo"; rNews(); return; }
+  nwEnCours = true; nwEtat = "cherche"; $("nw-maj").disabled = true; if (!news) rNews(); else $("nw-etat").textContent = "Actualisation des news…";
+  try {
+    const v = await sample.json(`Nous sommes le ${t.longue} (date exacte : ${t.date}), il est ${t.hm} à Paris.
+Cherche sur le web les actualités des dernières 24 heures qui peuvent faire bouger ces marchés : bitcoin, ethereum, solana, or, argent, Nasdaq 100, S&P 500, dollar, euro, pétrole, ainsi que les banques centrales (Fed, BCE) et les grandes statistiques économiques.
+Règles : ne garde une news que si sa date et son heure de publication sont lisibles sur la source et qu'elle a moins de 24 heures (attention aux articles de l'année précédente) ; pas de rumeur sans source sérieuse ; pas de doublon ; les plus importantes pour un trader d'abord ; 8 à 12 news.
+Pour chacune : un titre court en français ; un résumé de 2 phrases simples pour un débutant ; "impact" = ce que ça peut changer pour quelqu'un qui trade ces marchés aujourd'hui, en 1 phrase ; "sens" = effet probable sur le marché principal touché (hausse, baisse, neutre ou incertain) ; "marches" parmi BTC, ETH, SOL, XAUUSD, XAGUSD, NAS100, SPX500, EURUSD, USOIL ; "categorie" parmi crypto, metaux, bourse, forex, macro ; "publie_le" = date et heure de publication en ISO 8601 avec fuseau (ou seulement la date AAAA-MM-JJ si l'heure est introuvable) ; "source" = nom du site ; "url" = lien https de l'article.
+Réponds uniquement en JSON : {"news": [{"titre": "...", "resume": "...", "impact": "...", "sens": "hausse", "marches": ["BTC"], "categorie": "crypto", "publie_le": "${t.date}T08:30:00+01:00", "source": "...", "url": "https://..."}]}`, {webSearch: true, modelTier: "default"});
+    const items = validerNews(v, t);
+    if (!items.length) throw new Error("aucune news datée de moins de 24 h");
+    news = {t: Date.now(), date: t.date, items}; try { localStorage.setItem("skx-news", JSON.stringify(news)); } catch {}
+    nwEtat = "ok";
+  } catch (e) { nwEtat = e?.code === "not_granted" ? "indispo" : "erreur"; if (news) $("nw-etat").textContent = "Actualisation impossible pour l'instant : news précédentes affichées."; }
+  finally { nwEnCours = false; $("nw-maj").disabled = false; if (nwEtat !== "erreur" || !news) rNews(); }
+}
+$("nw-f").addEventListener("click", e => { const b = e.target.closest("[data-nf]"); if (b) { nwFiltre = b.dataset.nf; rNews(); } });
+$("nw-maj").addEventListener("click", () => chercherNews(true));
+const ouvrirNews = () => { if (location.hash === "#news") chercherNews(false); };
+addEventListener("hashchange", ouvrirNews);
+rNews();
+
 /* --- demarrage --- */
 majBudget(budget, false); rMarches(); rSetups(); rJournal(); rReel(null, null, ""); montrer();
 if (window.claude?.use) {
   brancher().then(() => { if (mcp) { scanDT(); setInterval(scanDT, 300000); } else $("dt-list").innerHTML = `<div class="warn">MoonX en direct indisponible dans cette vue : ouvre la page dans Claude, connecté à ton compte.</div>`; });
   brancherBureau();
-  claude.use("sample").then(s => { sample = s; if (!s) bulle("sys", "L'équipe n'est pas disponible dans cette vue."); chercherAgenda(); }).catch(() => { agendaEtat = "indispo"; rAgenda(); });
+  claude.use("sample").then(s => { sample = s; if (!s) bulle("sys", "L'équipe n'est pas disponible dans cette vue."); chercherAgenda().then(ouvrirNews); }).catch(() => { agendaEtat = "indispo"; rAgenda(); nwEtat = "indispo"; rNews(); });
 } else { statut("Prix du brief : ouvre la page dans Claude pour le direct et l'équipe."); $("dt-list").innerHTML = `<div class="warn">Ouvre la page dans Claude pour le day trading en direct.</div>`; agendaEtat = "indispo"; rAgenda(); }
 }
 </script>
