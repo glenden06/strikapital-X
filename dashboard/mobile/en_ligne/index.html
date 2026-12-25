@@ -123,6 +123,12 @@ nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px so
 nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:var(--mut);text-decoration:none;font-weight:600;font-size:11.5px;white-space:nowrap}
 nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav a.on{color:var(--pri)}
+.nw{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px}.nw .ill{width:64px;height:64px;border-radius:14px;display:grid;place-items:center}
+.nw .ill svg{width:50px;height:50px}.nw .bd{min-width:0}
+.ill.crypto{background:#f7931a22;color:#e8860f}.ill.metaux{background:#d4a81722;color:#b8900c}.ill.bourse{background:var(--upbg);color:var(--up)}
+.ill.forex{background:#5ec8f222;color:#2a8fb8}.ill.macro{background:#b79cf522;color:#7a5cc4}
+.spk{grid-column:1/-1;background:var(--bg);border-radius:12px;padding:8px 10px;font-size:12.5px;color:var(--mut)}.spk svg{display:block;width:100%;height:56px}
+.spk b{color:var(--ink)}#nw-src a{display:block;padding:8px 0;border-bottom:1px solid var(--line);color:var(--pri);font-size:14px;overflow-wrap:anywhere}
 .nw .meta{font-size:13px;color:var(--mut);margin:4px 0 6px}.nw p{margin:0 0 6px;font-size:15px}.nw .pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .nw a.src{font-weight:600;color:var(--pri);font-size:14px}
 .sc{position:relative;display:flex;align-items:baseline;gap:10px;margin:10px 0 4px;padding:8px 12px;background:var(--bg);border-radius:12px;overflow:hidden}
@@ -204,6 +210,8 @@ footer{font-size:13px;color:var(--mut);margin-top:24px;text-align:center}
     <button type="button" class="sec" id="nw-maj" style="width:100%">Actualiser les news</button>
     <div class="presets" id="nw-f" role="group" aria-label="Filtrer les news" style="margin-top:12px"></div>
     <div id="nw-list"></div>
+    <h3 id="nw-src-t" hidden>Sources consultées par Claude <small>pour cette recherche</small></h3>
+    <div class="card" id="nw-src" hidden></div>
     <h3>Agenda du jour <small><a href="#dtrade">fenêtres sans entrée</a></small></h3>
     <ul class="list" id="nw-agenda"><li class="mut">Agenda du jour en cours de recherche…</li></ul>
     <footer>News cherchées sur le web par Claude, moins de 24 heures, avec leur source. Une news ne déclenche jamais un trade à elle seule : les règles de l'onglet Trading décident.</footer>
@@ -1162,6 +1170,48 @@ function validerNews(v, t) {
   }
   return ok.sort((a, b) => (b.ms ?? 0) - (a.ms ?? 0)).slice(0, 15);
 }
+/* illustrations par categorie (les photos des articles ne peuvent pas s'afficher : la page bloque les images d'autres sites) */
+const NW_ILL = {
+  crypto: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="currentColor" opacity=".18"/><circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 12v16M19 12v3M19 25v3M16 13h6a3 3 0 0 1 0 6h-6m0 0h7a3.5 3.5 0 0 1 0 7h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  metaux: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30l4-9h10l4 9z" fill="currentColor"/><path d="M16 30l4-9h10l4 9z" fill="currentColor" opacity=".7"/><path d="M11 21l4-9h10l4 9z" fill="currentColor" opacity=".85"/><path d="M14 15h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></svg>',
+  bourse: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 33h30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10 14v14M18 9v14M26 16v12M34 6v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="8" y="17" width="4" height="8" rx="1" fill="currentColor"/><rect x="16" y="12" width="4" height="8" rx="1" fill="currentColor"/><rect x="24" y="19" width="4" height="6" rx="1" fill="currentColor" opacity=".55"/><rect x="32" y="9" width="4" height="8" rx="1" fill="currentColor"/></svg>',
+  forex: '<svg viewBox="0 0 40 40" aria-hidden="true"><text x="5" y="23" font-size="17" font-weight="800" font-family="Inter,sans-serif" fill="currentColor">$</text><text x="15" y="30" font-size="15" font-weight="800" font-family="Inter,sans-serif" fill="currentColor" opacity=".7">€</text><path d="M30 8c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z" fill="currentColor" opacity=".85"/></svg>',
+  macro: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 15l15-9 15 9z" fill="currentColor"/><path d="M8 17h24M10 19v10M17 19v10M23 19v10M30 19v10M6 32h28" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>'
+};
+/* mini graphique MoonX des 24 dernieres heures du marche touche, point a l'heure de la news */
+const nwBougies = {};
+async function bougies24h(sym) {
+  if (!mcp) return null;
+  const c = nwBougies[sym];
+  if (c && Date.now() - c.t < 15 * 60000) return c.p;
+  const p = lire("get_candles", {symbol: sym, interval: "1h", limit: 25}).then(r => (r?.candles || []).filter(x => x && x.close != null));
+  nwBougies[sym] = {t: Date.now(), p};
+  try { return await p; } catch { delete nwBougies[sym]; return null; }
+}
+function sparkSVG(c, ms) {
+  if (!c || c.length < 3) return "";
+  const W = 300, H = 56, P = 4, xs = c.map(x => x.time), ys = c.map(x => x.close);
+  const x0 = xs[0], x1 = xs[xs.length - 1] + 3600000, lo = Math.min(...c.map(x => x.low ?? x.close)), hi = Math.max(...c.map(x => x.high ?? x.close));
+  const X = v => P + (v - x0) / (x1 - x0) * (W - 2 * P), Y = v => H - P - (v - lo) / ((hi - lo) || 1) * (H - 2 * P);
+  const up = ys[ys.length - 1] >= ys[0], col = up ? "var(--up)" : "var(--dn)";
+  const pts = c.map((x, i) => `${X(xs[i] + 1800000).toFixed(1)},${Y(ys[i]).toFixed(1)}`).join(" ");
+  let mark = "";
+  if (ms && ms >= x0 && ms <= x1) { const k = c.reduce((b, x, i) => Math.abs(x.time + 1800000 - ms) < Math.abs(c[b].time + 1800000 - ms) ? i : b, 0);
+    mark = `<line x1="${X(ms).toFixed(1)}" x2="${X(ms).toFixed(1)}" y1="2" y2="${H - 2}" stroke="var(--mut)" stroke-dasharray="3 3"/><circle cx="${X(ms).toFixed(1)}" cy="${Y(c[k].close).toFixed(1)}" r="4" fill="var(--ink)"/>`; }
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Prix des 24 dernières heures"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/>${mark}</svg>`;
+}
+async function remplirSparks() {
+  for (const el of document.querySelectorAll(".spk[data-s]:not([data-ok])")) {
+    el.dataset.ok = "1";
+    const sym = el.dataset.s, ms = Number(el.dataset.ms) || null;
+    const c = await bougies24h(sym);
+    if (!c || c.length < 3) { el.textContent = `${sym} : graphique indisponible (MoonX en direct seulement dans Claude).`; continue; }
+    const p0 = c[0].close, p1 = c[c.length - 1].close, var24 = (p1 - p0) / p0 * 100;
+    let depuis = "";
+    if (ms && ms >= c[0].time) { const k = c.findIndex(x => x.time + 3600000 > ms), pn = c[Math.max(0, k)].close; depuis = ` · depuis la news : <b class="${p1 >= pn ? "up" : "dn"}">${sgn((p1 - pn) / pn * 100)} %</b>`; }
+    el.innerHTML = `${esc(sym)} sur 24 h : <b class="${var24 >= 0 ? "up" : "dn"}">${sgn(var24)} %</b>${depuis}${sparkSVG(c, ms)}`;
+  }
+}
 function newsDuBrief() {
   const s = String(D.brief?.texte || ""), i = s.indexOf("## 1."), j = s.indexOf("## 2.", i);
   return i < 0 ? [] : s.slice(i, j < 0 ? undefined : j).split("\n").filter(l => /^\s*- /.test(l)).map(l => l.replace(/^\s*- /, "").replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")).slice(0, 8);
@@ -1175,12 +1225,17 @@ function rNews() {
   } else {
     $("nw-etat").textContent = `${news.items.length} news de moins de ${NW_MAX_H} h · cherchées à ${heureParis(news.t).slice(-5)} (heure de Paris)`;
     const L = news.items.filter(n => nwFiltre === "tout" || n.categorie === nwFiltre);
-    $("nw-list").innerHTML = L.length ? L.map(n => `<article class="card nw"><div class="top"><b>${esc(n.titre)}</b><span class="pill ${n.sens === "hausse" ? "up" : n.sens === "baisse" ? "dn" : "gr"}">${esc(n.sens)}</span></div>
+    $("nw-list").innerHTML = L.length ? L.map(n => `<article class="card nw"><div class="ill ${esc(n.categorie)}">${NW_ILL[n.categorie] || NW_ILL.macro}</div><div class="bd"><div class="top"><b>${esc(n.titre)}</b><span class="pill ${n.sens === "hausse" ? "up" : n.sens === "baisse" ? "dn" : "gr"}">${esc(n.sens)}</span></div>
       <div class="meta">${esc(n.source)} · ${n.ms ? `${esc(heureParis(n.ms))} · ${esc(ilYa(n.ms))}` : `publiée le ${esc(n.jour.split("-").reverse().join("/"))}, heure inconnue`}</div>
       ${n.resume ? `<p>${esc(n.resume)}</p>` : ""}${n.impact ? `<p><b>Pour toi :</b> ${esc(n.impact)}</p>` : ""}
       ${n.marches.length ? `<div class="pills">${n.marches.map(m => `<span class="pill gr">${esc(m)}</span>`).join("")}</div>` : ""}
-      ${n.url ? `<a class="src" href="${esc(n.url)}" target="_blank" rel="noopener">Lire la source</a>` : ""}</article>`).join("")
+      ${n.url ? `<a class="src" href="${esc(n.url)}" target="_blank" rel="noopener">Lire l'article sur ${esc(n.source)} ↗</a>` : `<span class="mut">Lien de l'article non fourni.</span>`}</div>
+      ${n.marches.length ? `<div class="spk" data-s="${esc(n.marches[0])}" data-ms="${n.ms || ""}">${esc(n.marches[0])} : chargement du graphique 24 h…</div>` : ""}</article>`).join("")
       : `<div class="note">Aucune news récente dans cette catégorie.</div>`;
+    const src = (news.sources || []).filter(s => /^https:\/\//.test(s?.url || ""));
+    $("nw-src").hidden = $("nw-src-t").hidden = !src.length;
+    $("nw-src").innerHTML = src.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a>`).join("");
+    remplirSparks();
   }
   const ag = agendaJour;
   $("nw-agenda").innerHTML = !ag ? `<li class="mut">Agenda du jour pas encore connu (onglet Trading).</li>` : ag.evenements.length
@@ -1199,14 +1254,17 @@ async function chercherNews(force) {
   if (!lim?.webSearch) { nwEtat = "indispo"; rNews(); return; }
   nwEnCours = true; nwEtat = "cherche"; $("nw-maj").disabled = true; if (!news) rNews(); else $("nw-etat").textContent = "Actualisation des news…";
   try {
-    const v = await sample.json(`Nous sommes le ${t.longue} (date exacte : ${t.date}), il est ${t.hm} à Paris.
+    const v = await sample(`Nous sommes le ${t.longue} (date exacte : ${t.date}), il est ${t.hm} à Paris.
 Cherche sur le web les actualités des dernières 24 heures qui peuvent faire bouger ces marchés : bitcoin, ethereum, solana, or, argent, Nasdaq 100, S&P 500, dollar, euro, pétrole, ainsi que les banques centrales (Fed, BCE) et les grandes statistiques économiques.
 Règles : ne garde une news que si sa date et son heure de publication sont lisibles sur la source et qu'elle a moins de 24 heures (attention aux articles de l'année précédente) ; pas de rumeur sans source sérieuse ; pas de doublon ; les plus importantes pour un trader d'abord ; 8 à 12 news.
 Pour chacune : un titre court en français ; un résumé de 2 phrases simples pour un débutant ; "impact" = ce que ça peut changer pour quelqu'un qui trade ces marchés aujourd'hui, en 1 phrase ; "sens" = effet probable sur le marché principal touché (hausse, baisse, neutre ou incertain) ; "marches" parmi BTC, ETH, SOL, XAUUSD, XAGUSD, NAS100, SPX500, EURUSD, USOIL ; "categorie" parmi crypto, metaux, bourse, forex, macro ; "publie_le" = date et heure de publication en ISO 8601 avec fuseau (ou seulement la date AAAA-MM-JJ si l'heure est introuvable) ; "source" = nom du site ; "url" = lien https de l'article.
-Réponds uniquement en JSON : {"news": [{"titre": "...", "resume": "...", "impact": "...", "sens": "hausse", "marches": ["BTC"], "categorie": "crypto", "publie_le": "${t.date}T08:30:00+01:00", "source": "...", "url": "https://..."}]}`, {webSearch: true, modelTier: "default"});
-    const items = validerNews(v, t);
+Réponds uniquement en JSON, sans texte autour : {"news": [{"titre": "...", "resume": "...", "impact": "...", "sens": "hausse", "marches": ["BTC"], "categorie": "crypto", "publie_le": "${t.date}T08:30:00+01:00", "source": "...", "url": "https://..."}]}`, {webSearch: true, modelTier: "default"});
+    const txt = String(v?.text || ""), i0 = txt.indexOf("{"), i1 = txt.lastIndexOf("}");
+    let obj = null; try { obj = JSON.parse(txt.slice(i0, i1 + 1)); } catch {}
+    const items = validerNews(obj, t);
+    const sources = (v?.sources || []).filter(s => /^https:\/\//.test(s?.url || "")).map(s => ({url: String(s.url), title: String(s.title || "").slice(0, 140)})).slice(0, 20);
     if (!items.length) throw new Error("aucune news datée de moins de 24 h");
-    news = {t: Date.now(), date: t.date, items}; try { localStorage.setItem("skx-news", JSON.stringify(news)); } catch {}
+    news = {t: Date.now(), date: t.date, items, sources}; try { localStorage.setItem("skx-news", JSON.stringify(news)); } catch {}
     nwEtat = "ok";
   } catch (e) { nwEtat = e?.code === "not_granted" ? "indispo" : "erreur"; if (news) $("nw-etat").textContent = "Actualisation impossible pour l'instant : news précédentes affichées."; }
   finally { nwEnCours = false; $("nw-maj").disabled = false; if (nwEtat !== "erreur" || !news) rNews(); }
