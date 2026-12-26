@@ -11,7 +11,8 @@ Usage :
   python -I scripts/telegram.py chat-id          # apres avoir envoye un message au bot
   python -I scripts/telegram.py brief [--date AAAA-MM-JJ] [--apercu]   # --apercu : affiche sans envoyer
   python -I scripts/telegram.py dashboard [--mobile]  # envoie dashboard/index.html (ou l'app mobile) en piece jointe
-  python -I scripts/telegram.py envoyer --texte "..." | --fichier CHEMIN
+  python -I scripts/telegram.py envoyer --texte "..." | --fichier CHEMIN [--apercu]
+      (texte mis en forme en HTML ; un fichier de journal/semaine/ est envoye en resume court)
 """
 import argparse
 import html
@@ -62,7 +63,7 @@ def conf():
     return {}
 
 
-def api(methode, params=None):
+def api(methode, params=None, tolerant=False):
     url = f"https://api.telegram.org/bot{token()}/{methode}"
     data = urllib.parse.urlencode(params).encode() if params else None
     try:
@@ -76,6 +77,8 @@ def api(methode, params=None):
     except urllib.error.URLError as e:
         die(f"Telegram injoignable : {e.reason}")
     if not rep.get("ok"):
+        if tolerant:
+            return None
         die(f"Telegram a refuse : {rep.get('description', 'raison inconnue')}")
     return rep["result"]
 
@@ -117,14 +120,35 @@ def morceaux(texte):
     return res
 
 
+def md_html(texte):
+    """Markdown simple (titres, **gras**, puces) -> HTML Telegram propre."""
+    lignes = []
+    for l in texte.strip().splitlines():
+        l = l.rstrip()
+        if not l.strip():
+            if lignes and lignes[-1] != "":
+                lignes.append("")
+            continue
+        m = re.match(r"^#{1,6}\s+(.*)", l)
+        t = html.escape(re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r"\1", m.group(1) if m else l), quote=False)
+        t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t).replace("**", "").replace("`", "")
+        t = re.sub(r"^(\s*)[-*] ", lambda x: ("   " if x.group(1) else "") + "• ", t)
+        lignes.append(f"<b>{re.sub(r'</?b>', '', t)}</b>" if m else t)
+    return "\n".join(lignes).strip()
+
+
 def envoyer(texte):
+    """Message ecrit par un agent : mis en forme en HTML, repli en texte brut si Telegram le refuse."""
     cid = conf().get("chat_id")
     if not cid:
         die("chat_id absent : envoie un message a ton bot puis lance 'telegram.py chat-id'")
-    parts = morceaux(texte)
-    for p in parts:
-        api("sendMessage", {"chat_id": cid, "text": p, "disable_web_page_preview": "true"})
-    return len(parts)
+    n = 0
+    for p in assembler([b for b in md_html(texte).split("\n\n") if b.strip()]):
+        if api("sendMessage", {"chat_id": cid, "text": p, "parse_mode": "HTML", "disable_web_page_preview": "true"}, tolerant=True) is None:
+            brut = html.unescape(re.sub(r"<[^>]+>", "", p))
+            api("sendMessage", {"chat_id": cid, "text": brut, "disable_web_page_preview": "true"})
+        n += 1
+    return n
 
 
 def section(txt, titre):
@@ -184,12 +208,19 @@ def lire_idees(sec):
     return idees, notes
 
 
+def court(t, n=110):
+    """Coupe une phrase trop longue a la fin d'un mot."""
+    t = t.strip()
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
 def bloc_idee(i):
+    """Une idee en 3 lignes : nom, prix d'entree, stop loss / take profit. Le detail reste replie."""
     pret = i["verdict"].lower().startswith("conditions r")
     e, s, c = (propre(x) for x in i["niveaux"])
     lignes = [f"{'🟢' if pret else '🟡'} <b>{propre(i['nom'])}</b> · {propre(i['verdict'])}",
-              f"Prix d'entrée <b>{e}</b>", f"Stop loss <b>{s}</b> → perte {propre(i['perte'])}",
-              f"Take profit <b>{c}</b> → gain {propre(i['gain'])}", f"Quantité : {propre(i['quantite'])}"]
+              f"Entrée <b>{e}</b>",
+              f"Stop loss {s} (−{propre(i['perte'])}) · Take profit {c} (+{propre(i['gain'])})"]
     ordre = next((d for d in i["details"] if d.startswith("L'ordre")), "")
     attention = [d for d in i["details"] if d.startswith("Attention")]
     # Les conditions d'annulation et mises en garde restent visibles, jamais repliees.
@@ -200,16 +231,16 @@ def bloc_idee(i):
         elif ph:
             etapes.append(ph)
     lignes += [f"⚠️ {propre(a)}" for a in attention]
-    replie = [propre(d).replace(" | ", "\n") for d in i["details"] if d.startswith("Mon analyse")]
+    replie = [f"Quantité : {propre(i['quantite'])}"]
+    replie += [propre(d).replace(" | ", "\n") for d in i["details"] if d.startswith("Mon analyse")]
     if etapes:
         replie.append("L'ordre pas à pas : " + propre(" ".join(etapes)))
-    if replie:
-        lignes.append("<blockquote expandable>" + "\n\n".join(replie) + "</blockquote>")
+    lignes.append("<blockquote expandable>" + "\n\n".join(replie) + "</blockquote>")
     return "\n".join(lignes)
 
 
 def resume_brief(txt):
-    """Blocs HTML du message Telegram : l'essentiel visible, le detail de chaque idee replie."""
+    """Message Telegram court : la phrase du jour, les idees en 3 lignes, 4 dates, le compte en une ligne."""
     m = re.match(r"# Brief Strikapital X du (\S+) \((\w+), ([\d:]+)", txt)
     titre = f"{majuscule(m.group(2))} {m.group(1)[8:]}/{m.group(1)[5:7]} · {m.group(3)}" if m else ""
     blocs = ["📊 <b>Strikapital X</b>" + (f" · {titre}" if titre else "")]
@@ -223,56 +254,71 @@ def resume_brief(txt):
     s5 = section(txt, "## 5. Compte MoonX reel")
 
     garde = puce(s5, "Garde-fou")[0]
-    if re.search(r"pause obligatoire", s5, re.I) and not re.search(r"pas de pause", garde, re.I):
+    pause = bool(re.search(r"pause obligatoire", s5, re.I) and not re.search(r"pas de pause", garde, re.I))
+    if pause:
         blocs.append(f"🛑 <b>PAUSE</b>\n{propre(garde)}")
 
     idees, notes = lire_idees(s3)
     if idees is None:  # modele non suivi : on envoie tout plutot que d'omettre une information
         blocs.append("💡 <b>Décisions du jour</b>")
         blocs += [propre(l) for l in s3.splitlines() if l.strip()]
-    else:
-        blocs.append("💡 <b>Idées pour tes 100 €</b>\n<i>C'est toi qui décides et qui exécutes.</i>"
-                     + ("" if idees else "\nAucune idée chiffrée aujourd'hui."))
+    elif idees:
+        blocs.append("💡 <b>Idées</b> · <i>tu décides, tu exécutes</i>")
         blocs += [bloc_idee(i) for i in idees]
         if notes:
-            blocs.append("\n".join(f"ℹ️ {propre(n)}" for n in notes))
-    copie = puce(s3, "Copy trading")[0]
-    if copie:
-        blocs.append("🤝 <b>Copy trading</b>\n" + majuscule(propre(copie)))
-
-    lignes = ["🧪 <b>Journal fictif</b>"]
-    eq = puce(s4, "Equity fictive")[0]
-    if eq:
-        lignes.append("Equity : " + propre(eq).replace(" | ", " · "))
-    if idees is not None:
-        nouveaux = puce(s3, "Nouveaux trades fictifs")[0]
-        if nouveaux:
-            lignes.append("Nouveaux trades : " + propre(nouveaux))
-        geres = puce(s3, "Positions fictives gerees")[0]
-        if geres:
-            lignes.append("Gestion : " + propre(geres))
-    fermes = puce(s4, "Fermetures du jour")[0]
-    if fermes and not re.match(r"aucune", fermes, re.I):
-        lignes.append("Fermetures : " + propre(fermes))
-    for l in re.findall(r"^\|(.+)\|\s*$", s4, re.M):
-        c = [propre(x) for x in l.split("|")]
-        if len(c) == 6 and c[0].lower() != "symbole" and c[0].strip("-") and not c[0].startswith("("):
-            lignes.append(f"• {c[0]} {c[1]} : entrée {c[2]}, stop loss {c[3]}, take profit {c[4]}, gain/perte en cours {c[5]}")
-    blocs.append("\n".join(lignes))
+            blocs.append("ℹ️ <b>À lire avant un ordre</b>\n<blockquote expandable>"
+                         + "\n\n".join(propre(n) for n in notes) + "</blockquote>")
+    else:
+        blocs.append("💡 Aucune idée aujourd'hui.")
 
     _, agenda = puce(s1, "Agenda a risque")
-    agenda = [re.sub(r"^\s*- ", "", l) for l in agenda]
-    agenda = [re.sub(r"\s*Sources? :.*$", "", a).strip() for a in agenda]
-    if any(agenda):
-        blocs.append("📅 <b>Agenda à risque</b>\n" + "\n".join(f"• {propre(a)}" for a in agenda if a))
+    agenda = [re.sub(r"\s*Sources? :.*$", "", re.sub(r"^\s*- ", "", l)).strip() for l in agenda]
+    agenda = [a for a in agenda if a and not a.lower().startswith("plus loin")]
+    if agenda:
+        blocs.append("📅 <b>À venir</b>\n" + "\n".join(f"• {propre(court(a))}" for a in agenda[:4]))
 
-    lignes = ["💼 <b>Compte réel</b>"]
-    for nom, debut in (("Solde", "Solde unifie"), ("Garde-fou", "Garde-fou")):
-        v = puce(s5, debut)[0]
-        if v:
-            lignes.append(f"{nom} : " + propre(v).replace(" | ", " · "))
-    blocs.append("\n".join(lignes))
-    blocs.append("<i>Aucun ordre réel passé par l'agent. Analyse, pas un conseil en investissement.</i>")
+    solde = re.sub(r",? ?entièrement libre|,? ?tout libre", "", puce(s5, "Solde unifie")[0]).split("·")[0].split("|")[0]
+    eq = re.split(r"\s*\(|\s*\|", puce(s4, "Equity fictive")[0])[0]
+    ligne = "💼 " + (propre(solde.strip().rstrip(".")) or "solde : donnée indisponible")
+    ligne += " · " + ("pause en cours" if pause else "pas de pause")
+    if eq:
+        ligne += f"\n🧪 Fictif : {propre(eq)}"
+    blocs.append(ligne)
+    blocs.append("<i>Aucun ordre passé par l'agent. Analyse, pas un conseil.</i>")
+    return blocs
+
+
+def resume_semaine(txt):
+    """Plan de la semaine en version courte : position, dates cles, heures a eviter, marches a surveiller."""
+    m = re.search(r"du (\d{4})-(\d\d)-(\d\d) \((\w+), ([\d:]+)", txt.splitlines()[0])
+    blocs = ["🗓 <b>Plan de la semaine</b>" + (f" · {majuscule(m.group(4))} {m.group(3)}/{m.group(2)}" if m else "")]
+    pos = section(txt, "## Ta position réelle")
+    l = [re.sub(r"^- ", "", x) for x in pos.splitlines() if x.startswith("- ")]
+    garde = next((x for x in l if x.startswith("Garde-fou")), "")
+    feu = re.search(r"feu (vert|orange|rouge)", garde)
+    pos_txt = "aucune position" if l and l[0].lower().startswith("aucune position") else court(l[0], 90) if l else "donnée indisponible"
+    solde = next((re.sub(r"^Solde[^:]*:\s*", "", x) for x in l if x.startswith("Solde")), "")
+    blocs.append("💼 " + propre(pos_txt.rstrip(".")) + (f" · {propre(solde.rstrip('.'))}" if solde else "")
+                 + (f" · feu {feu.group(1)}" if feu else ""))
+    ag = [re.sub(r"^- ", "", x) for x in section(txt, "## Agenda à risque").splitlines() if x.startswith("- ")]
+    cles = [x for x in ag if x.startswith("**")] or ag[:3]
+    if cles:
+        blocs.append("📅 <b>Dates clés</b>\n" + "\n".join(
+            "• " + propre(court(re.sub(r"\s*\(.*?\)\s*$", "", re.search(r"\*\*(.+?)\*\*", x).group(1) if "**" in x else x).rstrip("."), 90))
+            for x in cles[:4]))
+    hs = [re.sub(r"^- ", "", x) for x in section(txt, "## Heures sans nouveau trade").splitlines() if x.startswith("- ")]
+    if hs:
+        blocs.append("⛔ <b>Pas de nouveau trade</b>\n" + "\n".join("• " + propre(court(re.sub(r"\s*\([^)]*\)", "", x).rstrip("."), 100)) for x in hs[:3]))
+    vus = []
+    for x in section(txt, "## Niveaux à surveiller").splitlines():
+        n = re.match(r"^- \*\*(.+?) \(([^)]*)\) ?:\*\*\s*(achat|vente)[^.]*\.\s*Verdict : ([^.(]+)", x)
+        if not n or "pas de setup" in n.group(4):
+            continue
+        e = re.search(r"Prix d'entrée ([\d  ,.]+)", x); sl = re.search(r"stop loss ([\d  ,.]+)", x); tp = re.search(r"take profit ([\d  ,.]+)", x)
+        niv = f"entrée {e.group(1).strip(' ,.')} · stop loss {sl.group(1).strip(' ,.')} · take profit {tp.group(1).strip(' ,.')}" if e and sl and tp else ""
+        vus.append(f"{'🟢' if 'valide' in n.group(4) else '🟡'} <b>{propre(n.group(1))}</b> · {n.group(3)}" + (f"\n{propre(niv)}" if niv else ""))
+    blocs.append("🎯 <b>À surveiller</b>\n" + ("\n".join(vus) if vus else "Rien cette semaine pour l'instant."))
+    blocs.append("<i>Plan complet dans l'app. Aucun ordre passé par l'agent.</i>")
     return blocs
 
 
@@ -380,12 +426,22 @@ def cmd_fichier(a):
 
 
 def cmd_envoyer(a):
+    if a.fichier and Path(a.fichier).resolve().parent.name == "semaine":
+        messages = assembler(resume_semaine(Path(a.fichier).read_text(encoding="utf-8")))
+        if a.apercu:
+            print("\n\n===== message suivant =====\n\n".join(messages))
+            return
+        out({"ok": True, "messages": envoyer_html(messages), "format": "resume court du plan"})
+        return
     if a.fichier:
         texte = Path(a.fichier).read_text(encoding="utf-8")
     elif a.texte:
         texte = a.texte
     else:
         die("--texte ou --fichier requis")
+    if a.apercu:
+        print(md_html(texte))
+        return
     out({"ok": True, "messages": envoyer(texte)})
 
 
@@ -397,7 +453,7 @@ def main():
     s = sub.add_parser("brief"); s.add_argument("--date"); s.add_argument("--apercu", action="store_true"); s.set_defaults(f=cmd_brief)
     s = sub.add_parser("dashboard"); s.add_argument("--mobile", action="store_true"); s.set_defaults(f=cmd_dashboard)
     s = sub.add_parser("fichier"); s.add_argument("chemin"); s.add_argument("--legende"); s.set_defaults(f=cmd_fichier)
-    s = sub.add_parser("envoyer"); s.add_argument("--texte"); s.add_argument("--fichier"); s.set_defaults(f=cmd_envoyer)
+    s = sub.add_parser("envoyer"); s.add_argument("--texte"); s.add_argument("--fichier"); s.add_argument("--apercu", action="store_true"); s.set_defaults(f=cmd_envoyer)
     a = p.parse_args()
     a.f(a)
 
