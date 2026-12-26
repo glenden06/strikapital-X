@@ -440,6 +440,7 @@ def cmd_ouvrir(a):
         refus = daytrade.controle_ouverture(sym, a.sens, e, s, trades)
         if refus:
             die("Day trading refuse : " + " ; ".join(refus))
+        session = daytrade.session_en_cours(daytrade.regles(), sym, now_local())
     eq = equity(cfg, trades)
     risque = round(eq * cfg["risque_par_trade_pct"] / 100.0, 2)
     distance_pct = abs(e - s) / e
@@ -457,6 +458,8 @@ def cmd_ouvrir(a):
         "statut": "ouvert", "ouvert_le": iso(now_utc()), "verifie_le": iso(now_utc()),
         "modifications": [],
     }
+    if type_trade == "intraday":
+        t["session"] = session  # Europe ou US : l'audit compare les deux
     trades.append(t)
     trades_save(trades)
     out({"ok": True, "trade": t})

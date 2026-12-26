@@ -24,6 +24,15 @@ Le journal du jour est `journal/intraday/<date>.md`. Il commence par la ligne
 `# Day trading Strikapital X du <date> (<jour>, <heure_paris> Paris)` puis chaque passage y ajoute une section
 `## <heure_paris> <mode>`.
 
+## Sessions (heure de Paris, config/daytrade.json)
+
+- **Europe** (Paris et Londres ouvrent ensemble) : 9 h 15 - 12 h ; CAC 40 (FRA40), FTSE 100 (UK100), or, crypto.
+- **US** : 15 h 45 - 19 h (or : 18 h) ; NAS100, SPX500, or, crypto. Le script avance le debut a 14 h 45 les semaines de mars
+  et d'automne ou les Etats-Unis et l'Europe n'ont pas le meme decalage : suis toujours `horloge`.
+- Limites du jour communes aux deux sessions. Une seule position parmi les quatre indices.
+- `fictif_seulement` (FRA40, UK100) : trades fictifs permis, JAMAIS d'idee pour le capital reel (`journal.py taille` les refuse).
+- Dans le journal et sur Telegram, nomme la session (Europe ou US) de chaque scan (`sessions_en_cours` dans `horloge`).
+
 ## Mode preparation (vers 8 h 45)
 
 1. Les verdicts de ce mode servent au plan du jour ; ils seront refaits a chaque scan. Lance EN MEME TEMPS l'agent `veilleur-news` (mode daytrade : agenda du jour enregistre avec `daytrade.py agenda`,
@@ -36,7 +45,7 @@ Le journal du jour est `journal/intraday/<date>.md`. Il commence par la ligne
    - les niveaux du plan du script pour les marches "setup valide" ou "a surveiller" ;
    - l'agenda et les fenetres sans entree (30 min avant / apres chaque evenement majeur) ;
    - les sessions du jour (heure de Paris) depuis `horloge`.
-4. Aucune entree fictive dans ce mode : les sessions ouvrent a 9 h.
+4. Aucune entree fictive dans ce mode : la premiere session (Europe) ouvre a 9 h 15.
 5. `python -I scripts/journal.py dates journal/intraday/<date>.md` doit renvoyer `"ok": true` (corrige sinon).
 6. Telegram : ecris un resume TRES court (6 lignes max, pas de detail d'indicateur) dans `journal/intraday/tmp_telegram.txt` :
    un titre `# Day trading <jour> <JJ/MM>`, une ligne par marche a jouer (`- BTC : vente (short)`, au plus 3), une ligne

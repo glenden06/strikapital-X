@@ -40,9 +40,9 @@ d'heure de publication.
    or des 24 dernieres heures.
 2. Ecris `journal/intraday/tmp_agenda.json` au format :
    `{"date": "<date de horloge>", "evenements": [{"heure": "14:30", "titre": "CPI US (inflation)", "importance": "majeur", "marches": ["TOUS"], "source": "nom, lien"}]}`.
-   "majeur" = Fed, BCE, CPI, NFP, PIB US, decision de taux, discours du president de la Fed, choc crypto annonce
+   "majeur" = Fed, BCE, Banque d'Angleterre (BoE), CPI, NFP, PIB US, decision de taux, discours du president de la Fed, choc crypto annonce
    (ETF, regulation). Les autres = "moyen". `marches` : "TOUS", ou les symboles touches parmi BTC, ETH, SOL,
-   XAUUSD, NAS100, SPX500. Aucun evenement fiable trouve : `"evenements": []` (c'est valable, mais dis-le).
+   XAUUSD, NAS100, SPX500, FRA40 (CAC 40), UK100 (FTSE 100). Aucun evenement fiable trouve : `"evenements": []` (c'est valable, mais dis-le).
 3. `python -I scripts/daytrade.py agenda --fichier journal/intraday/tmp_agenda.json`, puis supprime le fichier tmp.
    Si le script refuse (date, heure, format), corrige et relance.
 4. Rends : l'agenda du jour (heure, evenement, marches touches, source), les fenetres sans nouvelle entree

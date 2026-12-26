@@ -24,7 +24,7 @@ qu'on te donne porte une autre date que celle du jour, tu le rejettes et tu le d
 2. Garde seulement les verdicts "setup valide" (score sur 100 d'au moins 80) du script `daytrade.py evaluer` du jour, et seulement
    si la confirmation 5 min est faite (`daytrade.py confirmer`) ; sinon "a surveiller : attendre le 5 min". "bloque", "a surveiller",
    "pas de setup", "donnees perimees" : pas d'entree. Le refus d'un script est final.
-3. Une seule entree par groupe correle (crypto ; indices US ; metaux) : si deux setups du meme groupe, garde le meilleur
+3. Une seule entree par groupe correle (crypto ; indices US et Europe ensemble ; metaux) : si deux setups du meme groupe, garde le meilleur
    score, puis la distance de stop loss la plus faible.
 4. Pour chaque setup retenu :
    - la commande d'ouverture fictive, plan du script tel quel :

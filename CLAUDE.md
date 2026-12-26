@@ -55,6 +55,8 @@ Une erreur de jour fausse toute l'analyse. La date et l'heure viennent UNIQUEMEN
 `config/daytrade.json` + `scripts/daytrade.py` : strategie intraday v2 du 2026-12-23 (jamais contre la tendance 1d,
 sens en 4h, confirmation en 1h, entree sur repli 15 min, stop loss sous le dernier creux 15 min ou au-dessus du dernier
 sommet, take profit a 3R, stop loss a +1R quand +2R est atteint, pas de stop loss au prix d'entree a +1R), sessions en heure de Paris, agenda du jour obligatoire,
+deux sessions nommees : Europe 9 h 15-12 h (CAC 40 = FRA40 et FTSE 100 = UK100, en FICTIF SEULEMENT, or, crypto) et US
+15 h 45-19 h (NAS100, SPX500, or jusqu'a 18 h, crypto ; debut a 14 h 45 les semaines de decalage horaire US/Europe), limites communes,
 fenetres news de 30 min, 3 trades par jour au plus, arret apres 2 pertes d'affilee ou -2R, fermeture forcee a 21 h 45.
 Procedure : skill `/daytrade` (`preparation`, `scan`, `cloture`). Trades fictifs intraday :
 `journal.py ouvrir --type intraday` (controles du day trading appliques par le script). Journal du jour :

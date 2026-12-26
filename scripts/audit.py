@@ -3,7 +3,7 @@
 Audit hebdomadaire Strikapital X (MoonX Master Strategy V2, section 14). Lecture seule, aucun ordre.
 
 Statistiques de la semaine (lundi-dimanche, heure de Paris) sur le journal fictif et le compte reel :
-par strategie (swing / intraday), par marche, par sens, par motif de sortie, en R et en USDT, frais compris.
+par strategie (swing / intraday), par marche, par session (Europe / US), par sens, par motif de sortie, en R et en USDT, frais compris.
 
 Usage :
   python -I scripts/audit.py semaine                     # semaine en cours
@@ -56,6 +56,7 @@ def cmd_semaine(a):
     fermes = [t for t in trades if t["statut"] == "ferme" and dans(t.get("ferme_le"))]
     groupes = {}
     for nom, f in (("strategie", lambda t: t.get("type", "swing")), ("marche", lambda t: t["symbole"]),
+                   ("session", lambda t: t.get("session") or ("sans session" if t.get("type") == "intraday" else "swing")),
                    ("sens", lambda t: t["sens"]), ("motif_sortie", lambda t: t.get("motif_sortie", "?"))):
         d = defaultdict(list)
         for t in fermes:

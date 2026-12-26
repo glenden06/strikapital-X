@@ -55,6 +55,42 @@ def famille(cfg, sym):
     return cfg["famille"].get(sym.upper())
 
 
+def _dimanche(an, mois, n):
+    """n-ieme dimanche du mois (n = -1 : le dernier)."""
+    if n > 0:
+        d = date(an, mois, 1)
+        return d + timedelta(days=(6 - d.weekday()) % 7 + 7 * (n - 1))
+    d = date(an, mois, 31)  # mars et octobre ont 31 jours
+    return d - timedelta(days=(d.weekday() + 1) % 7)
+
+
+def us_en_avance(d):
+    """Vrai si la bourse US ouvre a 14:30 (et non 15:30) heure de Paris : les Etats-Unis passent a l'heure d'ete avant
+    l'Europe (mars) et en sortent apres elle (automne). Meme calcul que usEnAvance() dans l'app."""
+    ete_us = _dimanche(d.year, 3, 2) <= d < _dimanche(d.year, 11, 1)
+    ete_eu = _dimanche(d.year, 3, -1) <= d < _dimanche(d.year, 10, -1)
+    return ete_us and not ete_eu
+
+
+def plages_du_jour(cfg, fam, d):
+    """[(debut, fin, nom de session)] ; le debut de la session US avance d'une heure les semaines de decalage."""
+    res = []
+    for a, b, nom in cfg["sessions"][fam]["plages"]:
+        if nom == "US" and us_en_avance(d):
+            m = hm(a) - 60
+            a = f"{m // 60:02d}:{m % 60:02d}"
+        res.append((a, b, nom))
+    return res
+
+
+def session_en_cours(cfg, sym, dt):
+    """"Europe", "US" ou None si aucune session n'est ouverte pour ce marche."""
+    if not etat_session(cfg, sym, dt)[0]:
+        return None
+    m = minutes_du_jour(dt)
+    return next(nom for a, b, nom in plages_du_jour(cfg, famille(cfg, sym), dt.date()) if hm(a) <= m < hm(b))
+
+
 def etat_session(cfg, sym, dt):
     """(ouverte, texte) pour un symbole a l'instant dt (heure locale de Paris)."""
     fam = famille(cfg, sym)
@@ -68,11 +104,12 @@ def etat_session(cfg, sym, dt):
     m = minutes_du_jour(dt)
     if m >= hm(cfg["fin_nouvelles_entrees"]):
         return False, f"apres {cfg['fin_nouvelles_entrees']} : plus de nouvelle entree aujourd'hui"
-    for a, b in s["plages"]:
+    plages = plages_du_jour(cfg, fam, dt.date())
+    for a, b, nom in plages:
         if hm(a) <= m < hm(b):
-            return True, f"session ouverte ({a}-{b})"
-    prochaine = [a for a, _ in s["plages"] if hm(a) > m]
-    return False, "hors session" + (f", prochaine a {prochaine[0]}" if prochaine else "")
+            return True, f"session ouverte ({nom} {a}-{b})"
+    prochaine = [(a, nom) for a, _, nom in plages if hm(a) > m]
+    return False, "hors session" + (f", prochaine : {prochaine[0][1]} a {prochaine[0][0]}" if prochaine else "")
 
 
 def fichier_agenda(d):
@@ -388,7 +425,8 @@ def evaluer(sym, d1d, d4, d1, d15, bougies15, cfg, dt):
         verdict = "bloque"
     return {**base, "sens": sens, "tendance_1d": tendance_1d, "verdict": verdict, "conditions": c, "obligatoires_ok": oblig,
             "bonus": bonus, "score": sc, "volatilite_anormale": vol_anormale,
-            "conditions_manquantes": manquantes, "plan": plan, "session": txt_sess, "filtres": filtres,
+            "conditions_manquantes": manquantes, "plan": plan, "session": txt_sess,
+            "session_nom": session_en_cours(cfg, sym, dt), "fictif_seulement": sym in cfg.get("fictif_seulement", []), "filtres": filtres,
             "atr_1h_pct": atr1_pct, "age_bougies_min": ages}
 
 
@@ -404,7 +442,9 @@ def cmd_horloge(_):
            "date_longue": f"{J.JOURS[dt.weekday()]} {d.day} {J.MOIS[d.month - 1]} {d.year}",
            "heure_paris": dt.strftime("%H:%M"), "utc": J.iso(J.now_utc()),
            "hier": (d - timedelta(days=1)).isoformat(), "demain": (d + timedelta(days=1)).isoformat(),
-           "sessions": sess, "fin_nouvelles_entrees": cfg["fin_nouvelles_entrees"],
+           "sessions": sess,
+           "sessions_en_cours": sorted({x for x in (session_en_cours(cfg, s, dt) for s in cfg["symboles"]) if x}),
+           "fictif_seulement": cfg.get("fictif_seulement", []), "fin_nouvelles_entrees": cfg["fin_nouvelles_entrees"],
            "cloture_forcee": cfg["cloture_forcee"], "cloture_due": minutes_du_jour(dt) >= fin,
            "agenda_du_jour": bool(agenda),
            "regle": "Date ton travail avec 'date', 'jour' et 'date_longue' ci-dessus, jamais de memoire. "

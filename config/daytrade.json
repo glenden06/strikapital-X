@@ -8,7 +8,9 @@
     "SOL",
     "XAUUSD",
     "NAS100",
-    "SPX500"
+    "SPX500",
+    "FRA40",
+    "UK100"
   ],
   "sessions": {
     "crypto": {
@@ -23,12 +25,14 @@
       ],
       "plages": [
         [
-          "09:00",
-          "12:00"
+          "09:15",
+          "12:00",
+          "Europe"
         ],
         [
-          "14:30",
-          "19:00"
+          "15:45",
+          "19:00",
+          "US"
         ]
       ]
     },
@@ -42,12 +46,14 @@
       ],
       "plages": [
         [
-          "09:00",
-          "12:00"
+          "09:15",
+          "12:00",
+          "Europe"
         ],
         [
-          "14:30",
-          "18:00"
+          "15:45",
+          "18:00",
+          "US"
         ]
       ]
     },
@@ -62,7 +68,24 @@
       "plages": [
         [
           "15:45",
-          "19:00"
+          "19:00",
+          "US"
+        ]
+      ]
+    },
+    "indices_europe": {
+      "jours": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "plages": [
+        [
+          "09:15",
+          "12:00",
+          "Europe"
         ]
       ]
     }
@@ -74,7 +97,9 @@
     "XAUUSD": "metaux",
     "XAGUSD": "metaux",
     "NAS100": "indices",
-    "SPX500": "indices"
+    "SPX500": "indices",
+    "FRA40": "indices_europe",
+    "UK100": "indices_europe"
   },
   "fin_nouvelles_entrees": "19:00",
   "cloture_forcee": "21:45",
@@ -94,6 +119,10 @@
       1.5
     ],
     "indices": [
+      0.1,
+      1.5
+    ],
+    "indices_europe": [
       0.1,
       1.5
     ]
@@ -177,5 +206,10 @@
     "À 21 h 45 (heure de Paris) : tout ce qui est encore ouvert est fermé au prix du marché.",
     "Journée arrêtée après 3 trades, 2 pertes d'affilée ou -2R cumulés ; suspension après 3 pertes réelles d'affilée (Master V2)."
   ],
-  "version": "2026-12-25"
+  "version": "2026-12-26",
+  "note_sessions": "Deux sessions nommées : Europe (Paris et Londres ouvrent ensemble à 9 h, heure de Paris) et US. Les limites du jour sont communes aux deux.",
+  "fictif_seulement": [
+    "FRA40",
+    "UK100"
+  ]
 }

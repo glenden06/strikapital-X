@@ -98,6 +98,20 @@
       "nom": "Petrole WTI",
       "marche": "forex",
       "actif": true
+    },
+    {
+      "symbole": "FRA40",
+      "nom": "CAC 40",
+      "marche": "forex",
+      "actif": false,
+      "usage": "day trading fictif seulement (session Europe), pas de swing ni de capital reel"
+    },
+    {
+      "symbole": "UK100",
+      "nom": "FTSE 100",
+      "marche": "forex",
+      "actif": false,
+      "usage": "day trading fictif seulement (session Europe), pas de swing ni de capital reel"
     }
   ],
   "timeframes_analyse": [
