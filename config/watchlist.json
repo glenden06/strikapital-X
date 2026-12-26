@@ -112,6 +112,111 @@
       "marche": "forex",
       "actif": false,
       "usage": "day trading fictif seulement (session Europe), pas de swing ni de capital reel"
+    },
+    {
+      "symbole": "BNB",
+      "nom": "BNB",
+      "marche": "crypto",
+      "actif": false,
+      "usage": "day trading fictif seulement, pas de capital reel"
+    },
+    {
+      "symbole": "DOGE",
+      "nom": "Dogecoin",
+      "marche": "crypto",
+      "actif": false,
+      "usage": "day trading fictif seulement, pas de capital reel"
+    },
+    {
+      "symbole": "ADA",
+      "nom": "Cardano",
+      "marche": "crypto",
+      "actif": false,
+      "usage": "day trading fictif seulement, pas de capital reel"
+    },
+    {
+      "symbole": "AVAX",
+      "nom": "Avalanche",
+      "marche": "crypto",
+      "actif": false,
+      "usage": "day trading fictif seulement, pas de capital reel"
+    },
+    {
+      "symbole": "LINK",
+      "nom": "Chainlink",
+      "marche": "crypto",
+      "actif": false,
+      "usage": "day trading fictif seulement, pas de capital reel"
+    },
+    {
+      "symbole": "LTC",
+      "nom": "Litecoin",
+      "marche": "crypto",
+      "actif": false,
+      "usage": "day trading fictif seulement, pas de capital reel"
+    },
+    {
+      "symbole": "SUI",
+      "nom": "Sui",
+      "marche": "crypto",
+      "actif": false,
+      "usage": "day trading fictif seulement, pas de capital reel"
+    },
+    {
+      "symbole": "DOT",
+      "nom": "Polkadot",
+      "marche": "crypto",
+      "actif": false,
+      "usage": "day trading fictif seulement, pas de capital reel"
+    },
+    {
+      "symbole": "GBPUSD",
+      "nom": "Livre / Dollar",
+      "marche": "forex",
+      "actif": false,
+      "usage": "day trading fictif seulement, pas de capital reel"
+    },
+    {
+      "symbole": "USDJPY",
+      "nom": "Dollar / Yen",
+      "marche": "forex",
+      "actif": false,
+      "usage": "day trading fictif seulement, pas de capital reel"
+    },
+    {
+      "symbole": "AUDUSD",
+      "nom": "Dollar australien / Dollar",
+      "marche": "forex",
+      "actif": false,
+      "usage": "day trading fictif seulement, pas de capital reel"
+    },
+    {
+      "symbole": "USDCAD",
+      "nom": "Dollar / Dollar canadien",
+      "marche": "forex",
+      "actif": false,
+      "usage": "day trading fictif seulement, pas de capital reel"
+    },
+    {
+      "symbole": "USDCHF",
+      "nom": "Dollar / Franc suisse",
+      "marche": "forex",
+      "actif": false,
+      "usage": "day trading fictif seulement, pas de capital reel"
+    },
+    {
+      "symbole": "EURGBP",
+      "nom": "Euro / Livre",
+      "marche": "forex",
+      "actif": false,
+      "usage": "day trading fictif seulement, pas de capital reel"
+    },
+    {
+      "symbole": "GBPJPY",
+      "nom": "Livre / Yen",
+      "marche": "forex",
+      "actif": false,
+      "usage": "day trading fictif seulement, pas de capital reel"
     }
   ],
   "timeframes_analyse": [

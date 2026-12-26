@@ -13,6 +13,7 @@ Usage :
   python -I scripts/daytrade.py regles
   python -I scripts/daytrade.py agenda --fichier F.json         # enregistre l'agenda du jour (veilleur news)
   python -I scripts/daytrade.py agenda                          # affiche l'agenda du jour
+  python -I scripts/daytrade.py tri F.json                      # tri rapide : quels marches meritent l'analyse complete
   python -I scripts/daytrade.py evaluer SYMBOLE F4H F1H F15M --f1d F1D --bougies B15M   # verdict intraday
   python -I scripts/daytrade.py confirmer SYMBOLE --sens long|short F5M   # confirmation d'entree en 5 min (Master V2)
   python -I scripts/daytrade.py jour                            # bilan du jour, verrou, gestion suggeree
@@ -489,6 +490,81 @@ def cmd_agenda(a):
     J.out({"ok": True, **res})
 
 
+CHAMPS_TRI = ("prix", "ema20_4h", "ema50_4h", "ema20_1h", "ema50_1h", "atr_1h_pct")
+
+
+def trier(donnees, cfg, dt, trades):
+    """Ecarte les marches qui echoueraient a coup sur aux conditions obligatoires d'evaluer(), classe les autres.
+    Un marche avec une position fictive ouverte est toujours garde (gestion)."""
+    dt_utc = dt.astimezone(timezone.utc)
+    st = cfg["setup"]
+    # sous ce mouvement 1h, le stop loss minimum (frais) depasse le stop loss maximum (en ATR 1h)
+    atr_frais = J.config()["frais_aller_retour_pct"] / st["frais_max_pct_du_risque"] * 100 / st["stop_structure"]["max_atr_1h"]
+    ouverts = {t["symbole"] for t in J.ouverts(trades)}
+    reels = J.config().get("capital_reel", {}).get("symboles", [])
+    gardes, ecartes = [], []
+    for sym in [s for s in cfg["symboles"] if s in ouverts or etat_session(cfg, s, dt)[0]]:
+        d, raison, force = donnees.get(sym), None, 0
+        if not isinstance(d, dict) or not all(isinstance(d.get(k), (int, float)) and d[k] > 0 for k in CHAMPS_TRI):
+            raison = "donnee indisponible (EMA, ATR ou prix absent)"
+        else:
+            for tf in ("1h", "4h"):
+                try:
+                    age = (dt_utc - J.parse_iso(str(d.get(f"ferme_{tf}")).replace("Z", "+00:00"))).total_seconds() / 60
+                except ValueError:
+                    raison = f"heure de la bougie {tf} absente"
+                    break
+                if not -5 <= age <= cfg["fraicheur_max_minutes"][tf]:
+                    raison = f"donnees perimees (bougie {tf} fermee il y a {age:.0f} min)"
+                    break
+        if raison is None:
+            p, atr = d["prix"], d["atr_1h_pct"]
+            vmin, vmax = cfg["volatilite_atr_1h_pct"][famille(cfg, sym)]
+            h = p > d["ema50_4h"] and d["ema20_4h"] > d["ema50_4h"]
+            b = p < d["ema50_4h"] and d["ema20_4h"] < d["ema50_4h"]
+            h1 = p > d["ema50_1h"] and d["ema20_1h"] > d["ema50_1h"]
+            b1 = p < d["ema50_1h"] and d["ema20_1h"] < d["ema50_1h"]
+            # MoonX arrondit l'ATR a 0,01 % : marge de 0,005 pour ne rien ecarter a tort
+            if not (h or b):
+                raison = "pas de tendance 4h claire"
+            elif not ((h and h1) or (b and b1)):
+                raison = "1h pas d'accord avec le 4h"
+            elif atr + 0.005 < atr_frais:
+                raison = f"bouge trop peu : {atr:g} % par heure, il faut {atr_frais:g} % pour couvrir les frais"
+            elif not vmin - 0.005 <= atr <= vmax + 0.005:
+                raison = f"volatilite hors limites : {atr:g} % par heure, attendu {vmin:g} a {vmax:g} %"
+            else:
+                force = abs(d["ema20_4h"] - d["ema50_4h"]) / p * 100 / atr
+        if raison and sym not in ouverts:
+            ecartes.append({"symbole": sym, "raison": raison})
+        else:
+            gardes.append({"symbole": sym, "force": round(force, 2), "position_ouverte": sym in ouverts,
+                           "marche_reel": sym in reels, **({"note": raison} if raison else {})})
+    gardes.sort(key=lambda x: (not x["position_ouverte"], not x["marche_reel"], -x["force"]))
+    n = max(cfg["tri"]["max_analyses"], sum(x["position_ouverte"] for x in gardes))
+    ecartes += [{"symbole": x["symbole"], "raison": f"tendance moins nette que les {n} marches analyses"} for x in gardes[n:]]
+    return gardes[:n], ecartes
+
+
+def cmd_tri(a):
+    donnees = J.load_json(Path(a.fichier), None)
+    if not isinstance(donnees, dict):
+        J.die('Format attendu : {"BTC": {"prix": .., "ema20_4h": .., "ema50_4h": .., "ferme_4h": "closesAt", "ema20_1h": .., "ema50_1h": .., "atr_1h_pct": .., "ferme_1h": "closesAt"}, ...}')
+    cfg, dt = regles(), maintenant()
+    donnees = {str(k).upper(): v for k, v in donnees.items()}
+    inconnus = sorted(set(donnees) - set(cfg["symboles"]))
+    if inconnus:
+        J.die(f"Marches hors du day trading : {', '.join(inconnus)}")
+    gardes, ecartes = trier(donnees, cfg, dt, J.trades_load())
+    res = {"date": dt.date().isoformat(), "heure": dt.strftime("%H:%M"), "a_analyser": gardes, "ecartes": ecartes}
+    DOSSIER.mkdir(parents=True, exist_ok=True)
+    f = DOSSIER / f"{dt.date().isoformat()}.json"
+    tout = J.load_json(f, {"date": dt.date().isoformat(), "scans": []})
+    tout.setdefault("tris", []).append(res)
+    J.save_json(f, tout)
+    J.out({"ok": True, **res})
+
+
 def cmd_evaluer(a):
     cfg = regles()
     fichiers = [Path(a.f1d), Path(a.f4h), Path(a.f1h), Path(a.f15m)]
@@ -594,6 +670,7 @@ def main():
     sub.add_parser("horloge").set_defaults(f=cmd_horloge)
     sub.add_parser("regles").set_defaults(f=cmd_regles)
     s = sub.add_parser("agenda"); s.add_argument("--fichier"); s.set_defaults(f=cmd_agenda)
+    s = sub.add_parser("tri"); s.add_argument("fichier"); s.set_defaults(f=cmd_tri)
     s = sub.add_parser("evaluer"); s.add_argument("symbole"); s.add_argument("f4h"); s.add_argument("f1h"); s.add_argument("f15m")
     s.add_argument("--f1d", required=True, help="sortie brute de get_technical_indicators en 1d")
     s.add_argument("--bougies", required=True, help="sortie brute de get_candles en 15m (limit 20)")

@@ -26,18 +26,18 @@ Le journal du jour est `journal/intraday/<date>.md`. Il commence par la ligne
 
 ## Sessions (heure de Paris, config/daytrade.json)
 
-- **Europe** (Paris et Londres ouvrent ensemble) : 9 h 15 - 12 h ; CAC 40 (FRA40), FTSE 100 (UK100), or, crypto.
-- **US** : 15 h 45 - 19 h (or : 18 h) ; NAS100, SPX500, or, crypto. Le script avance le debut a 14 h 45 les semaines de mars
+- **Europe** (Paris et Londres ouvrent ensemble) : 9 h 15 - 12 h ; CAC 40 (FRA40), FTSE 100 (UK100), or, crypto (11 dont 8 altcoins), Forex (8 paires, des 9 h).
+- **US** : 15 h 45 - 19 h (or : 18 h) ; NAS100, SPX500, or, crypto, Forex (14 h 30 - 18 h). Le script avance le debut d'une heure les semaines de mars
   et d'automne ou les Etats-Unis et l'Europe n'ont pas le meme decalage : suis toujours `horloge`.
 - Limites du jour communes aux deux sessions. Une seule position parmi les quatre indices.
-- `fictif_seulement` (FRA40, UK100) : trades fictifs permis, JAMAIS d'idee pour le capital reel (`journal.py taille` les refuse).
+- `fictif_seulement` (SOL, altcoins, FRA40, UK100, Forex) : trades fictifs permis, JAMAIS d'idee pour le capital reel (`journal.py taille` les refuse).
 - Dans le journal et sur Telegram, nomme la session (Europe ou US) de chaque scan (`sessions_en_cours` dans `horloge`).
 
 ## Mode preparation (vers 8 h 45)
 
 1. Les verdicts de ce mode servent au plan du jour ; ils seront refaits a chaque scan. Lance EN MEME TEMPS l'agent `veilleur-news` (mode daytrade : agenda du jour enregistre avec `daytrade.py agenda`,
-   news des 24 dernieres heures) et l'agent `analyste-technique` (mode daytrade, tous les symboles de
-   `config/daytrade.json` dont la session n'est pas "pas de session").
+   news des 24 dernieres heures) et l'agent `analyste-technique` (mode daytrade, sa liste de
+   preparation, ceux dont la session n'est pas "pas de session").
 2. Verifie : `python -I scripts/daytrade.py agenda` doit renvoyer `"ok": true` avec la date du jour. Sinon fais
    l'etape du veilleur toi-meme.
 3. Ecris le journal du jour (cree le fichier) :
@@ -45,7 +45,7 @@ Le journal du jour est `journal/intraday/<date>.md`. Il commence par la ligne
    - les niveaux du plan du script pour les marches "setup valide" ou "a surveiller" ;
    - l'agenda et les fenetres sans entree (30 min avant / apres chaque evenement majeur) ;
    - les sessions du jour (heure de Paris) depuis `horloge`.
-4. Aucune entree fictive dans ce mode : la premiere session (Europe) ouvre a 9 h 15.
+4. Aucune entree fictive dans ce mode : la premiere session (Europe) ouvre a 9 h (Forex) ou 9 h 15 (le reste).
 5. `python -I scripts/journal.py dates journal/intraday/<date>.md` doit renvoyer `"ok": true` (corrige sinon).
 6. Telegram : ecris un resume TRES court (6 lignes max, pas de detail d'indicateur) dans `journal/intraday/tmp_telegram.txt` :
    un titre `# Day trading <jour> <JJ/MM>`, une ligne par marche a jouer (`- BTC : vente (short)`, au plus 3), une ligne
@@ -60,6 +60,7 @@ Le journal du jour est `journal/intraday/<date>.md`. Il commence par la ligne
    et arrete-toi.
 2. Si `agenda_du_jour` est faux : lance d'abord l'agent `veilleur-news` (mode daytrade).
 3. Agent `analyste-technique` (mode daytrade) sur les symboles en session ET ceux d'une position fictive ouverte.
+   Il commence par le tri rapide (`daytrade.py tri`) et n'analyse en entier que les marches de `a_analyser` (6 au plus).
    Il enregistre les prix et les bougies 15 min des positions ouvertes.
 4. `python -I scripts/journal.py mtm` : ferme les positions fictives dont le stop loss ou le take profit a ete touche.
    Puis plan de risque du capital reel (lecture seule) : `get_account_overview`, `list_futures_positions`,
@@ -77,7 +78,7 @@ Le journal du jour est `journal/intraday/<date>.md`. Il commence par la ligne
    - puis entrees, seulement avec l'ACCORD du gestionnaire de risque : `python -I scripts/journal.py ouvrir --type intraday ...`
      avec le plan du script tel quel (take profit = TP2, 3R).
      Le script refuse hors session, sans agenda, en fenetre news, journee arretee, stop loss trop serre : refus final.
-7. Ajoute au journal du jour la section `## <heure_paris> scan` : verdicts par marche, entrees fictives ouvertes ou
+7. Ajoute au journal du jour la section `## <heure_paris> scan` : marches ecartes par le tri (une ligne par raison), verdicts par marche, entrees fictives ouvertes ou
    refusees (avec la raison du script), gestion faite, plan de risque (feu et alertes de `journal.py risque`),
    idees pour le capital reel avec la sortie de `journal.py taille` (aucune idee reelle si `nouveau_trade_autorise` est faux).
 8. Telegram SEULEMENT s'il y a du nouveau (entree fictive ouverte, setup valide, position fermee, stop loss deplace,

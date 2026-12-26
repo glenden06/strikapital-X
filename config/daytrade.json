@@ -6,9 +6,25 @@
     "BTC",
     "ETH",
     "SOL",
+    "BNB",
+    "DOGE",
+    "ADA",
+    "AVAX",
+    "LINK",
+    "LTC",
+    "SUI",
+    "DOT",
     "XAUUSD",
     "NAS100",
     "SPX500",
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY",
+    "AUDUSD",
+    "USDCAD",
+    "USDCHF",
+    "EURGBP",
+    "GBPJPY",
     "FRA40",
     "UK100"
   ],
@@ -88,6 +104,27 @@
           "Europe"
         ]
       ]
+    },
+    "forex": {
+      "jours": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "plages": [
+        [
+          "09:00",
+          "12:00",
+          "Europe"
+        ],
+        [
+          "14:30",
+          "18:00",
+          "US"
+        ]
+      ]
     }
   },
   "famille": {
@@ -98,6 +135,22 @@
     "XAGUSD": "metaux",
     "NAS100": "indices",
     "SPX500": "indices",
+    "EURUSD": "forex",
+    "GBPUSD": "forex",
+    "USDJPY": "forex",
+    "AUDUSD": "forex",
+    "USDCAD": "forex",
+    "USDCHF": "forex",
+    "EURGBP": "forex",
+    "GBPJPY": "forex",
+    "BNB": "crypto",
+    "DOGE": "crypto",
+    "ADA": "crypto",
+    "AVAX": "crypto",
+    "LINK": "crypto",
+    "LTC": "crypto",
+    "SUI": "crypto",
+    "DOT": "crypto",
     "FRA40": "indices_europe",
     "UK100": "indices_europe"
   },
@@ -125,6 +178,10 @@
     "indices_europe": [
       0.1,
       1.5
+    ],
+    "forex": [
+      0.03,
+      0.6
     ]
   },
   "setup": {
@@ -209,7 +266,28 @@
   "version": "2026-12-26",
   "note_sessions": "Deux sessions nommées : Europe (Paris et Londres ouvrent ensemble à 9 h, heure de Paris) et US. Les limites du jour sont communes aux deux.",
   "fictif_seulement": [
+    "SOL",
+    "BNB",
+    "DOGE",
+    "ADA",
+    "AVAX",
+    "LINK",
+    "LTC",
+    "SUI",
+    "DOT",
     "FRA40",
-    "UK100"
-  ]
+    "UK100",
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY",
+    "AUDUSD",
+    "USDCAD",
+    "USDCHF",
+    "EURGBP",
+    "GBPJPY"
+  ],
+  "tri": {
+    "max_analyses": 6,
+    "texte": "Tri rapide avant l'analyse complète : on écarte les marchés qui ne peuvent pas donner de trade (pas de tendance 4h, 1h contre le 4h, mouvement 1h trop faible pour couvrir les frais), puis on garde les 6 meilleurs."
+  }
 }

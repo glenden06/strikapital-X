@@ -37,7 +37,13 @@
       "ETH",
       "SOL",
       "BNB",
-      "DOGE"
+      "DOGE",
+      "ADA",
+      "AVAX",
+      "LINK",
+      "LTC",
+      "SUI",
+      "DOT"
     ],
     [
       "NAS100",
@@ -48,6 +54,20 @@
     [
       "XAUUSD",
       "XAGUSD"
+    ],
+    [
+      "EURUSD",
+      "GBPUSD",
+      "AUDUSD",
+      "USDCAD",
+      "USDCHF"
+    ],
+    [
+      "USDJPY",
+      "GBPJPY"
+    ],
+    [
+      "EURGBP"
     ]
   ],
   "gestion": [
