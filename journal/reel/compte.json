@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-25T16:50:41+00:00",
+  "maj": "2026-12-26T06:34:24+00:00",
   "overview": {
     "spotBalances": {
       "USDT": 39.9689
@@ -23,7 +23,8 @@
         "spot": 39.9689,
         "futures": 39.9689,
         "forex": 39.9689
-      }
+      },
+      "note": "This account uses the Unified Balance: one USDT balance across spot, futures and forex. The open_* tools move what an order needs into its wallet automatically — size orders against availableFor."
     }
   },
   "positions_futures": [],
