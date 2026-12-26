@@ -238,7 +238,8 @@
       "bougies_15m": 12,
       "marge_atr_1h": 0.1,
       "min_atr_1h": 0.3,
-      "max_atr_1h": 1.0
+      "max_atr_1h": 1.0,
+      "marge_frais": 1.03
     },
     "rr_cible": 3.0,
     "score_entree": 80,

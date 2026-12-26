@@ -245,7 +245,8 @@ def stop_structure(sens, entree, bougies, atr1, cfg, frais_pct):
     ss = cfg["setup"]["stop_structure"]
     h = sens == "long"
     marge = ss["marge_atr_1h"] * atr1
-    d_min = max(ss["min_atr_1h"] * atr1, entree * frais_pct / cfg["setup"]["frais_max_pct_du_risque"])
+    # frais_max_pct_du_risque est en % (25 = un quart) ; marge_frais couvre l'arrondi des prix
+    d_min = max(ss["min_atr_1h"] * atr1, entree * frais_pct / (cfg["setup"]["frais_max_pct_du_risque"] / 100) * ss["marge_frais"])
     d_max = ss["max_atr_1h"] * atr1
     if not bougies:
         return None, None, "bougies 15 min absentes : stop loss de structure impossible", False
