@@ -1,0 +1,206 @@
+{
+  "BTC": {
+    "symbole": "BTC",
+    "prix": 48968.91,
+    "sens": "short",
+    "verdict": "pas de setup",
+    "conditions": {
+      "tendance_1d": true,
+      "cassure_20j": false
+    },
+    "obligatoires_ok": false,
+    "bonus": 0,
+    "niveau": 40832.87,
+    "plan": null,
+    "reel": true,
+    "notes": [
+      "pas de cassure : il faut une cloture 1d sous 40 832,87 (a 16,6 % du prix)"
+    ],
+    "evalue_le": "2026-12-26T06:09:41+00:00"
+  },
+  "ETH": {
+    "symbole": "ETH",
+    "prix": 1559.89,
+    "sens": "short",
+    "verdict": "pas de setup",
+    "conditions": {
+      "tendance_1d": true,
+      "cassure_20j": false
+    },
+    "obligatoires_ok": false,
+    "bonus": 0,
+    "niveau": 1243.2,
+    "plan": null,
+    "reel": true,
+    "notes": [
+      "pas de cassure : il faut une cloture 1d sous 1 243,20 (a 20,3 % du prix)"
+    ],
+    "evalue_le": "2026-12-26T06:09:41+00:00"
+  },
+  "SOL": {
+    "symbole": "SOL",
+    "prix": 59.88,
+    "sens": "short",
+    "verdict": "pas de setup",
+    "conditions": {
+      "tendance_1d": true,
+      "cassure_20j": false
+    },
+    "obligatoires_ok": false,
+    "bonus": 0,
+    "niveau": 52.97,
+    "plan": null,
+    "reel": false,
+    "notes": [
+      "pas de cassure : il faut une cloture 1d sous 52,97 (a 11,5 % du prix)",
+      "hors de tes marches reels : information seulement"
+    ],
+    "evalue_le": "2026-12-26T06:09:41+00:00"
+  },
+  "XAUUSD": {
+    "symbole": "XAUUSD",
+    "prix": 3637.045,
+    "sens": "short",
+    "verdict": "a surveiller",
+    "conditions": {
+      "tendance_1d": true,
+      "cassure_20j": false
+    },
+    "obligatoires_ok": false,
+    "bonus": 0,
+    "niveau": 3567.92505,
+    "plan": {
+      "type": "declencheur : cloture 1d au-dela de ce niveau",
+      "entree": 3567.92505,
+      "stop": 3692.8195035,
+      "cible": 3193.2416894999997,
+      "ratio": 3.0
+    },
+    "reel": true,
+    "notes": [
+      "historique 1d trop court sur MoonX (pas d'EMA 200, tendance lue sur l'EMA 20) : verdict plafonne a « a surveiller »",
+      "pas de cassure : il faut une cloture 1d sous 3 567,93 (a 1,9 % du prix)"
+    ],
+    "evalue_le": "2026-12-26T06:09:41+00:00"
+  },
+  "XAGUSD": {
+    "symbole": "XAGUSD",
+    "prix": 42.6215,
+    "sens": "short",
+    "verdict": "pas de setup",
+    "conditions": {
+      "tendance_1d": true,
+      "cassure_20j": false
+    },
+    "obligatoires_ok": false,
+    "bonus": 0,
+    "niveau": 40.7045,
+    "plan": null,
+    "reel": false,
+    "notes": [
+      "pas de cassure : il faut une cloture 1d sous 40,70 (a 4,5 % du prix)",
+      "hors de tes marches reels : information seulement"
+    ],
+    "evalue_le": "2026-12-26T06:09:41+00:00"
+  },
+  "NAS100": {
+    "symbole": "NAS100",
+    "prix": 27996.85,
+    "sens": "long",
+    "verdict": "a surveiller",
+    "conditions": {
+      "tendance_1d": true,
+      "cassure_20j": false
+    },
+    "obligatoires_ok": false,
+    "bonus": 0,
+    "niveau": 28084.5,
+    "plan": {
+      "type": "declencheur : cloture 1d au-dela de ce niveau",
+      "entree": 28084.5,
+      "stop": 27110.28264,
+      "cible": 31007.15208,
+      "ratio": 3.0
+    },
+    "reel": true,
+    "notes": [
+      "historique 1d trop court sur MoonX (pas d'EMA 200, tendance lue sur l'EMA 20) : verdict plafonne a « a surveiller »",
+      "pas de cassure : il faut une cloture 1d au-dessus de 28 084,50 (a 0,3 % du prix)"
+    ],
+    "evalue_le": "2026-12-26T06:09:41+00:00"
+  },
+  "SPX500": {
+    "symbole": "SPX500",
+    "prix": 7433,
+    "sens": "long",
+    "verdict": "a surveiller",
+    "conditions": {
+      "tendance_1d": true,
+      "cassure_20j": true
+    },
+    "obligatoires_ok": true,
+    "bonus": 0,
+    "niveau": 7429.8999,
+    "plan": {
+      "type": "declencheur : cloture 1d au-dela de ce niveau",
+      "entree": 7429.8999,
+      "stop": 7271.47365,
+      "cible": 7905.178650000001,
+      "ratio": 3.0
+    },
+    "reel": true,
+    "notes": [
+      "historique 1d trop court sur MoonX (pas d'EMA 200, tendance lue sur l'EMA 20) : verdict plafonne a « a surveiller »",
+      "cloture du 24/12/2026 au-dessus du plus haut des 20 jours (7 429,90)"
+    ],
+    "evalue_le": "2026-12-26T06:09:41+00:00"
+  },
+  "EURUSD": {
+    "symbole": "EURUSD",
+    "prix": 1.0703749999999999,
+    "sens": "short",
+    "verdict": "a surveiller",
+    "conditions": {
+      "tendance_1d": true,
+      "cassure_20j": false
+    },
+    "obligatoires_ok": false,
+    "bonus": 0,
+    "niveau": 1.06628,
+    "plan": {
+      "type": "declencheur : cloture 1d au-dela de ce niveau",
+      "entree": 1.06628,
+      "stop": 1.0737785405,
+      "cible": 1.0437843784999998,
+      "ratio": 3.0
+    },
+    "reel": false,
+    "notes": [
+      "historique 1d trop court sur MoonX (pas d'EMA 200, tendance lue sur l'EMA 20) : verdict plafonne a « a surveiller »",
+      "pas de cassure : il faut une cloture 1d sous 1,0663 (a 0,4 % du prix)",
+      "hors de tes marches reels : information seulement"
+    ],
+    "evalue_le": "2026-12-26T06:09:41+00:00"
+  },
+  "USOIL": {
+    "symbole": "USOIL",
+    "prix": 80.72,
+    "sens": "short",
+    "verdict": "pas de setup",
+    "conditions": {
+      "tendance_1d": true,
+      "cassure_20j": false
+    },
+    "obligatoires_ok": false,
+    "bonus": 0,
+    "niveau": 75.195,
+    "plan": null,
+    "reel": false,
+    "notes": [
+      "historique 1d trop court sur MoonX (pas d'EMA 200, tendance lue sur l'EMA 20) : verdict plafonne a « a surveiller »",
+      "pas de cassure : il faut une cloture 1d sous 75,19 (a 6,8 % du prix)",
+      "hors de tes marches reels : information seulement"
+    ],
+    "evalue_le": "2026-12-26T06:09:41+00:00"
+  }
+}
