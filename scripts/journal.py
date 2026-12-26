@@ -28,6 +28,7 @@ import json
 import re
 import sys
 import uuid
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -98,6 +99,37 @@ def save_json(path, data):
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
     tmp.replace(path)
+
+
+@contextmanager
+def verrou(path, attente_s=15, perime_s=60):
+    """Un seul programme a la fois lit puis reecrit `path` : evite d'abimer ou de perdre des resultats."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    v = path.with_suffix(path.suffix + ".verrou")
+    fin = _time.monotonic() + attente_s
+    while True:
+        try:
+            _os.close(_os.open(v, _os.O_CREAT | _os.O_EXCL | _os.O_WRONLY))
+            break
+        except (FileExistsError, PermissionError):
+            try:
+                if _time.time() - v.stat().st_mtime > perime_s:  # programme arrete sans liberer le verrou
+                    v.unlink(missing_ok=True)
+                    continue
+            except OSError:
+                pass
+            if _time.monotonic() > fin:
+                die(f"{path.name} est utilise par un autre programme : relance la commande")
+            _time.sleep(0.05)
+    try:
+        yield
+    finally:
+        for _ in range(100):
+            try:
+                v.unlink(missing_ok=True)
+                break
+            except PermissionError:  # Windows : un autre programme regarde le verrou
+                _time.sleep(0.02)
 
 
 def out(data):
@@ -315,9 +347,10 @@ def cmd_prix(a):
     cfg = config()
     if not instrument(cfg, a.symbole):
         die(f"Symbole inconnu dans la watchlist: {a.symbole}")
-    latest = load_json(LATEST, {})
-    latest[a.symbole.upper()] = {"prix": float(a.prix), "maj": iso(now_utc())}
-    save_json(LATEST, latest)
+    with verrou(LATEST):
+        latest = load_json(LATEST, {})
+        latest[a.symbole.upper()] = {"prix": float(a.prix), "maj": iso(now_utc())}
+        save_json(LATEST, latest)
     out({"ok": True, "symbole": a.symbole.upper(), "prix": float(a.prix)})
 
 
@@ -353,9 +386,10 @@ def cmd_bougies(a):
     fusion = [existantes[k] for k in sorted(existantes)][-1000:]
     save_json(dest, fusion)
     if nouvelles:
-        latest = load_json(LATEST, {})
-        latest[sym] = {"prix": nouvelles[-1]["close"], "maj": iso(now_utc())}
-        save_json(LATEST, latest)
+        with verrou(LATEST):
+            latest = load_json(LATEST, {})
+            latest[sym] = {"prix": nouvelles[-1]["close"], "maj": iso(now_utc())}
+            save_json(LATEST, latest)
     out({"ok": True, "symbole": sym, "ajoutees": len(nouvelles), "total": len(fusion),
          "derniere": datetime.fromtimestamp(fusion[-1]["time"] / 1000, timezone.utc).isoformat() if fusion else None})
 

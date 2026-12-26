@@ -289,6 +289,6 @@
   ],
   "tri": {
     "max_analyses": 6,
-    "texte": "Tri rapide avant l'analyse complète : on écarte les marchés qui ne peuvent pas donner de trade (pas de tendance 4h, 1h contre le 4h, mouvement 1h trop faible pour couvrir les frais), puis on garde les 6 meilleurs."
+    "texte": "Tri rapide avant l'analyse complète : on écarte les marchés qui ne peuvent pas donner de trade (pas de tendance 4h, contre la tendance de fond 1d, 1h contre le 4h, mouvement 1h trop faible pour couvrir les frais), puis on garde les 6 meilleurs."
   }
 }

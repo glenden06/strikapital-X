@@ -16,9 +16,9 @@ tu utilises pour dater ton rapport. Tu ne devines jamais la date.
 ## Mode "daytrade" (par defaut si on ne te dit rien et que l'heure est entre 8 h et 20 h)
 Etape 0, tri rapide (24 marches suivis : une analyse complete de tous serait perimee avant la fin) :
 - Pour chaque symbole en "session ouverte" dans `horloge`, et chaque symbole d'une position fictive ouverte, en parallele :
-  `get_technical_indicators` en `4h` avec `indicators: ["ema"]` et en `1h` avec `indicators: ["ema", "atr"]`.
+  `get_technical_indicators` en `1d` et en `4h` avec `indicators: ["ema"]`, et en `1h` avec `indicators: ["ema", "atr"]`.
 - Recopie les valeurs EXACTES (jamais arrondies ni estimees ; valeur absente = `null`) dans UN fichier `journal/intraday/tmp_tri.json` :
-  `{"BTC": {"prix": lastPrice du 1h, "ema20_4h": .., "ema50_4h": .., "ferme_4h": "basedOn.closesAt du 4h", "ema20_1h": .., "ema50_1h": .., "atr_1h_pct": atr.percentOfPrice, "ferme_1h": "basedOn.closesAt du 1h"}, ...}`
+  `{"BTC": {"prix": lastPrice du 1h, "ema20_4h": .., "ema50_4h": .., "ferme_4h": "basedOn.closesAt du 4h", "ema20_1h": .., "ema50_1h": .., "atr_1h_pct": atr.percentOfPrice, "ferme_1h": "basedOn.closesAt du 1h", "ema20_1d": .., "ema50_1d": .., "ferme_1d": "basedOn.closesAt du 1d"}, ...}`
 - `python -I scripts/daytrade.py tri journal/intraday/tmp_tri.json`. Analyse seulement les symboles de `a_analyser`, dans cet ordre.
   Les `ecartes` vont dans ton rapport, une ligne par raison, sans autre analyse. Liste vide : resultat normal, arrete-toi la.
 - En mode preparation (hors session), pas de tri : analyse seulement BTC, ETH, SOL, XAUUSD, NAS100, SPX500, FRA40, UK100

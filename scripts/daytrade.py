@@ -491,7 +491,7 @@ def cmd_agenda(a):
     J.out({"ok": True, **res})
 
 
-CHAMPS_TRI = ("prix", "ema20_4h", "ema50_4h", "ema20_1h", "ema50_1h", "atr_1h_pct")
+CHAMPS_TRI = ("prix", "ema20_4h", "ema50_4h", "ema20_1h", "ema50_1h", "atr_1h_pct", "ema20_1d", "ema50_1d")
 
 
 def trier(donnees, cfg, dt, trades):
@@ -509,7 +509,7 @@ def trier(donnees, cfg, dt, trades):
         if not isinstance(d, dict) or not all(isinstance(d.get(k), (int, float)) and d[k] > 0 for k in CHAMPS_TRI):
             raison = "donnee indisponible (EMA, ATR ou prix absent)"
         else:
-            for tf in ("1h", "4h"):
+            for tf in ("1h", "4h", "1d"):
                 try:
                     age = (dt_utc - J.parse_iso(str(d.get(f"ferme_{tf}")).replace("Z", "+00:00"))).total_seconds() / 60
                 except ValueError:
@@ -525,9 +525,12 @@ def trier(donnees, cfg, dt, trades):
             b = p < d["ema50_4h"] and d["ema20_4h"] < d["ema50_4h"]
             h1 = p > d["ema50_1h"] and d["ema20_1h"] > d["ema50_1h"]
             b1 = p < d["ema50_1h"] and d["ema20_1h"] < d["ema50_1h"]
+            fond = "hausse" if p > d["ema50_1d"] and d["ema20_1d"] > d["ema50_1d"] else "baisse" if p < d["ema50_1d"] and d["ema20_1d"] < d["ema50_1d"] else "neutre"
             # MoonX arrondit l'ATR a 0,01 % : marge de 0,005 pour ne rien ecarter a tort
             if not (h or b):
                 raison = "pas de tendance 4h claire"
+            elif fond == ("baisse" if h else "hausse"):
+                raison = f"contre la tendance de fond ({fond} en 1d)"
             elif not ((h and h1) or (b and b1)):
                 raison = "1h pas d'accord avec le 4h"
             elif atr + 0.005 < atr_frais:
@@ -550,7 +553,7 @@ def trier(donnees, cfg, dt, trades):
 def cmd_tri(a):
     donnees = J.load_json(Path(a.fichier), None)
     if not isinstance(donnees, dict):
-        J.die('Format attendu : {"BTC": {"prix": .., "ema20_4h": .., "ema50_4h": .., "ferme_4h": "closesAt", "ema20_1h": .., "ema50_1h": .., "atr_1h_pct": .., "ferme_1h": "closesAt"}, ...}')
+        J.die('Format attendu : {"BTC": {"prix": .., "ema20_4h": .., "ema50_4h": .., "ferme_4h": "closesAt", "ema20_1h": .., "ema50_1h": .., "atr_1h_pct": .., "ferme_1h": "closesAt", "ema20_1d": .., "ema50_1d": .., "ferme_1d": "closesAt"}, ...}')
     cfg, dt = regles(), maintenant()
     donnees = {str(k).upper(): v for k, v in donnees.items()}
     inconnus = sorted(set(donnees) - set(cfg["symboles"]))
@@ -560,9 +563,10 @@ def cmd_tri(a):
     res = {"date": dt.date().isoformat(), "heure": dt.strftime("%H:%M"), "a_analyser": gardes, "ecartes": ecartes}
     DOSSIER.mkdir(parents=True, exist_ok=True)
     f = DOSSIER / f"{dt.date().isoformat()}.json"
-    tout = J.load_json(f, {"date": dt.date().isoformat(), "scans": []})
-    tout.setdefault("tris", []).append(res)
-    J.save_json(f, tout)
+    with J.verrou(f):
+        tout = J.load_json(f, {"date": dt.date().isoformat(), "scans": []})
+        tout.setdefault("tris", []).append(res)
+        J.save_json(f, tout)
     J.out({"ok": True, **res})
 
 
@@ -589,9 +593,10 @@ def cmd_evaluer(a):
     res = evaluer(sym, *ds, bougies, cfg, dt)
     DOSSIER.mkdir(parents=True, exist_ok=True)
     f = DOSSIER / f"{dt.date().isoformat()}.json"
-    tout = J.load_json(f, {"date": dt.date().isoformat(), "scans": []})
-    tout["scans"].append({**res, "evalue_le": J.iso(J.now_utc())})
-    J.save_json(f, tout)
+    with J.verrou(f):
+        tout = J.load_json(f, {"date": dt.date().isoformat(), "scans": []})
+        tout["scans"].append({**res, "evalue_le": J.iso(J.now_utc())})
+        J.save_json(f, tout)
     J.out({"ok": True, **res})
 
 
