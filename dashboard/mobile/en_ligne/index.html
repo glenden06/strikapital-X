@@ -457,6 +457,24 @@ if (CP) {
 } else $("copie").innerHTML = `<div class="note">Suivi du copy trading pas encore calculé.</div>`;
 
 /* --- Journal --- */
+/* --- copier les trades de l'agent (decide le 27/12) : taille de Glenden et ecarts avec sa position MoonX --- */
+let posReelles = null;
+function copieHTML(t) {
+  let h = `<div class="card" style="margin:10px 0 0;background:var(--soft)"><b>Copier ce trade</b>`;
+  const z = G?.arret_reel ? {erreur: G.arret_reel_texte || "ton plan de risque a arrêté le réel : suis ce trade en fictif seulement."} : taille({symbole: t.symbole, sens: t.sens, entree: t.entree, stop: t.stop, cible: t.cible});
+  if (z.erreur) h += `<p class="mut">Pas de copie en réel : ${esc(z.erreur)}</p>`;
+  else h += `<p class="mut">Pour toi : quantité <b>${z.quantite}</b> (≈ ${fr(z.notionnel_usdt, 2)} USDT exposés), levier x${fr(Math.max(1, z.levier_minimum), 2)} au plus, marge isolée, stop loss ${fr(t.stop, dec(t.stop))} et take profit ${fr(t.cible, dec(t.cible))} posés dès l'ouverture. Perte si stop loss ${fr(z.perte_si_stop_usdt, 2)} USDT. Si MoonX impose une taille minimale plus grosse, ne copie pas.</p>`;
+  const mien = (posReelles || []).find(x => String(x.symbol || x.symbole || "").toUpperCase() === t.symbole);
+  if (mien) {
+    const e = [], sens = mien.side === "long" ? "long" : "short";
+    if (sens !== t.sens) e.push(`ta position est ${sens === "long" ? "un achat" : "une vente"}, l'agent ${t.sens === "long" ? "achète" : "vend"}`);
+    if (!z.erreur && Number(mien.size) > z.quantite * 1.25) e.push(`ta taille (${fr(Number(mien.size), 6)}) fait ${fr(Number(mien.size) / z.quantite, 1)} fois celle prévue (${z.quantite})`);
+    if (Number(mien.leverage) > 2) e.push(`levier x${mien.leverage} : 2 au plus`);
+    if (mien.marginMode && mien.marginMode !== "isolated") e.push("marge croisée : passe en isolée");
+    h += e.length ? `<div class="warn">Ta position MoonX ${esc(t.symbole)} : ${esc(e.join(" ; "))}.</div>` : `<p class="mut">Ta position MoonX ${esc(t.symbole)} suit ce trade (sens, taille, levier, marge). Vérifie que ton stop loss est posé.</p>`;
+  }
+  return h + `</div>`;
+}
 function rJournal() {
   $("eq").textContent = fr(D.equity, 2);
   let tot = 0, ok = true;
@@ -469,6 +487,7 @@ function rJournal() {
       <div class="lv"><div><span>Entrée</span><b>${fr(t.entree, dec(t.entree))}</b></div><div><span>Stop loss</span><b>${fr(t.stop, dec(t.stop))}</b></div><div><span>Take profit</span><b>${fr(t.cible, dec(t.cible))}</b></div></div>
       <div class="mut">Prix ${live[t.symbole] ? "actuel" : "du journal"} ${fr(p, dec(p ?? 0))}${rm == null ? "" : ` · ${sgn(rm)} R`} · risque ${fr(t.risque_usdt, 2)} USDT · ${esc(t.horizon)}</div>
       ${rm != null && rm >= 1 ? `<div class="warn">Au-delà de +1R : selon la stratégie, le stop loss doit remonter au prix d'entrée (fait par le brief).</div>` : ""}
+      ${copieHTML(t)}
       <details><summary>Pourquoi ce trade</summary><p>${esc(t.raison)}</p><p class="mut">Ouvert le ${esc((t.ouvert_le || "").slice(0, 10))}. Stop loss et take profit sont vérifiés par le brief quotidien, pas par cette page.</p></details></div>`;
   }).join("") : `<div class="note">Aucune position fictive ouverte.</div>`;
   $("lat").textContent = D.ouverts.length ? (ok ? sgn(tot) : "—") : "0,00";
@@ -771,6 +790,7 @@ async function brancher() {
   const surv = (outil, cle) => mcp.watchTool(SRV, outil, null, ev => {
     if (ev.type !== "data") return;
     const p = ev.result?.payload; r[cle] = cle === "ov" ? p : (Array.isArray(p) ? p : []);
+    if (cle === "f") { posReelles = r.f; rJournal(); }
     if (ev.result?.cache?.storedAt) r.t = "mis à jour à " + hm(ev.result.cache.storedAt);
     rReel(r.ov, r.f && r.x ? r.f.length + r.x.length : null, r.t);
     if (r.f && r.x) { const o = [...r.f, ...r.x].map(x => x.symbol || x.symbole || x.pair || "?"); const avant = reelOuvert; reelOuvert = o.length ? o.join(", ") : null; if (avant !== reelOuvert) reevaluer(); }
