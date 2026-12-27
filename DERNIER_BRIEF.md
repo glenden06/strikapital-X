@@ -1,25 +1,22 @@
-# Brief Strikapital X du 2026-12-26 (samedi, 07:35 Paris)
+# Brief Strikapital X du 2026-12-27 (dimanche, 07:33 Paris)
 
-**En une phrase :** le bitcoin a dépassé 50 000 $ à Noël puis est repassé dessous, les autres marchés sont fermés jusqu'à lundi, et aucun marché n'a le feu vert : on ne fait rien ce week-end.
+**En une phrase :** URGENT, un achat réel de bitcoin est ouvert en levier x20, sans stop loss, avec presque tout ton compte en mise : ferme-le ou pose un stop loss dans MoonX, puis arrête les 9 copies de traders lancées hier soir.
 
 ## 1. Contexte et news
-- **Bitcoin (25/12) :** il est passé au-dessus de 50 000 $ après l'échéance d'environ 9 à 11 milliards de dollars d'options, selon les sources. Il est ensuite redescendu. MoonX confirme : plus haut à 50 704,68 $ le 25/12, puis 48 970 $ ce matin. Sources : [FX Leaders](https://www.fxleaders.com/news/2026/12/25/bitcoin-price-tests-50000-after-9bn-christmas-options-expiry/), [MarketSpeaker](https://marketspeaker.com/bitcoin-christmas-rally-50000-deribit-options-expiry/), [CoinGape](https://coingape.com/markets/bitcoin-price-reclaims-50k-on-christmas-day-after-10-83b-options-expiry-more-recovery/).
-- **Moral des investisseurs crypto (25/12) :** toujours en « peur extrême », à 15 sur 100, d'après le résumé des articles ci-dessus.
-- **Or (24/12) :** vers 3 638 $, en baisse d'environ 0,5 % sur la semaine. Le marché donne 85 % de chances à une hausse des taux US en janvier : c'est un frein pour l'or. Source : [The Star](https://thestar.com.my/business/business-news/2026/12/24/gold-heads-for-weekly-dip-as-fed-rate-hike-bets-weigh).
-- **Pétrole (24 et 25/12) :** Donald Trump dit ne pas prévoir de frappe immédiate contre l'Iran, ce qui a fait baisser le prix. Mais les attaques iraniennes contre des navires continuent. Sources : [The National](https://www.thenationalnews.com/business/energy/2026/12/25/oil-settles-flat-for-the-week-even-as-iran-escalates-ship-attacks/), [FinScans](https://finscans.com/news/2026/12/24/oil-prices-retreat-as-trump-rules-out-immediate-military).
-- **Bourse US et euro-dollar :** aucune news nouvelle avec une date sûre depuis le brief d'hier. Donnée indisponible.
-- Limite : ces news viennent des résumés du moteur de recherche. L'accès aux pages est bloqué dans cette session cloud.
-- **Avis d'autres analystes (moins de 3 jours) :**
-  - Or : partagés. Un analyste le voit sous pression au premier semestre 2027, un autre (High Ridge Futures) pense que le pire est passé (articles du 24/12, dont [The Star](https://thestar.com.my/business/business-news/2026/12/24/gold-heads-for-weekly-dip-as-fed-rate-hike-bets-weigh)).
-  - BTC, ETH, SOL, Nasdaq, S&P 500 : donnée indisponible (aucun avis avec une direction claire et une date sûre).
+- **Bitcoin (26/12) :** il est repassé sous 50 000 $ après sa pointe de Noël. MoonX confirme : plus haut à 50 704,68 $ le 25/12, puis 49 299 $ ce matin. Sources : [Motley Fool](https://www.fool.com/coverage/stock-market-today/2026/12/26/crypto-market-today-dec-26-crypto-markets-show-signs-of-life-as-bitcoin-holds-near-usd50-000-heading-into-2027/), [CryptoTicker](https://cryptoticker.io/en/crypto-market-december-26-2026/).
+- **Fonds bitcoin cotés (ETF) :** environ 281,7 millions de dollars d'achats le 24/12. Le moral reste en « peur extrême » (15 sur 100). Source : [Archynewsy](https://www.archynewsy.com/bitcoin-holds-near-50-000-inflows-reach-281/).
+- **Bourse US (24/12) :** hausse en séance raccourcie. S&P 500 +0,71 % à 7 430,93, portée par la trêve commerciale prolongée entre Washington et Pékin. Sources : [Portfolio Terminal](https://portfolio-terminal.com/markets/stock-market-close/december-24-2026), [N環球](https://nglobenews.com/en/article/us-wall-street-christmas-eve-close-higher-trade-truce-2026-12-24).
+- **Or et argent (25/12) :** l'or tient vers 3 650 $, l'argent rebondit. Les échanges normaux reprennent lundi 28. Source : [USAGold](https://www.usagold.com/daily-precious-metals-market-report-december-25-2026/).
+- **Pétrole et euro-dollar :** aucune news nouvelle avec une date sûre depuis hier. Donnée indisponible.
+- Limite : ces news viennent des résumés du moteur de recherche. Les pages d'agenda testées sont bloquées dans cette session cloud.
+- **Avis d'autres analystes (moins de 3 jours) :** donnée indisponible, aucun avis avec une direction claire et une date sûre.
 - **Traders copiables MoonX :** 12 sur 24 ont des chiffres cohérents en futures, 3 sur 22 en forex. MoonX ne montre pas leurs positions : aucune direction à en tirer.
 - Agenda a risque (7 jours), heure de Paris :
-  - samedi 26 et dimanche 27 : or, argent, indices, euro-dollar et pétrole fermés. Seule la crypto cote.
+  - dimanche 27 : or, argent, indices, euro-dollar et pétrole fermés. Seule la crypto cote.
   - lundi 28 : réouverture. Jour férié probable au Royaume-Uni, non vérifié.
   - **mercredi 30, 20 h : compte rendu de la réunion de la Fed (banque centrale US) des 8 et 9 décembre.** Source : [Newsquawk](https://www.newsquawk.com/headlines/weekly-economic-calendar-28th---1st-january-2027). Pas de nouveau trade de 8 h à 20 h 30 ce jour-là.
-  - jeudi 31 : nouveaux chômeurs US, date et heure non confirmées (14 h 30 d'habitude).
+  - nouveaux chômeurs US : date de la semaine non confirmée.
   - vendredi 1er janvier : marchés mondiaux fermés, sauf crypto.
-  - Plus loin : emploi US le vendredi 8 janvier, décision de la Fed le mercredi 27 janvier.
 
 ## 2. Analyse par instrument
 Petit lexique :
@@ -32,86 +29,74 @@ Petit lexique :
 - **Cassure :** une bougie d'un jour qui se termine au-delà du plus haut ou du plus bas des 20 derniers jours. C'est le signal de la stratégie.
 
 Hors crypto, les prix sont ceux de la dernière cotation, jeudi 24.
-Pour l'or, le Nasdaq, le S&P 500, l'euro-dollar et le pétrole, MoonX n'a pas assez d'historique 1d pour la moyenne 200 jours. La stratégie ne peut donc pas dire mieux que « à surveiller ».
+MoonX fournit maintenant assez d'historique 1d pour la moyenne 200 jours sur tous les marchés. Certains chiffres et verdicts changent donc par rapport à hier.
 
-### BTC : 48 970,01 $
-- Fond (1d) : à la baisse, sous les moyennes 50 jours (55 745) et 200 jours (66 202). Il reste juste au-dessus de la 20 jours (48 667).
-- Court terme (4h) : au-dessus de la moyenne 50 (47 467), sous la 200 (51 932). Élan encore à la hausse, mais il faiblit.
-- RSI 49,1 en 1d, 56,4 en 4h. ATR 4h : 1 018 $ (2,08 %). Couloir 4h : 46 137 à 50 688.
-- **Stratégie : pas d'occasion.** Une vente demanderait une clôture 1d sous 40 832,87, à 16,6 % du prix.
-- **Avis : baisse sur le fond, rebond qui bute sur 50 000 $. Confiance : faible.**
+### BTC : 49 299,36 $
+- Fond (1d) : à la baisse, sous les moyennes 50 jours (55 494) et 200 jours (66 018).
+- Court terme (4h) : au-dessus de la moyenne 50 (47 867), sous la 200 (51 774). L'élan (MACD) faiblit.
+- RSI 47,7 en 1d, 57,3 en 4h. ATR 4h : 829 $ (1,68 %). Couloir 4h : 47 357 à 50 720.
+- **Stratégie : pas d'occasion.** Une vente demanderait une clôture 1d sous 42 507, à 13,8 % du prix.
+- **Avis : baisse sur le fond, rebond qui bute sur 50 000 $. Confiance : faible.** L'achat réel ouvert va contre la tendance de fond.
 
-### ETH : 1 558,40 $
-- Fond (1d) : sous les moyennes 50 jours (1 685) et 200 jours (1 953). 4h : au-dessus de la moyenne 50 (1 525), sous la 200 (1 572).
-- RSI 53,3 en 1d, 53,5 en 4h. Élan 4h presque plat. ATR 4h : 35,1 $ (2,25 %). Couloir 4h : 1 495 à 1 608.
-- **Stratégie : pas d'occasion.** Il faudrait une clôture 1d sous 1 243,20, à 20,2 % du prix.
-- **Avis : baisse sur le fond, rebond en pause. Confiance : faible.**
+### ETH : 1 580,04 $
+- Fond (1d) : sous les moyennes 50 jours (1 681) et 200 jours (1 949). 4h : au-dessus des moyennes 50 (1 536) et 200 (1 570).
+- RSI 52,3 en 1d, 56,6 en 4h. Élan 4h presque plat. ATR 4h : 28,1 $ (1,78 %). Couloir 4h : 1 529 à 1 607.
+- **Stratégie : pas d'occasion.** Il faudrait une clôture 1d sous 1 304,55, à 17,4 % du prix.
+- **Avis : baisse sur le fond, rebond à court terme. Confiance : faible.**
 
-### SOL : 59,90 $
-- Fond (1d) : sous les moyennes 50 jours (68,73) et 200 jours (80,20). 4h : au-dessus de la moyenne 50 (59,40), sous la 200 (63,39).
-- RSI 48,2 en 1d, 49,8 en 4h. L'élan 4h vient de passer à la baisse. ATR 4h : 1,33 $ (2,22 %). Couloir 4h : 57,98 à 62,54.
-- **Stratégie : pas d'occasion.** Il faudrait une clôture 1d sous 52,97. SOL ne fait plus partie de tes marchés réels.
-- **Avis : baisse sur le fond. Confiance : faible.**
+### SOL : 59,98 $
+- Fond (1d) : sous les moyennes 50 jours (68,39) et 200 jours (80,01). 4h : juste au-dessus de la moyenne 50 (59,53), sous la 200 (63,27).
+- RSI 45,3 en 1d, 48,7 en 4h. Élan 4h à la baisse. ATR 4h : 1,07 $ (1,79 %). Couloir 4h : 58,76 à 62,26.
+- **Stratégie : pas d'occasion.** Il faudrait une clôture 1d sous 52,97. SOL ne fait pas partie de tes marchés réels.
+- **Avis : baisse. Confiance : faible.**
 
-### XAUUSD (or) : 3 637,05 $
-- 1d : sous la moyenne 20 jours (3 660). 4h : juste au-dessus de la moyenne 50 (3 630), sous la 200 (3 665).
-- RSI 49,2 en 1d, 55,4 en 4h. Élan 4h légèrement à la hausse. ATR 4h : 24,8 $ (0,68 %). Couloir 4h : 3 578 à 3 667.
+### XAUUSD (or) : 3 637,04 $
+- Fond (1d) : à la baisse, sous les moyennes 50 jours (3 797) et 200 jours (4 224). 4h : au-dessus de la moyenne 20 (3 627), sous la 50 (3 647) et la 200 (3 742).
+- RSI 43,7 en 1d, 51,6 en 4h. Élan 4h à la hausse. ATR 4h : 25,7 $ (0,71 %). Couloir 4h : 3 576 à 3 654.
 - **Stratégie : à surveiller pour une vente.** Niveau : clôture 1d sous 3 567,93, à 1,9 % du prix.
-- **Avis : neutre à baissier. Confiance : faible.**
+- **Avis : baisse sur le fond, petit rebond. Confiance : faible.**
 
 ### XAGUSD (argent) : 42,62 $
-- Fond (1d) : sous les moyennes 50 jours (46,79) et 200 jours (61,26). 4h : au-dessus de la 50 (42,15), sous la 200 (43,17).
-- RSI 44,0 en 1d, 60,3 en 4h. Élan 4h à la hausse. ATR 4h : 0,54 $ (1,27 %). Couloir 4h : 40,90 à 43,17.
+- Fond (1d) : sous les moyennes 50 jours (46,94) et 200 jours (61,46). 4h : au-dessus de la 50 (42,48), sous la 200 (44,98).
+- RSI 43,7 en 1d, 56,3 en 4h. Élan 4h à la hausse. ATR 4h : 0,60 $ (1,40 %). Couloir 4h : 40,78 à 42,83.
 - **Stratégie : pas d'occasion.** Il faudrait une clôture 1d sous 40,70.
 - **Avis : baisse sur le fond. Confiance : faible.**
 
 ### NAS100 (Nasdaq) : 27 996,85
-- 1d : au-dessus de la moyenne 20 jours (27 164). 4h : au-dessus des moyennes 20 (27 963), 50 (27 845) et 200 (27 173).
-- RSI 56,6 en 1d, 58,5 en 4h. Élan 4h en léger repli. ATR 4h : 147 points (0,52 %). Couloir 4h : 27 846 à 28 100.
+- 1d : au-dessus des moyennes 20 (27 229), 50 (27 548) et 200 jours (27 644). 4h : au-dessus des moyennes 20 (27 749), 50 (27 383) et 200 (27 247).
+- RSI 57,7 en 1d, 62,1 en 4h. Élan 4h légèrement à la hausse. ATR 4h : 195 points (0,70 %). Couloir 4h : 27 353 à 28 160.
 - **Stratégie : à surveiller pour un achat.** Niveau : clôture 1d au-dessus de 28 084,50, à 0,3 % du prix.
 - **Avis : hausse. Confiance : moyenne.**
 
 ### SPX500 (S&P 500) : 7 433
-- 1d : au-dessus de la moyenne 20 jours (7 281). 4h : au-dessus des moyennes 20 (7 392), 50 (7 334) et 200 (7 269).
-- RSI 61,8 en 1d, 74,7 en 4h : ça monte trop vite. ATR 4h : 26,8 points (0,36 %). Couloir 4h : 7 311 à 7 459.
-- **Stratégie : à surveiller pour un achat.** La cassure a eu lieu jeudi 24, de peu (7 433 contre 7 429,90). Mais la séance était raccourcie et l'historique est trop court pour un feu vert.
-- **Avis : hausse. Confiance : moyenne sur la direction, mais mauvais moment pour acheter.**
+- 1d : au-dessus des moyennes 20 (7 263), 50 (7 340) et 200 jours (7 326). 4h : au-dessus des moyennes 20 (7 406), 50 (7 366) et 200 (7 233).
+- RSI 58,3 en 1d, 76,0 en 4h : ça monte trop vite à court terme. ATR 4h : 24,7 points (0,33 %). Couloir 4h : 7 370 à 7 445.
+- **Stratégie : signal valide pour un achat, mais marché fermé.** La clôture du 24/12 (7 433) dépasse de peu le plus haut des 20 jours (7 429,90). La séance était raccourcie. Le script demande d'attendre l'ouverture de Londres lundi.
+- **Avis : hausse. Confiance : moyenne.**
 
-### EURUSD (euro-dollar) : 1,07038
-- 1d : sous la moyenne 20 jours (1,0763). 4h : au-dessus de la moyenne 20 (1,0698), sous la 50 (1,0713).
-- RSI 36,0 en 1d, 52,6 en 4h. Élan 4h à la hausse. ATR 4h : 0,00133 (0,12 %). Couloir 4h : 1,0667 à 1,0721.
+### EURUSD (euro-dollar) : 1,07037
+- Fond (1d) : sous les moyennes 50 jours (1,0907) et 200 jours (1,1309). 4h : au-dessus de la moyenne 20 (1,0700), sous la 50 (1,0711).
+- RSI 37,8 en 1d, 53,9 en 4h. Élan 4h légèrement à la hausse. ATR 4h : 0,00091 (0,09 %), réduit par la fermeture du marché. Couloir 4h : 1,0670 à 1,0719.
 - **Stratégie : à surveiller pour une vente.** Niveau : clôture 1d sous 1,06628.
 - **Avis : baisse. Confiance : faible.**
 
 ### USOIL (pétrole WTI) : 80,72 $
-- 1d : sous la moyenne 20 jours (81,37). 4h : sous les moyennes 20 (81,11), 50 (81,17) et 200 (81,48).
-- RSI 47,9 en 1d, 42,0 en 4h. Élan 4h légèrement à la baisse. ATR 4h : 0,81 $ (1,00 %). Couloir 4h : 79,73 à 82,38.
+- Fond (1d) : sous les moyennes 20 (81,14), 50 (83,97) et 200 jours (84,94). 4h : sous les moyennes 20 (81,27), 50 (80,80) et 200 (83,67).
+- RSI 47,0 en 1d, 45,8 en 4h. Élan 4h à la baisse. ATR 4h : 0,87 $ (1,08 %). Couloir 4h : 79,38 à 84,24.
 - **Stratégie : pas d'occasion.** Il faudrait une clôture 1d sous 75,19, à 6,8 % du prix.
 - **Avis : baisse, très dépendant des news sur l'Iran. Confiance : faible.**
 
 ## 3. Decisions du jour
-- Idees pour tes 100 EUR (decision et execution par Glenden, jamais par l'agent) : **aucune idée solide aujourd'hui.** Les trois ci-dessous sont seulement à surveiller. Le gestionnaire de risque met son veto à toute ouverture maintenant.
-  - **NAS100 (Nasdaq) achat (long) | verdict : a surveiller**
-    - Mon analyse : hausse, confiance moyenne, 1d et 4h dans le même sens, pas encore de cassure | Autres analystes : donnée indisponible | Traders MoonX : pas de direction visible
-    - Entree 28084,50 | Stop loss 27110,28 | Take profit 31007,15 | Pour tes 100 EUR : quantite 0,00010074 contrat, perte si stop loss 0,10 USDT, gain si take profit 0,29 USDT
-    - En trois take profit : 29 545,83 (40 %), 31 007,15 (30 %), 32 468,48 (30 %). Position : 2,83 USDT.
-  - **XAUUSD (or) vente (short) | verdict : a surveiller**
-    - Mon analyse : neutre à baissier, confiance faible, le 4h ne confirme pas encore | Autres analystes : partagés (The Star, 24/12) | Traders MoonX : pas de direction visible
-    - Entree 3567,93 | Stop loss 3692,82 | Take profit 3193,24 | Pour tes 100 EUR : quantite 0,00078603 once, perte si stop loss 0,10 USDT, gain si take profit 0,29 USDT
-    - En trois take profit : 3 380,58 (40 %), 3 193,24 (30 %), 3 005,90 (30 %). Position : 2,80 USDT.
-  - **SPX500 (S&P 500) achat (long) | verdict : a surveiller**
-    - Mon analyse : hausse, cassure faite de peu, mais le prix monte trop vite en 4h | Autres analystes : donnée indisponible | Traders MoonX : pas de direction visible
-    - Entree 7429,90 | Stop loss 7271,47 | Take profit 7905,18 | Pour tes 100 EUR : quantite 0,00060881 contrat, perte si stop loss 0,10 USDT, gain si take profit 0,28 USDT
-    - En trois take profit : 7 667,54 (40 %), 7 905,18 (30 %), 8 142,82 (30 %). Position : 4,52 USDT. Au prix actuel (7 433), le gain possible tombe à 2,92 fois le risque : le minimum est 3, donc c'est refusé.
-  - **L'ordre pas à pas, pour les trois :** ne passe aucun ordre ce week-end. Atteindre le prix d'entrée ne suffit pas : il faut un nouveau contrôle dans un prochain brief. Si une idée est validée et que tu la choisis : ordre au marché (market), marge isolée (isolated), levier 1, stop loss et take profit posés dès l'ouverture. Vérifie la taille minimale d'ordre MoonX, que je n'ai pas pu contrôler. Si elle est plus grande, ne prends pas le trade.
-  - Nasdaq et S&P 500 bougent ensemble : jamais les deux à la fois. Une seule position réelle au total.
-- Copy trading : aucun candidat, sur 13 traders futures et 3 traders forex suivis. L'agent ne lance jamais de copie : c'est ta décision, avec les règles de `config/strategie.json`.
-- Nouveaux trades fictifs : aucun, parce qu'aucun marché n'a de signal valide, et que tout est fermé sauf la crypto.
+- Idees pour tes 100 EUR (decision et execution par Glenden, jamais par l'agent) : **aucune idée de trade réel.** Ton plan de risque est au rouge : arrêt du réel et pause de 24 h. La seule chose à faire concerne la position déjà ouverte. **1.** Ferme l'achat BTC x20 dans MoonX, ou au minimum pose un stop loss. **2.** Arrête les 9 copies de traders, sinon de nouveaux trades peuvent s'ouvrir. **3.** Si tu n'as pas lancé ces copies toi-même, change ton mot de passe MoonX et coupe les accès connectés.
+- Copy trading : aucun candidat ne passe les filtres, sur 13 traders futures et 3 traders forex suivis. Pourtant 9 copies tournent (détail en section 5). Tes règles disent : un seul trader à la fois, choisi parmi les candidats, avec au plus 20 % du capital. L'agent ne lance et n'arrête jamais de copie : c'est à toi de le faire.
+- Nouveaux trades fictifs : aucun. Le S&P 500 a un signal valide, mais son marché est fermé. À réévaluer lundi avec un prix frais et l'accord du gestionnaire de risque.
 - Positions fictives gerees : aucune position ouverte.
-- Scenarios a surveiller pour Glenden (niveaux d'entree, d'invalidation et d'objectif, pour decision humaine) :
-  - **Nasdaq, or et S&P 500 :** voir les idées ci-dessus. À recalculer lundi, car le prix peut sauter à la réouverture.
-  - **BTC et ETH :** pas de plan. BTC bute sur la zone 50 000 à 50 700 $. En dessous, la moyenne 50 en 4h (47 467) est le premier niveau à regarder.
-  - **Euro-dollar, vente (short), hors de tes marchés réels, suivi seulement :** prix d'entrée 1,06628, stop loss 1,07378, take profit 1,04378.
+- Scenarios a surveiller pour Glenden (niveaux d'entree, d'invalidation et d'objectif, pour decision humaine), **en fictif seulement** :
+  - **S&P 500, achat (long) :** prix d'entrée 7 433, stop loss 7 255,01, take profit 7 966,98. À recalculer lundi, car le prix peut sauter à la réouverture.
+  - **Nasdaq, achat (long) :** seulement après une clôture 1d au-dessus de 28 084,50. Stop loss 27 101,13, take profit 31 034,61. Jamais en même temps que le S&P 500 : ils bougent ensemble.
+  - **Or, vente (short) :** seulement après une clôture 1d sous 3 567,93. Stop loss 3 691,16, take profit 3 198,22.
+  - **Euro-dollar, vente (short) :** seulement après une clôture 1d sous 1,06628. Stop loss 1,07364, take profit 1,04419.
+  - Pas de calcul de taille pour tes 100 EUR : le réel est à l'arrêt.
 
 ## 4. Journal fictif
 - Equity fictive : 995,85 USDT (capital de depart 1000) | positions ouvertes : 0
@@ -120,11 +105,17 @@ Pour l'or, le Nasdaq, le S&P 500, l'euro-dollar et le pétrole, MoonX n'a pas as
 - Positions ouvertes : aucune.
 
 ## 5. Compte MoonX reel
-- Plan de risque : **feu orange**. Tu as 2 pertes réelles d'affilée : encore une et c'est la suspension. Nouveau trade autorisé par le plan, mais aucune idée n'est prête. Risque maximum par trade : 0,10 USDT (0,25 %). Levier x2 au plus, en marge isolée.
-- Solde unifie : 39,97 USDT, entièrement libre | positions ouvertes : aucune.
-- Garde-fou 24 h : résultat réel des 24 dernières heures 0 USDT / seuil de pause 4,04 USDT / pas de pause (fin de pause : aucune).
-- Semaine : -0,41 USDT pour une limite de -1,60 USDT. Le compte est à 1,2 % sous son plus haut (40,45 USDT).
-- Commentaire de risque : aucun argent n'est exposé. Avec 2 pertes d'affilée, attendre un vrai signal est le bon choix.
-- **Réglage de sécurité toujours à corriger :** ici, les outils MoonX s'appellent `mcp__MoonX-MCP__...` (tiret). Les interdictions de `.claude/settings.json` visent `mcp__MoonX_MCP__...` (tiret bas). Les outils d'ordre ne sont donc pas interdits à leur nom exact. Je ne les ai pas utilisés. Il faut ajouter le nouveau nom à la liste.
+- Plan de risque : **feu ROUGE, nouveau trade interdit.** Arrêt du réel : le compte est à 25,75 % sous son plus haut (40,45 USDT). Retour au réel seulement après 20 trades fictifs fermés avec un résultat positif (0 pour l'instant).
+- Garde-fou 24 h : PAUSE OBLIGATOIRE jusqu'au lundi 28 décembre à 1 h 30. Résultat réel des 24 dernières heures : -6,82 USDT / seuil de pause 4,04 USDT.
+- Solde unifie : 29,95 USDT, dont 29,88 bloqués en mise et 0,07 libre | positions ouvertes : 1. Le solde était de 39,97 USDT hier matin.
+- **Position ouverte :** BTC achat (long), prix d'entrée 49 268,42 $, levier x20 (ton maximum est x2), mise 29,88 USDT, marge isolée, taille d'environ 598 USDT. Aucun stop loss, aucun take profit. Ouverte aujourd'hui à 6 h 45. Gain ou perte en cours : environ 0 USDT à 7 h 34.
+- **Perte possible :** estimation de la liquidation vers 47 040 $, soit environ 4,5 % plus bas. Tu perdrais alors presque tout le compte. Vérifie le prix exact dans MoonX. Le BTC est déjà passé sous ce niveau le 24/12 (plus bas à 46 889,68 $).
+- **Trades fermés depuis hier soir :** 7, dont 6 perdants, en levier x20 ou x25. AVAX -0,67, LINK -1,18, INJ -2,33, ETH -1,01, LINK +0,36, SOL -0,57, BTC -1,42 USDT.
+- **Origine très probable : le copy trading.** 9 copies ont été lancées hier entre 19 h 24 et 19 h 26, et tous ces trades sont venus après. MoonX ne relie pas chaque trade à une copie, donc ce n'est pas prouvé.
+  - Futures, 10 USDT par trade avec le même levier que le trader : WAGMIKing, GhostTrader, KillerApe, French100x.
+  - Forex, 0,01 lot par trade : BrainWake, 0xFx, Alpha13, French100x, seireos. Elles n'ont encore rien copié.
+- Pertes de la journée : -6,15 USDT (limite -0,45). Pertes de la semaine : -7,22 USDT (limite -1,20). 2 pertes réelles d'affilée.
+- Commentaire de risque : le compte entier dépend d'un seul trade sans protection. Ne remets pas d'argent pour te refaire.
+- **Réglage de sécurité toujours à corriger :** ici, les outils MoonX s'appellent `mcp__MoonX-MCP__...` (tiret). Les interdictions de `.claude/settings.json` visent `mcp__MoonX_MCP__...` (tiret bas). Les outils d'ordre ne sont donc pas interdits à leur nom exact. Je ne les ai pas utilisés.
 
 _AUCUN ORDRE REEL n'a ete passe par l'agent. Ce brief est une analyse, pas un conseil en investissement._

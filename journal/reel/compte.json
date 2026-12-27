@@ -1,11 +1,10 @@
 {
-  "maj": "2026-12-26T16:50:51+00:00",
+  "maj": "2026-12-27T06:34:17+00:00",
   "overview": {
-    "spotBalances": {
-      "USDT": 39.9689
-    },
+    "spotBalances": {},
     "futuresBalances": {
-      "LOCKED_MARGIN": 0
+      "LOCKED_MARGIN": 29.88,
+      "USDT": 0.0742
     },
     "forexWallet": {
       "balance": 0,
@@ -18,20 +17,44 @@
     },
     "unifiedBalance": {
       "enabled": true,
-      "total": 39.9689,
+      "total": 29.9542,
       "availableFor": {
-        "spot": 39.9689,
-        "futures": 39.9689,
-        "forex": 39.9689
-      }
+        "spot": 0.0742,
+        "futures": 0.0742,
+        "forex": 0.0742
+      },
+      "note": "This account uses the Unified Balance: one USDT balance across spot, futures and forex. The open_* tools move what an order needs into its wallet automatically — size orders against availableFor."
     }
   },
-  "positions_futures": [],
+  "positions_futures": [
+    {
+      "_id": "6b30a5f777bdfb9a7805a50c",
+      "memberId": "ahoglenden@gmail.com",
+      "tokenAddress": "BTC",
+      "symbol": "BTC",
+      "side": "long",
+      "size": 0.012129473138249636,
+      "entryPrice": 49268.421899999994,
+      "leverage": 20,
+      "margin": 29.880000000000003,
+      "marginMode": "isolated",
+      "orderType": "market",
+      "status": "open",
+      "createdAt": "2026-12-27T05:45:27.598Z",
+      "updatedAt": "2026-12-27T06:33:48.502Z",
+      "maintenanceMarginRateAtOpen": 0.005,
+      "mode": "futures",
+      "__v": 0,
+      "liquidationWarningsFired": [],
+      "markPrice": 49275.3,
+      "unrealizedPnl": 0.08342772919230397
+    }
+  ],
   "positions_forex": [],
   "tpsl_futures": [],
   "resume": {
-    "solde_unifie_usdt": 39.9689,
+    "solde_unifie_usdt": 29.9542,
     "forex_equity": 0,
-    "positions_ouvertes": 0
+    "positions_ouvertes": 1
   }
 }
