@@ -2,7 +2,11 @@
   "BTC": {
     "symbole": "BTC",
 <<<<<<< HEAD
+<<<<<<< HEAD
     "prix": 49299.36,
+=======
+    "prix": 49267.22,
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
 =======
     "prix": 49267.22,
 >>>>>>> d16763a (Plan de la semaine 2026-12-27)
@@ -19,6 +23,7 @@
     "reel": true,
     "notes": [
 <<<<<<< HEAD
+<<<<<<< HEAD
       "pas de cassure : il faut une cloture 1d sous 42 507,00 (a 13,8 % du prix)"
     ],
     "evalue_le": "2026-12-27T06:34:37+00:00"
@@ -27,6 +32,8 @@
     "symbole": "ETH",
     "prix": 1580.04,
 =======
+=======
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
       "pas de cassure : il faut une cloture 1d sous 42 507,00 (a 13,7 % du prix)"
     ],
     "evalue_le": "2026-12-27T06:10:00+00:00"
@@ -34,6 +41,9 @@
   "ETH": {
     "symbole": "ETH",
     "prix": 1578.87,
+<<<<<<< HEAD
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
+=======
 >>>>>>> d16763a (Plan de la semaine 2026-12-27)
     "sens": "short",
     "verdict": "pas de setup",
@@ -50,7 +60,11 @@
       "pas de cassure : il faut une cloture 1d sous 1 304,55 (a 17,4 % du prix)"
     ],
 <<<<<<< HEAD
+<<<<<<< HEAD
     "evalue_le": "2026-12-27T06:34:38+00:00"
+=======
+    "evalue_le": "2026-12-27T06:10:00+00:00"
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
 =======
     "evalue_le": "2026-12-27T06:10:00+00:00"
 >>>>>>> d16763a (Plan de la semaine 2026-12-27)
@@ -74,7 +88,11 @@
       "hors de tes marches reels : information seulement"
     ],
 <<<<<<< HEAD
+<<<<<<< HEAD
     "evalue_le": "2026-12-27T06:34:38+00:00"
+=======
+    "evalue_le": "2026-12-27T06:10:01+00:00"
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
 =======
     "evalue_le": "2026-12-27T06:10:01+00:00"
 >>>>>>> d16763a (Plan de la semaine 2026-12-27)
@@ -103,7 +121,11 @@
       "pas de cassure : il faut une cloture 1d sous 3 567,93 (a 1,9 % du prix)"
     ],
 <<<<<<< HEAD
+<<<<<<< HEAD
     "evalue_le": "2026-12-27T06:34:38+00:00"
+=======
+    "evalue_le": "2026-12-27T06:10:01+00:00"
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
 =======
     "evalue_le": "2026-12-27T06:10:01+00:00"
 >>>>>>> d16763a (Plan de la semaine 2026-12-27)
@@ -127,7 +149,11 @@
       "hors de tes marches reels : information seulement"
     ],
 <<<<<<< HEAD
+<<<<<<< HEAD
     "evalue_le": "2026-12-27T06:34:38+00:00"
+=======
+    "evalue_le": "2026-12-27T06:10:01+00:00"
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
 =======
     "evalue_le": "2026-12-27T06:10:01+00:00"
 >>>>>>> d16763a (Plan de la semaine 2026-12-27)
@@ -156,7 +182,11 @@
       "pas de cassure : il faut une cloture 1d au-dessus de 28 084,50 (a 0,3 % du prix)"
     ],
 <<<<<<< HEAD
+<<<<<<< HEAD
     "evalue_le": "2026-12-27T06:34:38+00:00"
+=======
+    "evalue_le": "2026-12-27T06:10:01+00:00"
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
 =======
     "evalue_le": "2026-12-27T06:10:01+00:00"
 >>>>>>> d16763a (Plan de la semaine 2026-12-27)
@@ -186,17 +216,23 @@
       "hors de la fenetre d'entree (lundi-vendredi 9 h-16 h) : attends l'ouverture de Londres"
     ],
 <<<<<<< HEAD
+<<<<<<< HEAD
     "evalue_le": "2026-12-27T06:34:38+00:00"
   },
   "EURUSD": {
     "symbole": "EURUSD",
     "prix": 1.0703749999999999,
 =======
+=======
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
     "evalue_le": "2026-12-27T06:10:01+00:00"
   },
   "EURUSD": {
     "symbole": "EURUSD",
     "prix": 1.07038,
+<<<<<<< HEAD
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
+=======
 >>>>>>> d16763a (Plan de la semaine 2026-12-27)
     "sens": "short",
     "verdict": "a surveiller",
@@ -220,7 +256,11 @@
       "hors de tes marches reels : information seulement"
     ],
 <<<<<<< HEAD
+<<<<<<< HEAD
     "evalue_le": "2026-12-27T06:34:39+00:00"
+=======
+    "evalue_le": "2026-12-27T06:10:01+00:00"
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
 =======
     "evalue_le": "2026-12-27T06:10:01+00:00"
 >>>>>>> d16763a (Plan de la semaine 2026-12-27)
@@ -244,7 +284,11 @@
       "hors de tes marches reels : information seulement"
     ],
 <<<<<<< HEAD
+<<<<<<< HEAD
     "evalue_le": "2026-12-27T06:34:39+00:00"
+=======
+    "evalue_le": "2026-12-27T06:10:01+00:00"
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
 =======
     "evalue_le": "2026-12-27T06:10:01+00:00"
 >>>>>>> d16763a (Plan de la semaine 2026-12-27)
