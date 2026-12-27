@@ -532,6 +532,180 @@
         "15m": 7
       },
       "evalue_le": "2026-12-27T09:51:51+00:00"
+    },
+    {
+      "symbole": "DOT",
+      "prix": 0.539,
+      "date": "2026-12-27",
+      "heure": "15:51",
+      "jour": "dimanche",
+      "version_strategie": "2026-12-26",
+      "sens": "short",
+      "tendance_1d": "baisse",
+      "verdict": "setup valide",
+      "conditions": {
+        "pas_contre_1d": true,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": true,
+        "repli_15m": true,
+        "elan_15m": true,
+        "elan_1h": false,
+        "force_1h": true,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": true,
+      "bonus": 4,
+      "score": {
+        "total": 85,
+        "detail": {
+          "tendance": 20,
+          "structure": 20,
+          "momentum": 10,
+          "volume": 0,
+          "liquidite": 10,
+          "multi_timeframe": 15,
+          "rendement_risque": 10
+        },
+        "note_volume": "volume 15 min a 57 % de la moyenne",
+        "lecture": "interessante"
+      },
+      "volatilite_anormale": false,
+      "conditions_manquantes": [],
+      "plan": {
+        "type": "au prix",
+        "entree": 0.539,
+        "stop": 0.54352,
+        "cible": 0.52544,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.84,
+        "distance_stop_atr_1h": 0.87,
+        "stop_loss": "stop loss au-dessus du sommet 15 min de 0.543",
+        "plus_1r": 0.53448,
+        "plus_2r": 0.52996,
+        "take_profits": [
+          {
+            "nom": "TP1",
+            "prix": 0.53222,
+            "r": 1.5,
+            "part_pct": 40
+          },
+          {
+            "nom": "TP2",
+            "prix": 0.52544,
+            "r": 3.0,
+            "part_pct": 30
+          },
+          {
+            "nom": "TP3",
+            "prix": 0.51865,
+            "r": 4.5,
+            "part_pct": 30
+          }
+        ]
+      },
+      "session": "session ouverte (US 15:45-19:00)",
+      "session_nom": "US",
+      "fictif_seulement": true,
+      "filtres": [],
+      "atr_1h_pct": 0.97,
+      "age_bougies_min": {
+        "1d": 892,
+        "4h": 172,
+        "1h": 52,
+        "15m": 7
+      },
+      "evalue_le": "2026-12-27T14:51:43+00:00"
+    },
+    {
+      "symbole": "AVAX",
+      "prix": 5.786,
+      "date": "2026-12-27",
+      "heure": "15:51",
+      "jour": "dimanche",
+      "version_strategie": "2026-12-26",
+      "sens": "short",
+      "tendance_1d": "baisse",
+      "verdict": "pas de setup",
+      "conditions": {
+        "pas_contre_1d": true,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": false,
+        "repli_15m": true,
+        "elan_15m": false,
+        "elan_1h": false,
+        "force_1h": true,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": false,
+      "bonus": 3,
+      "score": {
+        "total": 70,
+        "detail": {
+          "tendance": 20,
+          "structure": 10,
+          "momentum": 5,
+          "volume": 10,
+          "liquidite": 10,
+          "multi_timeframe": 15,
+          "rendement_risque": 0
+        },
+        "note_volume": "volume 15 min a 146 % de la moyenne",
+        "lecture": "a surveiller"
+      },
+      "volatilite_anormale": false,
+      "conditions_manquantes": [
+        "Un creux (achat) ou un sommet (vente) récent en 15 min permet un stop loss proche : entre 0,3 et 1 ATR 1 h, et assez loin pour que les frais restent sous 25 % du risque."
+      ],
+      "plan": {
+        "type": "au prix",
+        "entree": 5.786,
+        "stop": 5.82689,
+        "cible": 5.66334,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.71,
+        "distance_stop_atr_1h": 1.05,
+        "stop_loss": "stop loss au-dessus du sommet 15 min de 5.823 : trop loin (1.05 ATR 1h, max 1.0)",
+        "plus_1r": 5.74511,
+        "plus_2r": 5.70422,
+        "take_profits": [
+          {
+            "nom": "TP1",
+            "prix": 5.72467,
+            "r": 1.5,
+            "part_pct": 40
+          },
+          {
+            "nom": "TP2",
+            "prix": 5.66334,
+            "r": 3.0,
+            "part_pct": 30
+          },
+          {
+            "nom": "TP3",
+            "prix": 5.60201,
+            "r": 4.5,
+            "part_pct": 30
+          }
+        ]
+      },
+      "session": "session ouverte (US 15:45-19:00)",
+      "session_nom": "US",
+      "fictif_seulement": true,
+      "filtres": [],
+      "atr_1h_pct": 0.67,
+      "age_bougies_min": {
+        "1d": 892,
+        "4h": 172,
+        "1h": 52,
+        "15m": 7
+      },
+      "evalue_le": "2026-12-27T14:51:46+00:00"
     }
   ],
   "tris": [
@@ -642,6 +816,62 @@
         {
           "symbole": "SUI",
           "raison": "contre la tendance de fond (baisse en 1d)"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "heure": "15:50",
+      "a_analyser": [
+        {
+          "symbole": "DOT",
+          "force": 1.1,
+          "position_ouverte": false,
+          "marche_reel": false
+        },
+        {
+          "symbole": "AVAX",
+          "force": 0.5,
+          "position_ouverte": false,
+          "marche_reel": false
+        }
+      ],
+      "ecartes": [
+        {
+          "symbole": "BTC",
+          "raison": "contre la tendance de fond (baisse en 1d)"
+        },
+        {
+          "symbole": "ETH",
+          "raison": "contre la tendance de fond (baisse en 1d)"
+        },
+        {
+          "symbole": "SOL",
+          "raison": "contre la tendance de fond (baisse en 1d)"
+        },
+        {
+          "symbole": "BNB",
+          "raison": "contre la tendance de fond (baisse en 1d)"
+        },
+        {
+          "symbole": "DOGE",
+          "raison": "pas de tendance 4h claire"
+        },
+        {
+          "symbole": "ADA",
+          "raison": "pas de tendance 4h claire"
+        },
+        {
+          "symbole": "LINK",
+          "raison": "contre la tendance de fond (baisse en 1d)"
+        },
+        {
+          "symbole": "LTC",
+          "raison": "contre la tendance de fond (baisse en 1d)"
+        },
+        {
+          "symbole": "SUI",
+          "raison": "pas de tendance 4h claire"
         }
       ]
     }
