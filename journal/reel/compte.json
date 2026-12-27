@@ -1,10 +1,10 @@
 {
-  "maj": "2026-12-27T08:50:44+00:00",
+  "maj": "2026-12-27T09:50:42+00:00",
   "overview": {
     "spotBalances": {},
     "futuresBalances": {
-      "LOCKED_MARGIN": 20.916,
-      "USDT": 10.8078
+      "LOCKED_MARGIN": 10.24884,
+      "USDT": 23.6137
     },
     "forexWallet": {
       "balance": 0,
@@ -17,11 +17,11 @@
     },
     "unifiedBalance": {
       "enabled": true,
-      "total": 31.7238,
+      "total": 33.8625,
       "availableFor": {
-        "spot": 10.8078,
-        "futures": 10.8078,
-        "forex": 10.8078
+        "spot": 23.6137,
+        "futures": 23.6137,
+        "forex": 23.6137
       }
     }
   },
@@ -29,22 +29,22 @@
     {
       "symbol": "BTC",
       "side": "long",
-      "size": 0.008490631196774744,
+      "size": 0.0041604092864196245,
       "entryPrice": 49268.4219,
       "leverage": 20,
-      "margin": 20.916,
+      "margin": 10.24884,
       "marginMode": "isolated",
       "status": "open",
       "createdAt": "2026-12-27T05:45:27.598Z",
-      "markPrice": 49792.2,
-      "unrealizedPnl": 4.447206676047428,
-      "mode": "futures"
+      "mode": "futures",
+      "markPrice": 49724.6,
+      "unrealizedPnl": 1.8978876035012793
     }
   ],
   "positions_forex": [],
   "tpsl_futures": [],
   "resume": {
-    "solde_unifie_usdt": 31.7238,
+    "solde_unifie_usdt": 33.8625,
     "forex_equity": 0,
     "positions_ouvertes": 1
   }
