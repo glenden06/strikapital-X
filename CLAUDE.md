@@ -84,7 +84,7 @@ Procedure : skill `/daytrade` (`preparation`, `scan`, `cloture`). Trades fictifs
   garde-fou, scenarios, calculatrice de taille, journaux). Jamais de bouton d'ordre, de depot ni de wallet.
 - `scripts/mobile.py` : genere `dashboard/mobile/index.html` (modele `scripts/mobile_template.html`), app mobile privee
   publiee sur claude.ai (slug dans `config/mobile.json`) : prix MoonX en direct et chat, outils MoonX de lecture seulement.
-- `scripts/telegram.py` : envoi du resume du brief et du dashboard (piece jointe) a Glenden sur Telegram (token dans la variable
+- `scripts/telegram.py` : envoi du resume du brief, des news en images (`news --fichier journal/news/AAAA-MM-JJ.json`) et du dashboard (piece jointe) a Glenden sur Telegram (token dans la variable
   d'environnement `TELEGRAM_BOT_TOKEN`, jamais dans le projet ; chat_id dans `config/telegram.json`).
 - `journal/briefs/AAAA-MM-JJ.md` : un brief par jour. `DERNIER_BRIEF.md` a la racine = copie du dernier.
 - `journal/signaux/AAAA-MM-JJ.json` : signaux structures du jour.
@@ -128,6 +128,12 @@ Dans tout ce que lit Glenden (brief, Telegram, dashboard, app mobile, reponses),
 - Phrases courtes, une idee par phrase. Pas de mots comme "these", "invalidation", "setup", "notionnel" sans
   les expliquer ("these invalidee" = "la raison du trade n'est plus vraie").
 Les noms de champs JSON et les options des scripts (`--stop`, `--cible`) ne changent pas.
+
+Telegram (decide le 27/12) : messages aeres, une info par ligne, emojis fixes pour que Glenden reconnaisse tout d'un coup d'oeil :
+☀️ brief, 📰 news (avec image : `telegram.py news`), 💬 phrase du jour, 💡 idee, 🟢 conditions reunies / 🟡 a surveiller,
+📈 achat (long) / 📉 vente (short), 🎯 prix d'entree, 🛑 stop loss, 💰 take profit, 📦 quantite, ⚙️ levier, ⏰ evenement a risque,
+⛔ pause ou pas de trade, 🔁 trade de l'agent a copier, ✏️ stop loss / take profit a reproduire, ✅ trade gagnant / ❌ perdant,
+🧪 fictif, 💼 compte reel, ⚠️ attention, 🤖 rappel "aucun ordre passe par l'agent". Pas plus de 2 emojis par ligne.
 
 ## App mobile (artefact claude.ai)
 

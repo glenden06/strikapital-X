@@ -242,8 +242,23 @@ Le script lit la section 3 du brief : garde exactement les lignes `Entree ... | 
 Puis `python -I scripts/telegram.py dashboard --mobile` (apres l'etape 7a bis) : envoie l'app mobile regeneree en piece jointe, avec le lien de la page claude.ai (consultation
 sur telephone).
 Si la sortie est `{"erreur": ...}` (Telegram non configure, chat_id absent, reseau), tu reessaies une fois,
-puis tu notes "Telegram : non envoye (raison)" dans le message final et tu continues. Tu n'envoies rien
-d'autre sur Telegram que ce resume et le dashboard.
+puis tu notes "Telegram : non envoye (raison)" dans le message final et tu continues.
+
+## Etape 7c : les news du jour en images sur Telegram
+
+Avec les news retenues a l'etape des news (au plus 5, les plus utiles pour les marches suivis, datees de moins de 3 jours) :
+1. Pour chaque news, ouvre l'article avec WebFetch et demande l'URL de son image principale (balise `og:image`
+   ou `twitter:image`). Garde-la seulement si c'est une URL `https://` lue sur la page ; sinon laisse `"image": ""`
+   (Telegram affichera alors l'apercu de l'article avec sa propre image). N'invente jamais une URL d'image.
+2. Ecris `journal/news/<date>.json` :
+   `{"date": "AAAA-MM-JJ", "news": [{"titre": "...", "resume": "2 phrases simples", "impact": "ce que ca peut changer
+   pour tes marches, une phrase", "source": "nom du site", "date": "AAAA-MM-JJ", "lien": "https://...", "image": "https://... ou vide",
+   "categorie": "crypto|indices|or|petrole|forex|banques centrales|geopolitique", "marches": ["BTC", ...]}]}`.
+   Titre et resume en francais simple (vocabulaire de CLAUDE.md), sans prix invente.
+3. `python -I scripts/telegram.py news --fichier journal/news/<date>.json` : le script jette les news de plus de 3 jours ou
+   sans lien https, envoie un titre puis une photo par news avec sa legende (emoji de categorie, resume, impact, marches,
+   source, date, lien). `--apercu` affiche sans envoyer. Erreur : reessaie une fois puis note-la.
+Tu n'envoies rien d'autre sur Telegram que ce resume, les news et le dashboard.
 
 ## Etape 8 : message final
 

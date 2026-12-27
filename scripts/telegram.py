@@ -13,6 +13,8 @@ Usage :
   python -I scripts/telegram.py dashboard [--mobile]  # envoie dashboard/index.html (ou l'app mobile) en piece jointe
   python -I scripts/telegram.py envoyer --texte "..." | --fichier CHEMIN [--apercu]
       (texte mis en forme en HTML ; un fichier de journal/semaine/ est envoye en resume court)
+  python -I scripts/telegram.py news --fichier journal/news/AAAA-MM-JJ.json [--apercu]
+      (une news = une photo avec sa legende ; sans image, apercu de l'article avec sa grande image)
 """
 import argparse
 import html
@@ -218,9 +220,11 @@ def bloc_idee(i):
     """Une idee en 3 lignes : nom, prix d'entree, stop loss / take profit. Le detail reste replie."""
     pret = i["verdict"].lower().startswith("conditions r")
     e, s, c = (propre(x) for x in i["niveaux"])
-    lignes = [f"{'🟢' if pret else '🟡'} <b>{propre(i['nom'])}</b> · {propre(i['verdict'])}",
-              f"Entrée <b>{e}</b>",
-              f"Stop loss {s} (−{propre(i['perte'])}) · Take profit {c} (+{propre(i['gain'])})"]
+    sens = "📈" if re.search(r"achat|long", i["nom"], re.I) else "📉"
+    lignes = [f"{'🟢' if pret else '🟡'} {sens} <b>{propre(i['nom'])}</b> · {propre(i['verdict'])}",
+              f"🎯 Prix d'entrée <b>{e}</b>",
+              f"🛑 Stop loss {s} → −{propre(i['perte'])}",
+              f"💰 Take profit {c} → +{propre(i['gain'])}"]
     ordre = next((d for d in i["details"] if d.startswith("L'ordre")), "")
     attention = [d for d in i["details"] if d.startswith("Attention")]
     # Les conditions d'annulation et mises en garde restent visibles, jamais repliees.
@@ -231,10 +235,10 @@ def bloc_idee(i):
         elif ph:
             etapes.append(ph)
     lignes += [f"⚠️ {propre(a)}" for a in attention]
-    replie = [f"Quantité : {propre(i['quantite'])}"]
+    replie = [f"📦 Quantité : {propre(i['quantite'])}"]
     replie += [propre(d).replace(" | ", "\n") for d in i["details"] if d.startswith("Mon analyse")]
     if etapes:
-        replie.append("L'ordre pas à pas : " + propre(" ".join(etapes)))
+        replie.append("🧭 L'ordre pas à pas : " + propre(" ".join(etapes)))
     lignes.append("<blockquote expandable>" + "\n\n".join(replie) + "</blockquote>")
     return "\n".join(lignes)
 
@@ -243,10 +247,10 @@ def resume_brief(txt):
     """Message Telegram court : la phrase du jour, les idees en 3 lignes, 4 dates, le compte en une ligne."""
     m = re.match(r"# Brief Strikapital X du (\S+) \((\w+), ([\d:]+)", txt)
     titre = f"{majuscule(m.group(2))} {m.group(1)[8:]}/{m.group(1)[5:7]} · {m.group(3)}" if m else ""
-    blocs = ["📊 <b>Strikapital X</b>" + (f" · {titre}" if titre else "")]
+    blocs = ["☀️ <b>Brief Strikapital X</b>" + (f" · {titre}" if titre else "")]
     m = re.search(r"\*\*En une phrase :\*\*(.*)", txt)
     if m:
-        blocs[0] += "\n" + majuscule(propre(m.group(1)))
+        blocs[0] += "\n\n💬 " + majuscule(propre(m.group(1)))
 
     s1 = section(txt, "## 1. Contexte et news")
     s3 = section(txt, "## 3. Decisions du jour")
@@ -256,35 +260,35 @@ def resume_brief(txt):
     garde = puce(s5, "Garde-fou")[0]
     pause = bool(re.search(r"pause obligatoire", s5, re.I) and not re.search(r"pas de pause", garde, re.I))
     if pause:
-        blocs.append(f"🛑 <b>PAUSE</b>\n{propre(garde)}")
+        blocs.append(f"⛔ <b>PAUSE : pas de trade réel</b>\n{propre(garde)}")
 
     idees, notes = lire_idees(s3)
     if idees is None:  # modele non suivi : on envoie tout plutot que d'omettre une information
         blocs.append("💡 <b>Décisions du jour</b>")
         blocs += [propre(l) for l in s3.splitlines() if l.strip()]
     elif idees:
-        blocs.append("💡 <b>Idées</b> · <i>tu décides, tu exécutes</i>")
+        blocs.append("💡 <b>Les idées du jour</b> · <i>tu décides, tu exécutes</i>")
         blocs += [bloc_idee(i) for i in idees]
         if notes:
             blocs.append("ℹ️ <b>À lire avant un ordre</b>\n<blockquote expandable>"
                          + "\n\n".join(propre(n) for n in notes) + "</blockquote>")
     else:
-        blocs.append("💡 Aucune idée aujourd'hui.")
+        blocs.append("😴 <b>Aucune idée aujourd'hui.</b> Pas de trade vaut mieux qu'un mauvais trade.")
 
     _, agenda = puce(s1, "Agenda a risque")
     agenda = [re.sub(r"\s*Sources? :.*$", "", re.sub(r"^\s*- ", "", l)).strip() for l in agenda]
     agenda = [a for a in agenda if a and not a.lower().startswith("plus loin")]
     if agenda:
-        blocs.append("📅 <b>À venir</b>\n" + "\n".join(f"• {propre(court(a))}" for a in agenda[:4]))
+        blocs.append("📅 <b>À venir</b>\n" + "\n".join(f"⏰ {propre(court(a))}" for a in agenda[:4]))
 
     solde = re.sub(r",? ?entièrement libre|,? ?tout libre", "", puce(s5, "Solde unifie")[0]).split("·")[0].split("|")[0]
     eq = re.split(r"\s*\(|\s*\|", puce(s4, "Equity fictive")[0])[0]
     ligne = "💼 " + (propre(solde.strip().rstrip(".")) or "solde : donnée indisponible")
-    ligne += " · " + ("pause en cours" if pause else "pas de pause")
+    ligne += " · " + ("⛔ pause en cours" if pause else "✅ pas de pause")
     if eq:
-        ligne += f"\n🧪 Fictif : {propre(eq)}"
+        ligne += f"\n🧪 Journal fictif : {propre(eq)}"
     blocs.append(ligne)
-    blocs.append("<i>Aucun ordre passé par l'agent. Analyse, pas un conseil.</i>")
+    blocs.append("🤖 <i>Aucun ordre passé par l'agent. Analyse, pas un conseil en investissement.</i>")
     return blocs
 
 
@@ -308,7 +312,7 @@ def resume_semaine(txt):
             for x in cles[:4]))
     hs = [re.sub(r"^- ", "", x) for x in section(txt, "## Heures sans nouveau trade").splitlines() if x.startswith("- ")]
     if hs:
-        blocs.append("⛔ <b>Pas de nouveau trade</b>\n" + "\n".join("• " + propre(court(re.sub(r"\s*\([^)]*\)", "", x).rstrip("."), 100)) for x in hs[:3]))
+        blocs.append("⛔ <b>Pas de nouveau trade</b>\n" + "\n".join("🕐 " + propre(court(re.sub(r"\s*\([^)]*\)", "", x).rstrip("."), 100)) for x in hs[:3]))
     vus = []
     for x in section(txt, "## Niveaux à surveiller").splitlines():
         n = re.match(r"^- \*\*(.+?) \(([^)]*)\) ?:\*\*\s*(achat|vente)[^.]*\.\s*Verdict : ([^.(]+)", x)
@@ -318,7 +322,7 @@ def resume_semaine(txt):
         niv = f"entrée {e.group(1).strip(' ,.')} · stop loss {sl.group(1).strip(' ,.')} · take profit {tp.group(1).strip(' ,.')}" if e and sl and tp else ""
         vus.append(f"{'🟢' if 'valide' in n.group(4) else '🟡'} <b>{propre(n.group(1))}</b> · {n.group(3)}" + (f"\n{propre(niv)}" if niv else ""))
     blocs.append("🎯 <b>À surveiller</b>\n" + ("\n".join(vus) if vus else "Rien cette semaine pour l'instant."))
-    blocs.append("<i>Plan complet dans l'app. Aucun ordre passé par l'agent.</i>")
+    blocs.append("📱 <i>Plan complet dans l'app. Aucun ordre passé par l'agent.</i>")
     return blocs
 
 
@@ -348,6 +352,82 @@ def envoyer_html(messages):
     for m in messages:
         api("sendMessage", {"chat_id": cid, "text": m, "parse_mode": "HTML", "disable_web_page_preview": "true"})
     return len(messages)
+
+
+EMOJI_CAT = {"crypto": "🪙", "indices": "📈", "actions": "📈", "or": "🥇", "metaux": "🥇", "petrole": "🛢️",
+             "forex": "💱", "banques centrales": "🏦", "macro": "🏦", "geopolitique": "🌍"}
+NEWS_MAX, NEWS_AGE_JOURS, LEGENDE_MAX = 5, 3, 1024
+
+
+def _https(u):
+    u = str(u or "").strip()
+    return u if re.match(r"^https://[^\s\"'<>]+$", u) else ""
+
+
+def news_valides(d, aujourdhui):
+    """Garde les news datees de moins de 3 jours (ni futures), avec un lien https. Rien d'invente : un champ manquant est vide."""
+    res, jetees = [], []
+    for n in (d.get("news") or [])[:20]:
+        titre = str(n.get("titre") or "").strip()
+        try:
+            jour = datetime.strptime(str(n.get("date") or "")[:10], "%Y-%m-%d").date()
+        except ValueError:
+            jetees.append(f"{titre[:40]} : date illisible"); continue
+        age = (aujourdhui - jour).days
+        if age < 0 or age >= NEWS_AGE_JOURS:
+            jetees.append(f"{titre[:40]} : date {jour} hors des 3 derniers jours"); continue
+        if not titre or not _https(n.get("lien")):
+            jetees.append(f"{titre[:40] or '?'} : titre ou lien https manquant"); continue
+        res.append({**n, "titre": titre, "jour": jour, "lien": _https(n.get("lien")), "image": _https(n.get("image"))})
+    return res[:NEWS_MAX], jetees
+
+
+def legende_news(n):
+    cat = str(n.get("categorie") or "").lower()
+    emo = next((e for k, e in EMOJI_CAT.items() if k in cat), "📰")
+    marches = ", ".join(str(m) for m in (n.get("marches") or [])[:4])
+    pied = " · ".join(x for x in [f"🏷 {html.escape(marches, quote=False)}" if marches else "",
+                                  f"🗞 {html.escape(str(n.get('source') or 'source ?'), quote=False)}",
+                                  f"📅 {n['jour']:%d/%m}"] if x)
+    impact = str(n.get("impact") or "").strip()
+    corps = html.escape(str(n.get("resume") or "").strip(), quote=False)
+    tete = f"{emo} <b>{html.escape(n['titre'], quote=False)}</b>"
+    lien = f'🔗 <a href="{html.escape(n["lien"])}">Lire l\'article</a>'
+    reste = LEGENDE_MAX - len(tete) - len(pied) - len(lien) - 40 - len(impact)
+    if len(corps) > reste:
+        corps = court(corps, max(60, reste))
+    haut = [x for x in [tete, corps, f"👉 {html.escape(impact, quote=False)}" if impact else ""] if x]
+    return "\n".join(haut) + "\n\n" + pied + "\n" + lien
+
+
+def cmd_news(a):
+    p = Path(a.fichier)
+    if not p.exists():
+        die(f"Fichier absent : {p}")
+    d = json.loads(p.read_text(encoding="utf-8"))
+    auj = datetime.now().date()
+    news, jetees = news_valides(d, auj)
+    jours = ("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
+    tete = f"📰 <b>Les news du jour</b> · {jours[auj.weekday()]} {auj:%d/%m}\n<i>{len(news)} news de moins de 3 jours, sources vérifiées.</i>"
+    if a.apercu:
+        print(tete); [print("\n----- " + ("photo " + n["image"] if n["image"] else "aperçu " + n["lien"]) + "\n" + legende_news(n)) for n in news]
+        out({"ok": True, "news": len(news), "jetees": jetees}); return
+    cid = conf().get("chat_id")
+    if not cid:
+        die("chat_id absent : envoie un message a ton bot puis lance 'telegram.py chat-id'")
+    if not news:
+        out({"ok": True, "news": 0, "jetees": jetees, "note": "aucune news valide : rien envoye"}); return
+    api("sendMessage", {"chat_id": cid, "text": tete, "parse_mode": "HTML", "disable_web_page_preview": "true"})
+    photos, apercus = 0, 0
+    for n in news:
+        cap = legende_news(n)
+        if n["image"] and api("sendPhoto", {"chat_id": cid, "photo": n["image"], "caption": cap, "parse_mode": "HTML"}, tolerant=True):
+            photos += 1; continue
+        # sans image (ou image refusee) : Telegram affiche l'apercu de l'article avec sa grande image au-dessus du texte
+        api("sendMessage", {"chat_id": cid, "text": cap, "parse_mode": "HTML",
+                            "link_preview_options": json.dumps({"url": n["lien"], "prefer_large_media": True, "show_above_text": True})})
+        apercus += 1
+    out({"ok": True, "news": len(news), "photos": photos, "apercus_article": apercus, "jetees": jetees})
 
 
 def cmd_statut(_):
@@ -453,6 +533,7 @@ def main():
     s = sub.add_parser("brief"); s.add_argument("--date"); s.add_argument("--apercu", action="store_true"); s.set_defaults(f=cmd_brief)
     s = sub.add_parser("dashboard"); s.add_argument("--mobile", action="store_true"); s.set_defaults(f=cmd_dashboard)
     s = sub.add_parser("fichier"); s.add_argument("chemin"); s.add_argument("--legende"); s.set_defaults(f=cmd_fichier)
+    s = sub.add_parser("news"); s.add_argument("--fichier", required=True); s.add_argument("--apercu", action="store_true"); s.set_defaults(f=cmd_news)
     s = sub.add_parser("envoyer"); s.add_argument("--texte"); s.add_argument("--fichier"); s.add_argument("--apercu", action="store_true"); s.set_defaults(f=cmd_envoyer)
     a = p.parse_args()
     a.f(a)

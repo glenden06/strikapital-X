@@ -48,7 +48,7 @@ Le journal du jour est `journal/intraday/<date>.md`. Il commence par la ligne
 4. Aucune entree fictive dans ce mode : la premiere session (Europe) ouvre a 9 h (Forex) ou 9 h 15 (le reste).
 5. `python -I scripts/journal.py dates journal/intraday/<date>.md` doit renvoyer `"ok": true` (corrige sinon).
 6. Telegram : ecris un resume TRES court (6 lignes max, pas de detail d'indicateur) dans `journal/intraday/tmp_telegram.txt` :
-   un titre `# Day trading <jour> <JJ/MM>`, une ligne par marche a jouer (`- BTC : vente (short)`, au plus 3), une ligne
+   un titre `# ⚡ Day trading <jour> <JJ/MM>`, une ligne par marche a jouer (`- 📉 BTC : vente (short)`, au plus 3, emojis de CLAUDE.md), une ligne
    heures a eviter, puis "Aucun ordre passe par l'agent." Rien a jouer : une seule ligne "Rien a jouer aujourd'hui" et pourquoi. Controle-le avec
    `journal.py dates`, puis `python -I scripts/telegram.py envoyer --fichier journal/intraday/tmp_telegram.txt`,
    puis supprime le fichier. Erreur Telegram : reessaie une fois, puis note-la et continue.

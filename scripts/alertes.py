@@ -74,23 +74,27 @@ def evenements(agenda, date_brief):
 SENS = {"long": "achat (long)", "short": "vente (short)"}
 
 
+def majuscule(t):
+    return t[:1].upper() + t[1:]
+
+
 def texte_copie(t):
     """Message 'trade de l'agent a copier' : niveaux de l'agent + taille de Glenden, ou pourquoi ne pas copier en reel."""
     e, s, c = t["entree"], t["stop"], t.get("cible")
-    tete = (f"🔁 <b>Trade de l'agent : {t['symbole']} {SENS.get(t['sens'], t['sens'])}</b> (fictif, {t.get('type', 'swing')}).\n"
-            f"Prix d'entrée {fr(e, e)}, stop loss {fr(s, e)}" + (f", take profit {fr(c, e)}" if c else "") + ".\n")
+    tete = (f"🔁 <b>Nouveau trade de l'agent : {t['symbole']} {SENS.get(t['sens'], t['sens'])}</b> {'📈' if t['sens'] == 'long' else '📉'}\n"
+            f"🎯 Prix d'entrée {fr(e, e)}\n🛑 Stop loss {fr(s, e)}\n" + (f"💰 Take profit {fr(c, e)}\n" if c else "") + "\n")
     try:
         r = J.evaluer_risque()
     except Exception as ex:  # compte non synchronise, etc.
         r = {"erreur": str(ex)}
     if r.get("arret_reel"):
         rt = r.get("retour_au_reel") or {}
-        return tete + (f"Ne le copie PAS en réel : ton plan de risque a arrêté le réel (compte à -{str(r.get('baisse_depuis_pic_pct', '?')).replace('.', ',')} % "
+        return tete + (f"🧪 Ne le copie PAS en réel : ton plan de risque a arrêté le réel (compte à -{str(r.get('baisse_depuis_pic_pct', '?')).replace('.', ',')} % "
                        f"depuis son plus haut). Suis-le en fictif : {rt.get('trades_fictifs_depuis_arret', '?')}/{rt.get('trades_requis', 20)} "
                        f"trades fictifs fermés depuis l'arrêt ({rt.get('pnl_fictif_depuis_arret_usdt', 0):+} USDT). Retour au réel quand c'est fait avec un résultat positif.")
     if r.get("erreur") or not r.get("nouveau_trade_autorise"):
         pourquoi = r.get("erreur") or "; ".join(a["message"] for a in r.get("alertes", []) if a.get("niveau") == "rouge") or r.get("resume", "")
-        return tete + f"Ne le copie pas en réel pour l'instant : {pourquoi}"
+        return tete + f"✋ Ne le copie pas en réel pour l'instant : {pourquoi}"
     import subprocess
     args = [sys.executable, "-I", str(Path(__file__).resolve().parent / "journal.py"), "taille", "--symbole", t["symbole"],
             "--sens", t["sens"], "--entree", str(e), "--stop", str(s)] + (["--cible", str(c)] if c else [])
@@ -99,11 +103,13 @@ def texte_copie(t):
     except Exception as ex:
         res = {"erreur": str(ex)}
     if res.get("erreur") or not res.get("ok"):
-        return tete + f"Pas de copie en réel : {res.get('erreur', 'taille non calculée')}."
-    return tete + (f"Pour toi : quantité <b>{res['quantite']:g}</b> (≈ {res['notionnel_usdt']:g} USDT exposés), levier au plus "
-                   f"x{max(1, res['levier_minimum']):.2f}, marge isolée, stop loss et take profit posés dès l'ouverture. "
-                   f"Perte si stop loss {res['perte_si_stop_usdt']} USDT, gain si take profit {res['gain_si_cible_usdt']} USDT. "
-                   f"Si MoonX impose une taille minimale plus grosse, ne le copie pas. Décision et ordre : toi seul.")
+        return tete + f"✋ Pas de copie en réel : {res.get('erreur', 'taille non calculée')}."
+    v = lambda x: f"{x:g}".replace(".", ",")
+    return tete + (f"👤 <b>Pour toi</b>\n📦 Quantité <b>{v(res['quantite'])}</b> (≈ {fr(res['notionnel_usdt'], 100)} USDT exposés)\n"
+                   f"⚙️ Levier x{v(round(max(1, res['levier_minimum']), 2))} au plus · marge isolée\n"
+                   f"📉 Perte si stop loss : {fr(res['perte_si_stop_usdt'], 100)} USDT\n💰 Gain si take profit : {fr(res['gain_si_cible_usdt'] or 0, 100)} USDT\n"
+                   f"📌 Pose le stop loss et le take profit dès l'ouverture. Si MoonX impose une taille minimale plus grosse, ne copie pas.\n"
+                   f"🤖 <i>Décision et ordre : toi seul.</i>")
 
 
 def calculer(maintenant_utc=None):
@@ -143,27 +149,34 @@ def calculer(maintenant_utc=None):
             invalide = s is not None and (px >= s if short else px <= s)
             etat_idee = "stop loss dépassé : idée annulée, ne rentre pas" if invalide else f"verdict du brief : {i['verdict']}"
             ajouter(f"entree|{p.stem}|{i['nom']}",
-                    f"🎯 <b>{i['nom']}</b> : prix d'entrée atteint ({fr(px, e)} pour une entrée à {i['entree']}). "
-                    f"Stop loss {i['stop']}, take profit {i['cible']} ; {etat_idee}. Vérifie les fenêtres à risque avant de décider. "
-                    f"Aucun ordre passé par l'agent.")
+                    f"🎯 <b>{i['nom']} : prix d'entrée atteint</b>\n"
+                    f"💵 Prix actuel {fr(px, e)} (entrée prévue {i['entree']})\n"
+                    f"🛑 Stop loss {i['stop']} · 💰 Take profit {i['cible']}\n"
+                    f"🧐 {majuscule(etat_idee)}. Vérifie les heures à risque avant de décider.\n"
+                    f"🤖 <i>Aucun ordre passé par l'agent.</i>")
 
     # 2. Position fictive : clotures depuis la derniere verification, et +1R atteint
     trades = J.trades_load()
     for t in trades:
         if t["statut"] == "ferme":
             auto = t.get("motif_sortie") in ("stop", "cible")
+            pnl = t.get("pnl_usdt", 0) or 0
+            motif = {"stop": "stop loss touché", "cible": "take profit touché"}.get(t.get("motif_sortie"), t.get("motif_sortie", "?"))
             ajouter(f"ferme|{t['id']}",
-                    f"🧪 <b>Position fictive {t['symbole']} {t['sens']} clôturée</b> : {t.get('motif_sortie', '?')} à "
-                    f"{fr(t.get('prix_sortie', 0), t['entree'])}, résultat {fr(t.get('pnl_usdt', 0), 100)} USDT."
-                    + ("" if auto else " Si tu l'as copiée, ferme-la aussi dans MoonX (ton stop loss et ton take profit ne la fermeront pas)."))
+                    f"{'✅' if pnl > 0 else '❌' if pnl < 0 else '➖'} <b>Trade de l'agent clôturé : {t['symbole']} {SENS.get(t['sens'], t['sens'])}</b>\n"
+                    f"🏁 {majuscule(motif)} à {fr(t.get('prix_sortie', 0), t['entree'])}\n"
+                    f"{'💰' if pnl > 0 else '📉'} Résultat fictif {'+' if pnl > 0 else ''}{fr(pnl, 100)} USDT"
+                    + (f" ({'+' if (t.get('r_multiple') or 0) > 0 else ''}{fr(t['r_multiple'], 100)} R)" if t.get("r_multiple") is not None else "")
+                    + ("" if auto else "\n⚠️ Si tu l'as copié, ferme-le aussi dans MoonX : ton stop loss et ton take profit ne le fermeront pas."))
         elif t["symbole"] in prix:
             px = prix[t["symbole"]]
             r = abs(t["entree"] - t["stop"])
             gain_r = (px - t["entree"]) * (1 if t["sens"] == "long" else -1) / r if r else 0
             if gain_r >= 1:
                 ajouter(f"1R|{t['id']}",
-                        f"🧪 <b>Position fictive {t['symbole']} {t['sens']} à +1R</b> ({fr(px, t['entree'])}). "
-                        f"On laisse courir : pas de stop loss au prix d'entrée à +1R (nos tests montrent que ça coupe les gagnants).")
+                        f"🚀 <b>{t['symbole']} {SENS.get(t['sens'], t['sens'])} : +1R</b> (le trade gagne autant que ce qu'il risquait)\n"
+                        f"💵 Prix {fr(px, t['entree'])}\n"
+                        f"⏳ On laisse courir : pas de stop loss au prix d'entrée à +1R (nos tests montrent que ça coupe les gagnants).")
 
     # 4. Copie des trades de l'agent : nouveau trade fictif et stop loss / take profit deplaces
     ouverts = [t for t in trades if t["statut"] == "ouvert"]
@@ -180,8 +193,10 @@ def calculer(maintenant_utc=None):
                     chg.append(f"take profit de {fr(av.get('cible') or 0, t['entree'])} à <b>{fr(ap.get('cible') or 0, t['entree'])}</b>")
                 if chg:
                     ajouter(f"modif|{t['id']}|{i}",
-                            f"🔁 <b>À reproduire, {t['symbole']} {SENS.get(t['sens'], t['sens'])}</b> : l'agent déplace son {' et son '.join(chg)}"
-                            f" ({m.get('raison', 'sans raison notée')}). Si tu as copié ce trade, fais la même chose dans MoonX.")
+                            f"✏️ <b>À reproduire : {t['symbole']} {SENS.get(t['sens'], t['sens'])}</b>\n"
+                            f"🔧 L'agent déplace son {' et son '.join(chg)}\n"
+                            f"💭 {m.get('raison', 'sans raison notée')}\n"
+                            f"👉 Si tu as copié ce trade, fais la même chose dans MoonX.")
 
     # 3. Evenement a risque dans l'heure qui vient
     _, agenda = M.T.puce(s1, "Agenda a risque")
@@ -189,7 +204,7 @@ def calculer(maintenant_utc=None):
     for quand, texte in evenements(agenda, p.stem):
         if maintenant < quand <= maintenant + AVANCE_AGENDA:
             ajouter(f"agenda|{quand.isoformat()}",
-                    f"⏰ <b>Événement à risque à {quand:%H:%M}</b> : {texte.rstrip('.')}. Pas de nouvelle entrée avant la publication.")
+                    f"⏰ <b>Événement à risque à {quand:%H:%M}</b>\n📢 {texte.rstrip('.')}.\n🚫 Pas de nouvelle entrée avant la publication.")
     return alertes, etat
 
 
