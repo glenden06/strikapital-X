@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-27T14:50:38+00:00",
+  "maj": "2026-12-27T16:50:43+00:00",
   "overview": {
     "spotBalances": {
       "USDT": 5.1107
@@ -38,8 +38,8 @@
       "status": "open",
       "createdAt": "2026-12-27T14:20:30.882Z",
       "mode": "futures",
-      "markPrice": 69.67700972,
-      "unrealizedPnl": 0.7661341534206609
+      "markPrice": 69.55352361,
+      "unrealizedPnl": 0.05587045
     }
   ],
   "positions_forex": [],
