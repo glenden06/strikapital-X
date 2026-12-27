@@ -1,7 +1,11 @@
 {
   "BTC": {
     "symbole": "BTC",
+<<<<<<< HEAD
     "prix": 49299.36,
+=======
+    "prix": 49267.22,
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
     "sens": "short",
     "verdict": "pas de setup",
     "conditions": {
@@ -14,6 +18,7 @@
     "plan": null,
     "reel": true,
     "notes": [
+<<<<<<< HEAD
       "pas de cassure : il faut une cloture 1d sous 42 507,00 (a 13,8 % du prix)"
     ],
     "evalue_le": "2026-12-27T06:34:37+00:00"
@@ -21,6 +26,15 @@
   "ETH": {
     "symbole": "ETH",
     "prix": 1580.04,
+=======
+      "pas de cassure : il faut une cloture 1d sous 42 507,00 (a 13,7 % du prix)"
+    ],
+    "evalue_le": "2026-12-27T06:10:00+00:00"
+  },
+  "ETH": {
+    "symbole": "ETH",
+    "prix": 1578.87,
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
     "sens": "short",
     "verdict": "pas de setup",
     "conditions": {
@@ -35,7 +49,11 @@
     "notes": [
       "pas de cassure : il faut une cloture 1d sous 1 304,55 (a 17,4 % du prix)"
     ],
+<<<<<<< HEAD
     "evalue_le": "2026-12-27T06:34:38+00:00"
+=======
+    "evalue_le": "2026-12-27T06:10:00+00:00"
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
   },
   "SOL": {
     "symbole": "SOL",
@@ -55,7 +73,11 @@
       "pas de cassure : il faut une cloture 1d sous 52,97 (a 11,7 % du prix)",
       "hors de tes marches reels : information seulement"
     ],
+<<<<<<< HEAD
     "evalue_le": "2026-12-27T06:34:38+00:00"
+=======
+    "evalue_le": "2026-12-27T06:10:01+00:00"
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
   },
   "XAUUSD": {
     "symbole": "XAUUSD",
@@ -80,7 +102,11 @@
     "notes": [
       "pas de cassure : il faut une cloture 1d sous 3 567,93 (a 1,9 % du prix)"
     ],
+<<<<<<< HEAD
     "evalue_le": "2026-12-27T06:34:38+00:00"
+=======
+    "evalue_le": "2026-12-27T06:10:01+00:00"
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
   },
   "XAGUSD": {
     "symbole": "XAGUSD",
@@ -100,7 +126,11 @@
       "pas de cassure : il faut une cloture 1d sous 40,70 (a 4,5 % du prix)",
       "hors de tes marches reels : information seulement"
     ],
+<<<<<<< HEAD
     "evalue_le": "2026-12-27T06:34:38+00:00"
+=======
+    "evalue_le": "2026-12-27T06:10:01+00:00"
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
   },
   "NAS100": {
     "symbole": "NAS100",
@@ -125,7 +155,11 @@
     "notes": [
       "pas de cassure : il faut une cloture 1d au-dessus de 28 084,50 (a 0,3 % du prix)"
     ],
+<<<<<<< HEAD
     "evalue_le": "2026-12-27T06:34:38+00:00"
+=======
+    "evalue_le": "2026-12-27T06:10:01+00:00"
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
   },
   "SPX500": {
     "symbole": "SPX500",
@@ -151,11 +185,19 @@
       "cloture du 24/12/2026 au-dessus du plus haut des 20 jours (7 429,90)",
       "hors de la fenetre d'entree (lundi-vendredi 9 h-16 h) : attends l'ouverture de Londres"
     ],
+<<<<<<< HEAD
     "evalue_le": "2026-12-27T06:34:38+00:00"
   },
   "EURUSD": {
     "symbole": "EURUSD",
     "prix": 1.0703749999999999,
+=======
+    "evalue_le": "2026-12-27T06:10:01+00:00"
+  },
+  "EURUSD": {
+    "symbole": "EURUSD",
+    "prix": 1.07038,
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
     "sens": "short",
     "verdict": "a surveiller",
     "conditions": {
@@ -177,7 +219,11 @@
       "pas de cassure : il faut une cloture 1d sous 1,0663 (a 0,4 % du prix)",
       "hors de tes marches reels : information seulement"
     ],
+<<<<<<< HEAD
     "evalue_le": "2026-12-27T06:34:39+00:00"
+=======
+    "evalue_le": "2026-12-27T06:10:01+00:00"
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
   },
   "USOIL": {
     "symbole": "USOIL",
@@ -197,6 +243,10 @@
       "pas de cassure : il faut une cloture 1d sous 75,19 (a 6,8 % du prix)",
       "hors de tes marches reels : information seulement"
     ],
+<<<<<<< HEAD
     "evalue_le": "2026-12-27T06:34:39+00:00"
+=======
+    "evalue_le": "2026-12-27T06:10:01+00:00"
+>>>>>>> d16763a (Plan de la semaine 2026-12-27)
   }
 }
