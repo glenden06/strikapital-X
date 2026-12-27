@@ -1,5 +1,6 @@
 {
-  "pic_usdt": 40.4542,
-  "pic_date": "2026-12-21T21:46:43+00:00",
-  "arret_reel_depuis": "2026-12-27T06:34:17+00:00"
+  "pic_usdt": 28.3645,
+  "pic_date": "2026-12-27T18:55:00+00:00",
+  "arret_reel_depuis": null,
+  "decision": "27/12 19 h 58 : Glenden leve l'arret du reel (-20 % depuis le plus haut de 40,45 USDT) pour copier en reel les trades de l'agent. Nouveau point de depart 28,36 USDT : un nouvel arret se declenche a -20 % de ce point (~22,69 USDT)."
 }

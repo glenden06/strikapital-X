@@ -107,6 +107,8 @@ Verifie par `journal.py risque` a chaque brief et chaque scan. Signal seulement 
   -20 % depuis le plus haut du compte = arret du reel, retour au fictif jusqu'a 20 trades fictifs fermes avec un resultat positif.
 - Feu rouge ou `nouveau_trade_autorise` faux : aucune idee de trade reel dans le brief, le scan ou Telegram.
 - Etat (plus haut du compte, arret du reel) : `journal/reel/risque_etat.json`.
+- 27/12 19 h 58 : arret du reel leve par Glenden pour copier en reel les trades de l'agent ; nouveau point de depart
+  28,36 USDT (nouvel arret a -20 %, ~22,69 USDT). Toutes les autres limites restent actives.
 
 ## Commandes
 
