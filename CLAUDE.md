@@ -76,7 +76,9 @@ Procedure : skill `/daytrade` (`preparation`, `scan`, `cloture`). Trades fictifs
 - `.claude/agents/` : equipe `analyste-technique`, `veilleur-news`, `stratege`, `gestionnaire-risque` (veto), `auditeur-performance`
   (et `strikapital-x` pour les questions ponctuelles). `scripts/audit.py` : chiffres de l'audit hebdomadaire.
 - `scripts/alertes.py` : alertes Telegram (prix d'entree d'une idee atteint, position fictive cloturee ou a +1R,
-  evenement a risque dans l'heure), chacune envoyee une seule fois. `verifier` affiche, `verifier --envoyer` envoie.
+  evenement a risque dans l'heure, et COPIE : chaque nouveau trade fictif de l'agent avec la taille de Glenden ou la raison
+  de ne pas le copier en reel (arret du reel, feu rouge, marche non reel), chaque stop loss / take profit deplace a reproduire),
+  chacune envoyee une seule fois. Decide le 27/12 : Glenden copie les trades de l'agent ; il passe lui-meme chaque ordre. `verifier` affiche, `verifier --envoyer` envoie.
 - `scripts/rapport.py` : rapport mensuel (statistiques + section lecons).
 - `scripts/dashboard.py` : genere `dashboard/index.html`, tableau de bord local en lecture seule (compte reel,
   garde-fou, scenarios, calculatrice de taille, journaux). Jamais de bouton d'ordre, de depot ni de wallet.
