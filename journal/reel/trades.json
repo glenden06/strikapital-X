@@ -276,14 +276,14 @@
       "pnl": 1.2998028149449619
     },
     {
-      "_id": "6b31526377bdfb9a780899bc",
+      "_id": "6b31526377bdfb9a78089b57",
       "positionId": "6b311eae77bdfb9a7807ae07",
       "memberId": "ahoglenden@gmail.com",
       "symbol": "HYPE",
       "tokenAddress": "HYPE",
       "side": "long",
-      "size": 1.7255309998114856,
-      "margin": 6,
+      "size": 1.2078716998680397,
+      "margin": 4.2,
       "leverage": 20,
       "marginMode": "isolated",
       "orderType": "market",
@@ -291,10 +291,10 @@
       "status": "partially_closed",
       "entryPrice": 69.54381000000001,
       "exitPrice": 70.376,
-      "pnl": 1.4359696427331152,
-      "feeAmount": 0.0729,
+      "pnl": 1.0051787499131803,
+      "feeAmount": 0.051,
       "createdAt": "2026-12-27T14:20:30.882Z",
-      "closedAt": "2026-12-27T18:01:07.533Z"
+      "closedAt": "2026-12-27T18:01:07.697Z"
     },
     {
       "_id": "6b31167b77bdfb9a78076c81",
@@ -401,27 +401,27 @@
       "pnl": 1.465398787974101
     },
     {
-      "_id": "6b30cf0e77bdfb9a78063015",
+      "_id": "6b30d16177bdfb9a78064b27",
       "positionId": "6b30a5f777bdfb9a7805a50c",
       "memberId": "ahoglenden@gmail.com",
       "symbol": "BTC",
       "tokenAddress": "BTC",
       "side": "long",
-      "size": 0.0036388419414748905,
-      "margin": 8.964,
+      "size": 0.002547189359032423,
+      "margin": 6.2748,
       "leverage": 20,
       "marginMode": "isolated",
       "orderType": "market",
       "mode": "futures",
       "status": "partially_closed",
       "entryPrice": 49268.421899999994,
-      "exitPrice": 49784.6,
-      "pnl": 1.878290519550837,
-      "feeAmount": 0.1087,
+      "exitPrice": 49792.2,
+      "pnl": 1.3341620028142285,
+      "feeAmount": 0.0761,
       "createdAt": "2026-12-27T05:45:27.598Z",
-      "closedAt": "2026-12-27T08:40:46.383Z"
+      "closedAt": "2026-12-27T08:50:41.836Z"
     }
   ],
   "forex": [],
-  "maj": "2026-12-28T06:34:20+00:00"
+  "maj": "2026-12-28T20:47:06+00:00"
 }
