@@ -1,7 +1,7 @@
 {
   "BTC": {
     "symbole": "BTC",
-    "prix": 48429.08,
+    "prix": 48413.41,
     "sens": "short",
     "verdict": "pas de setup",
     "conditions": {
@@ -16,11 +16,11 @@
     "notes": [
       "pas de cassure : il faut une cloture 1d sous 42 507,00 (a 12,2 % du prix)"
     ],
-    "evalue_le": "2026-12-28T06:09:49+00:00"
+    "evalue_le": "2026-12-28T06:34:13+00:00"
   },
   "ETH": {
     "symbole": "ETH",
-    "prix": 1557.91,
+    "prix": 1555.74,
     "sens": "short",
     "verdict": "pas de setup",
     "conditions": {
@@ -33,9 +33,9 @@
     "plan": null,
     "reel": true,
     "notes": [
-      "pas de cassure : il faut une cloture 1d sous 1 304,55 (a 16,3 % du prix)"
+      "pas de cassure : il faut une cloture 1d sous 1 304,55 (a 16,1 % du prix)"
     ],
-    "evalue_le": "2026-12-28T06:09:49+00:00"
+    "evalue_le": "2026-12-28T06:34:13+00:00"
   },
   "SOL": {
     "symbole": "SOL",
@@ -55,11 +55,11 @@
       "pas de cassure : il faut une cloture 1d sous 52,97 (a 10,5 % du prix)",
       "hors de tes marches reels : information seulement"
     ],
-    "evalue_le": "2026-12-28T06:09:49+00:00"
+    "evalue_le": "2026-12-28T06:34:13+00:00"
   },
   "XAUUSD": {
     "symbole": "XAUUSD",
-    "prix": 3608.125,
+    "prix": 3605.29,
     "sens": "short",
     "verdict": "a surveiller",
     "conditions": {
@@ -78,13 +78,13 @@
     },
     "reel": true,
     "notes": [
-      "pas de cassure : il faut une cloture 1d sous 3 567,93 (a 1,1 % du prix)"
+      "pas de cassure : il faut une cloture 1d sous 3 567,93 (a 1,0 % du prix)"
     ],
-    "evalue_le": "2026-12-28T06:09:49+00:00"
+    "evalue_le": "2026-12-28T06:34:13+00:00"
   },
   "XAGUSD": {
     "symbole": "XAGUSD",
-    "prix": 42.0355,
+    "prix": 42.0115,
     "sens": "short",
     "verdict": "a surveiller",
     "conditions": {
@@ -103,14 +103,14 @@
     },
     "reel": false,
     "notes": [
-      "pas de cassure : il faut une cloture 1d sous 40,70 (a 3,2 % du prix)",
+      "pas de cassure : il faut une cloture 1d sous 40,70 (a 3,1 % du prix)",
       "hors de tes marches reels : information seulement"
     ],
-    "evalue_le": "2026-12-28T06:09:49+00:00"
+    "evalue_le": "2026-12-28T06:34:13+00:00"
   },
   "NAS100": {
     "symbole": "NAS100",
-    "prix": 27840.449999999997,
+    "prix": 27825.45,
     "sens": "long",
     "verdict": "a surveiller",
     "conditions": {
@@ -131,11 +131,11 @@
     "notes": [
       "pas de cassure : il faut une cloture 1d au-dessus de 28 139,45 (a 1,1 % du prix)"
     ],
-    "evalue_le": "2026-12-28T06:09:49+00:00"
+    "evalue_le": "2026-12-28T06:34:13+00:00"
   },
   "SPX500": {
     "symbole": "SPX500",
-    "prix": 7415.5,
+    "prix": 7414.200000000001,
     "sens": "long",
     "verdict": "a surveiller",
     "conditions": {
@@ -156,11 +156,11 @@
     "notes": [
       "pas de cassure : il faut une cloture 1d au-dessus de 7 442,35 (a 0,4 % du prix)"
     ],
-    "evalue_le": "2026-12-28T06:09:49+00:00"
+    "evalue_le": "2026-12-28T06:34:14+00:00"
   },
   "EURUSD": {
     "symbole": "EURUSD",
-    "prix": 1.068295,
+    "prix": 1.069365,
     "sens": "short",
     "verdict": "a surveiller",
     "conditions": {
@@ -179,14 +179,14 @@
     },
     "reel": false,
     "notes": [
-      "pas de cassure : il faut une cloture 1d sous 1,0663 (a 0,2 % du prix)",
+      "pas de cassure : il faut une cloture 1d sous 1,0663 (a 0,3 % du prix)",
       "hors de tes marches reels : information seulement"
     ],
-    "evalue_le": "2026-12-28T06:09:49+00:00"
+    "evalue_le": "2026-12-28T06:34:14+00:00"
   },
   "USOIL": {
     "symbole": "USOIL",
-    "prix": 80.76,
+    "prix": 80.83500000000001,
     "sens": "short",
     "verdict": "pas de setup",
     "conditions": {
@@ -199,9 +199,9 @@
     "plan": null,
     "reel": false,
     "notes": [
-      "pas de cassure : il faut une cloture 1d sous 75,19 (a 6,9 % du prix)",
+      "pas de cassure : il faut une cloture 1d sous 75,19 (a 7,0 % du prix)",
       "hors de tes marches reels : information seulement"
     ],
-    "evalue_le": "2026-12-28T06:09:49+00:00"
+    "evalue_le": "2026-12-28T06:34:14+00:00"
   }
 }
