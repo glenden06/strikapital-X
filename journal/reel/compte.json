@@ -1,8 +1,8 @@
 {
-  "maj": "2026-12-28T08:50:40+00:00",
+  "maj": "2026-12-28T09:02:14+00:00",
   "overview": {
     "spotBalances": {
-      "USDT": 28.3645
+      "USDT": 65.0245
     },
     "futuresBalances": {
       "LOCKED_MARGIN": 0
@@ -18,11 +18,11 @@
     },
     "unifiedBalance": {
       "enabled": true,
-      "total": 28.3645,
+      "total": 65.0245,
       "availableFor": {
-        "spot": 28.3645,
-        "futures": 28.3645,
-        "forex": 28.3645
+        "spot": 65.0245,
+        "futures": 65.0245,
+        "forex": 65.0245
       }
     }
   },
@@ -30,7 +30,7 @@
   "positions_forex": [],
   "tpsl_futures": [],
   "resume": {
-    "solde_unifie_usdt": 28.3645,
+    "solde_unifie_usdt": 65.0245,
     "forex_equity": 0,
     "positions_ouvertes": 0
   }

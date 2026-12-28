@@ -1,6 +1,6 @@
 {
-  "pic_usdt": 28.3645,
-  "pic_date": "2026-12-27T18:55:00+00:00",
+  "pic_usdt": 65.0245,
+  "pic_date": "2026-12-28T09:01:00+00:00",
   "arret_reel_depuis": null,
-  "decision": "27/12 19 h 58 : Glenden leve l'arret du reel (-20 % depuis le plus haut de 40,45 USDT) pour copier en reel les trades de l'agent. Nouveau point de depart 28,36 USDT : un nouvel arret se declenche a -20 % de ce point (~22,69 USDT)."
+  "decision": "28/12 10 h : Glenden ajoute du capital, solde 65,02 USDT. Nouveau point de depart 65,02 USDT (un depot n'est pas un gain) : arret du reel a -20 % (~52 USDT). Objectif dit par Glenden : que ces 65 USDT durent, pertes lentes et petites, pour pouvoir grossir ensuite."
 }

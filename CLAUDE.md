@@ -109,6 +109,9 @@ Verifie par `journal.py risque` a chaque brief et chaque scan. Signal seulement 
 - Etat (plus haut du compte, arret du reel) : `journal/reel/risque_etat.json`.
 - 27/12 19 h 58 : arret du reel leve par Glenden pour copier en reel les trades de l'agent ; nouveau point de depart
   28,36 USDT (nouvel arret a -20 %, ~22,69 USDT). Toutes les autres limites restent actives.
+- 28/12 10 h : Glenden ajoute du capital (solde 65,02 USDT) ; nouveau point de depart 65,02 USDT, arret du reel vers 52 USDT.
+  SON OBJECTIF (a respecter dans chaque idee) : que ces 65 USDT durent. Il accepte de perdre, mais lentement et en petits
+  montants, pour garder le capital et le faire grossir ensuite. Dans le doute, pas de trade.
 
 ## Commandes
 
