@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-28",
+  "jour": "lundi",
+  "enregistre_le": "2026-12-28T07:41:55+00:00",
+  "evenements": [
+    {
+      "heure": "00:50",
+      "titre": "Japon : resume des opinions de la Banque du Japon (reunion des 17 et 18 decembre), production industrielle et ventes au detail de novembre, deja publies",
+      "importance": "moyen",
+      "marches": [
+        "USDJPY",
+        "GBPJPY"
+      ],
+      "source": "ActionForex, https://www.actionforex.com/economic-calendar/665169-summary-12-28-1-1/ ; Banque du Japon, https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf"
+    },
+    {
+      "heure": "14:30",
+      "titre": "US : balance commerciale des biens et stocks de gros de novembre (08:30 New York, 13:30 UTC)",
+      "importance": "moyen",
+      "marches": [
+        "TOUS"
+      ],
+      "source": "Investrade, https://investrade.com/weekly-event-calendar-12-27-2026-12-31-2026/ ; PrimeXBT, https://primexbt.com/news/us-goods-trade-balance-and-retail-inventories-due-monday-december-28/"
+    },
+    {
+      "heure": "16:30",
+      "titre": "US : indice manufacturier de la Fed de Dallas de decembre (10:30 New York, 15:30 UTC)",
+      "importance": "moyen",
+      "marches": [
+        "TOUS"
+      ],
+      "source": "eOption, https://www.eoption.com/weekly-event-calendar-12-27-2026-12-31-2026/ ; PrimeXBT, https://primexbt.com/news/us-goods-trade-balance-and-retail-inventories-due-monday-december-28/"
+    },
+    {
+      "heure": "19:00",
+      "titre": "US : adjudication d'obligations du Tresor a 5 ans, 70 milliards de dollars (13:00 New York, 18:00 UTC) ; celle a 2 ans a lieu le meme jour, heure non confirmee",
+      "importance": "moyen",
+      "marches": [
+        "XAUUSD",
+        "NAS100",
+        "SPX500",
+        "EURUSD",
+        "USDJPY"
+      ],
+      "source": "tbilldesk, https://tbilldesk.com/calendar/ ; eOption, https://www.eoption.com/weekly-event-calendar-12-27-2026-12-31-2026/"
+    }
+  ]
+}
