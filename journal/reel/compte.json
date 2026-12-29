@@ -1,11 +1,11 @@
 {
-  "maj": "2026-12-29T08:50:46+00:00",
+  "maj": "2026-12-29T09:56:02+00:00",
   "overview": {
     "spotBalances": {
-      "USDT": 65.0245
+      "USDT": 0.2992
     },
     "futuresBalances": {
-      "LOCKED_MARGIN": 0
+      "LOCKED_MARGIN": 64.68
     },
     "forexWallet": {
       "balance": 0,
@@ -18,20 +18,142 @@
     },
     "unifiedBalance": {
       "enabled": true,
-      "total": 65.0245,
+      "total": 64.9792,
       "availableFor": {
-        "spot": 65.0245,
-        "futures": 65.0245,
-        "forex": 65.0245
+        "spot": 0.2992,
+        "futures": 0.2992,
+        "forex": 0.2992
       }
     }
   },
-  "positions_futures": [],
+  "positions_futures": [
+    {
+      "_id": "6b3382af5c33155eaf1134a3",
+      "symbol": "SUI",
+      "tokenAddress": "SUI",
+      "side": "short",
+      "size": 26.916039827987127,
+      "entryPrice": 0.55728852,
+      "leverage": 1,
+      "margin": 15,
+      "marginMode": "isolated",
+      "status": "open",
+      "createdAt": "2026-12-29T09:51:43.203Z",
+      "mode": "futures",
+      "markPrice": 0.5577,
+      "unrealizedPnl": -0.011075412068420672
+    },
+    {
+      "_id": "6b3382685c33155eaf112e45",
+      "symbol": "LTC",
+      "tokenAddress": "LTC",
+      "side": "short",
+      "size": 0.3778289945970454,
+      "entryPrice": 39.7005,
+      "leverage": 1,
+      "margin": 15,
+      "marginMode": "isolated",
+      "status": "open",
+      "createdAt": "2026-12-29T09:50:32.829Z",
+      "mode": "futures",
+      "markPrice": 39.95,
+      "unrealizedPnl": -0.0942683341519646
+    },
+    {
+      "_id": "6b3381c45c33155eaf111bc7",
+      "symbol": "AVAX",
+      "tokenAddress": "AVAX",
+      "side": "short",
+      "size": 3.3042641350246504,
+      "entryPrice": 5.6048788,
+      "leverage": 1,
+      "margin": 18.52,
+      "marginMode": "isolated",
+      "status": "open",
+      "createdAt": "2026-12-29T09:47:48.698Z",
+      "mode": "futures",
+      "markPrice": 5.60076146,
+      "unrealizedPnl": 0.013604778893701193
+    },
+    {
+      "_id": "6b33816f5c33155eaf111011",
+      "symbol": "ADA",
+      "tokenAddress": "ADA",
+      "side": "short",
+      "size": 130.87637770469075,
+      "entryPrice": 0.1234753,
+      "leverage": 1,
+      "margin": 16.16,
+      "marginMode": "isolated",
+      "status": "open",
+      "createdAt": "2026-12-29T09:46:23.291Z",
+      "mode": "futures",
+      "markPrice": 0.1237,
+      "unrealizedPnl": -0.02940792207024509
+    }
+  ],
   "positions_forex": [],
-  "tpsl_futures": [],
+  "tpsl_futures": [
+    {
+      "positionId": "6b3382af5c33155eaf1134a3",
+      "type": "take_profit",
+      "triggerPrice": 0.54182,
+      "percentage": 100,
+      "status": "active"
+    },
+    {
+      "positionId": "6b3382af5c33155eaf1134a3",
+      "type": "stop_loss",
+      "triggerPrice": 0.56339,
+      "percentage": 100,
+      "status": "active"
+    },
+    {
+      "positionId": "6b3382685c33155eaf112e45",
+      "type": "take_profit",
+      "triggerPrice": 39.466,
+      "percentage": 100,
+      "status": "active"
+    },
+    {
+      "positionId": "6b3382685c33155eaf112e45",
+      "type": "stop_loss",
+      "triggerPrice": 40.125,
+      "percentage": 100,
+      "status": "active"
+    },
+    {
+      "positionId": "6b3381c45c33155eaf111bc7",
+      "type": "take_profit",
+      "triggerPrice": 5.4742,
+      "percentage": 100,
+      "status": "active"
+    },
+    {
+      "positionId": "6b3381c45c33155eaf111bc7",
+      "type": "stop_loss",
+      "triggerPrice": 5.6486,
+      "percentage": 100,
+      "status": "active"
+    },
+    {
+      "positionId": "6b33816f5c33155eaf111011",
+      "type": "take_profit",
+      "triggerPrice": 0.12024,
+      "percentage": 100,
+      "status": "active"
+    },
+    {
+      "positionId": "6b33816f5c33155eaf111011",
+      "type": "stop_loss",
+      "triggerPrice": 0.12472,
+      "percentage": 100,
+      "status": "active"
+    }
+  ],
   "resume": {
-    "solde_unifie_usdt": 65.0245,
+    "solde_unifie_usdt": 64.9792,
     "forex_equity": 0,
-    "positions_ouvertes": 0
+    "positions_ouvertes": 4
   }
 }
