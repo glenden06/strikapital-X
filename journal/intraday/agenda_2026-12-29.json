@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-29",
+  "jour": "mardi",
+  "enregistre_le": "2026-12-29T07:42:17+00:00",
+  "evenements": [
+    {
+      "heure": "15:00",
+      "titre": "US : prix des logements d'octobre, indices Case-Shiller et FHFA (09:00 New York, 14:00 UTC)",
+      "importance": "moyen",
+      "marches": [
+        "NAS100",
+        "SPX500",
+        "XAUUSD",
+        "EURUSD",
+        "USDJPY"
+      ],
+      "source": "Investrade, https://investrade.com/weekly-event-calendar-12-27-2026-12-31-2026/ ; Investing Muse, https://bkobog.substack.com/p/investing-muse-weekly-preview-28dec26"
+    },
+    {
+      "heure": "16:00",
+      "titre": "ONU : reunion d'urgence du Conseil de securite sur la frappe americaine a Cuba (10:00 New York, 15:00 UTC), risque de declarations",
+      "importance": "moyen",
+      "marches": [
+        "TOUS"
+      ],
+      "source": "Israel National News, https://www.israelnationalnews.com/news/439821 ; Il Sole 24 Ore, https://en.ilsole24ore.com/art/trump-attacks-cuba-cbs-says-no-further-operations-are-planned-AJMYxeyC"
+    },
+    {
+      "heure": "16:30",
+      "titre": "US : enquete services de la Fed de Dallas de decembre (09:30 Dallas, 10:30 New York, 15:30 UTC)",
+      "importance": "moyen",
+      "marches": [
+        "NAS100",
+        "SPX500",
+        "XAUUSD",
+        "EURUSD",
+        "USDJPY"
+      ],
+      "source": "Fed de Dallas, https://www.dallasfed.org/research/surveys/tssos/2026/2611"
+    },
+    {
+      "heure": "19:00",
+      "titre": "US : adjudication d'obligations du Tresor a 7 ans, 44 milliards de dollars (13:00 New York, 18:00 UTC)",
+      "importance": "moyen",
+      "marches": [
+        "XAUUSD",
+        "NAS100",
+        "SPX500",
+        "EURUSD",
+        "USDJPY"
+      ],
+      "source": "JorgAI, https://jorgai.com/blog/treasury-auction-schedule-december-28-29-2026 ; tbilldesk, https://tbilldesk.com/calendar/"
+    }
+  ]
+}

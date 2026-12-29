@@ -1,0 +1,667 @@
+{
+  "date": "2026-12-29",
+  "scans": [
+    {
+      "symbole": "BTC",
+      "prix": 48780.46,
+      "date": "2026-12-29",
+      "heure": "08:41",
+      "jour": "mardi",
+      "version_strategie": "2026-12-26",
+      "sens": "long",
+      "tendance_1d": "baisse",
+      "verdict": "pas de setup",
+      "conditions": {
+        "pas_contre_1d": false,
+        "sens_4h": true,
+        "aligne_1h": false,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": true,
+        "repli_15m": false,
+        "elan_15m": false,
+        "elan_1h": true,
+        "force_1h": false,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": false,
+      "bonus": 2,
+      "score": {
+        "total": 40,
+        "detail": {
+          "tendance": 0,
+          "structure": 10,
+          "momentum": 10,
+          "volume": 0,
+          "liquidite": 10,
+          "multi_timeframe": 0,
+          "rendement_risque": 10
+        },
+        "note_volume": "volume 15 min a 53 % de la moyenne",
+        "lecture": "aucune entree"
+      },
+      "volatilite_anormale": false,
+      "conditions_manquantes": [
+        "Jamais contre la tendance de fond : pas d'achat si le prix et l'EMA 20 1d sont sous l'EMA 50 1d, pas de vente dans le cas inverse.",
+        "1h dans le même sens : prix et EMA 20 1h du même côté de l'EMA 50 1h."
+      ],
+      "plan": {
+        "type": "au prix",
+        "entree": 48780.5,
+        "stop": 48579.5,
+        "cible": 49383.4,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.41,
+        "distance_stop_atr_1h": 0.59,
+        "stop_loss": "stop loss sous le creux 15 min de 48858.1 (elargi au minimum : bruit du marche et frais)",
+        "plus_1r": 48981.4,
+        "plus_2r": 49182.4,
+        "take_profits": [
+          {
+            "nom": "TP1",
+            "prix": 49081.9,
+            "r": 1.5,
+            "part_pct": 40
+          },
+          {
+            "nom": "TP2",
+            "prix": 49383.4,
+            "r": 3.0,
+            "part_pct": 30
+          },
+          {
+            "nom": "TP3",
+            "prix": 49684.8,
+            "r": 4.5,
+            "part_pct": 30
+          }
+        ]
+      },
+      "session": "hors session, prochaine : Europe a 09:15",
+      "session_nom": null,
+      "fictif_seulement": false,
+      "filtres": [
+        "hors session, prochaine : Europe a 09:15",
+        "agenda du 2026-12-29 absent"
+      ],
+      "atr_1h_pct": 0.69,
+      "age_bougies_min": {
+        "1d": 461,
+        "4h": 221,
+        "1h": 41,
+        "15m": 11
+      },
+      "evalue_le": "2026-12-29T07:41:12+00:00"
+    },
+    {
+      "symbole": "ETH",
+      "prix": 1564.24,
+      "date": "2026-12-29",
+      "heure": "08:41",
+      "jour": "mardi",
+      "version_strategie": "2026-12-26",
+      "sens": "long",
+      "tendance_1d": "baisse",
+      "verdict": "pas de setup",
+      "conditions": {
+        "pas_contre_1d": false,
+        "sens_4h": true,
+        "aligne_1h": false,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": true,
+        "repli_15m": false,
+        "elan_15m": false,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": false,
+      "bonus": 3,
+      "score": {
+        "total": 50,
+        "detail": {
+          "tendance": 0,
+          "structure": 10,
+          "momentum": 10,
+          "volume": 5,
+          "liquidite": 10,
+          "multi_timeframe": 5,
+          "rendement_risque": 10
+        },
+        "note_volume": "volume 15 min a 77 % de la moyenne",
+        "lecture": "aucune entree"
+      },
+      "volatilite_anormale": false,
+      "conditions_manquantes": [
+        "Jamais contre la tendance de fond : pas d'achat si le prix et l'EMA 20 1d sont sous l'EMA 50 1d, pas de vente dans le cas inverse.",
+        "1h dans le même sens : prix et EMA 20 1h du même côté de l'EMA 50 1h."
+      ],
+      "plan": {
+        "type": "au prix",
+        "entree": 1564.24,
+        "stop": 1557.8,
+        "cible": 1583.57,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.41,
+        "distance_stop_atr_1h": 0.52,
+        "stop_loss": "stop loss sous le creux 15 min de 1568.47 (elargi au minimum : bruit du marche et frais)",
+        "plus_1r": 1570.68,
+        "plus_2r": 1577.13,
+        "take_profits": [
+          {
+            "nom": "TP1",
+            "prix": 1573.91,
+            "r": 1.5,
+            "part_pct": 40
+          },
+          {
+            "nom": "TP2",
+            "prix": 1583.57,
+            "r": 3.0,
+            "part_pct": 30
+          },
+          {
+            "nom": "TP3",
+            "prix": 1593.24,
+            "r": 4.5,
+            "part_pct": 30
+          }
+        ]
+      },
+      "session": "hors session, prochaine : Europe a 09:15",
+      "session_nom": null,
+      "fictif_seulement": false,
+      "filtres": [
+        "hors session, prochaine : Europe a 09:15",
+        "agenda du 2026-12-29 absent"
+      ],
+      "atr_1h_pct": 0.79,
+      "age_bougies_min": {
+        "1d": 461,
+        "4h": 221,
+        "1h": 41,
+        "15m": 11
+      },
+      "evalue_le": "2026-12-29T07:41:26+00:00"
+    },
+    {
+      "symbole": "SOL",
+      "prix": 59.9,
+      "date": "2026-12-29",
+      "heure": "08:41",
+      "jour": "mardi",
+      "version_strategie": "2026-12-26",
+      "sens": "long",
+      "tendance_1d": "baisse",
+      "verdict": "pas de setup",
+      "conditions": {
+        "pas_contre_1d": false,
+        "sens_4h": true,
+        "aligne_1h": false,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": true,
+        "repli_15m": true,
+        "elan_15m": false,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": false,
+      "bonus": 4,
+      "score": {
+        "total": 60,
+        "detail": {
+          "tendance": 0,
+          "structure": 20,
+          "momentum": 10,
+          "volume": 5,
+          "liquidite": 10,
+          "multi_timeframe": 5,
+          "rendement_risque": 10
+        },
+        "note_volume": "volume 15 min a 91 % de la moyenne",
+        "lecture": "aucune entree"
+      },
+      "volatilite_anormale": false,
+      "conditions_manquantes": [
+        "Jamais contre la tendance de fond : pas d'achat si le prix et l'EMA 20 1d sont sous l'EMA 50 1d, pas de vente dans le cas inverse.",
+        "1h dans le même sens : prix et EMA 20 1h du même côté de l'EMA 50 1h."
+      ],
+      "plan": {
+        "type": "au prix",
+        "entree": 59.9,
+        "stop": 59.653,
+        "cible": 60.64,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.41,
+        "distance_stop_atr_1h": 0.53,
+        "stop_loss": "stop loss sous le creux 15 min de 59.86 (elargi au minimum : bruit du marche et frais)",
+        "plus_1r": 60.147,
+        "plus_2r": 60.394,
+        "take_profits": [
+          {
+            "nom": "TP1",
+            "prix": 60.27,
+            "r": 1.5,
+            "part_pct": 40
+          },
+          {
+            "nom": "TP2",
+            "prix": 60.64,
+            "r": 3.0,
+            "part_pct": 30
+          },
+          {
+            "nom": "TP3",
+            "prix": 61.011,
+            "r": 4.5,
+            "part_pct": 30
+          }
+        ]
+      },
+      "session": "hors session, prochaine : Europe a 09:15",
+      "session_nom": null,
+      "fictif_seulement": true,
+      "filtres": [
+        "hors session, prochaine : Europe a 09:15",
+        "agenda du 2026-12-29 absent"
+      ],
+      "atr_1h_pct": 0.78,
+      "age_bougies_min": {
+        "1d": 461,
+        "4h": 221,
+        "1h": 41,
+        "15m": 11
+      },
+      "evalue_le": "2026-12-29T07:41:26+00:00"
+    },
+    {
+      "symbole": "XAUUSD",
+      "prix": 3614.585,
+      "date": "2026-12-29",
+      "heure": "08:41",
+      "jour": "mardi",
+      "version_strategie": "2026-12-26",
+      "sens": "short",
+      "tendance_1d": "baisse",
+      "verdict": "pas de setup",
+      "conditions": {
+        "pas_contre_1d": true,
+        "sens_4h": true,
+        "aligne_1h": false,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": false,
+        "repli_15m": true,
+        "elan_15m": false,
+        "elan_1h": false,
+        "force_1h": false,
+        "rsi_sain": false
+      },
+      "obligatoires_ok": false,
+      "bonus": 1,
+      "score": {
+        "total": 45,
+        "detail": {
+          "tendance": 20,
+          "structure": 10,
+          "momentum": 0,
+          "volume": 5,
+          "liquidite": 10,
+          "multi_timeframe": 0,
+          "rendement_risque": 0
+        },
+        "note_volume": "volume non fourni par MoonX : 5 points par defaut",
+        "lecture": "aucune entree"
+      },
+      "volatilite_anormale": false,
+      "conditions_manquantes": [
+        "1h dans le même sens : prix et EMA 20 1h du même côté de l'EMA 50 1h.",
+        "Un creux (achat) ou un sommet (vente) récent en 15 min permet un stop loss proche : entre 0,3 et 1 ATR 1 h, et assez loin pour que les frais restent sous 25 % du risque."
+      ],
+      "plan": {
+        "type": "au prix",
+        "entree": 3614.59,
+        "stop": 3629.48,
+        "cible": 3569.91,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.41,
+        "distance_stop_atr_1h": 1.21,
+        "stop_loss": "stop loss au-dessus du sommet 15 min de 3621.66 (elargi au minimum : bruit du marche et frais) : trop loin (1.21 ATR 1h, max 1.0)",
+        "plus_1r": 3599.69,
+        "plus_2r": 3584.8,
+        "take_profits": [
+          {
+            "nom": "TP1",
+            "prix": 3592.25,
+            "r": 1.5,
+            "part_pct": 40
+          },
+          {
+            "nom": "TP2",
+            "prix": 3569.91,
+            "r": 3.0,
+            "part_pct": 30
+          },
+          {
+            "nom": "TP3",
+            "prix": 3547.57,
+            "r": 4.5,
+            "part_pct": 30
+          }
+        ]
+      },
+      "session": "hors session, prochaine : Europe a 09:15",
+      "session_nom": null,
+      "fictif_seulement": false,
+      "filtres": [
+        "hors session, prochaine : Europe a 09:15",
+        "agenda du 2026-12-29 absent"
+      ],
+      "atr_1h_pct": 0.34,
+      "age_bougies_min": {
+        "1d": 461,
+        "4h": 221,
+        "1h": 41,
+        "15m": 11
+      },
+      "evalue_le": "2026-12-29T07:41:26+00:00"
+    },
+    {
+      "symbole": "NAS100",
+      "prix": 27998.5,
+      "date": "2026-12-29",
+      "heure": "08:41",
+      "jour": "mardi",
+      "version_strategie": "2026-12-26",
+      "sens": "long",
+      "tendance_1d": "neutre",
+      "verdict": "pas de setup",
+      "conditions": {
+        "pas_contre_1d": true,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": false,
+        "repli_15m": true,
+        "elan_15m": false,
+        "elan_1h": true,
+        "force_1h": false,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": false,
+      "bonus": 3,
+      "score": {
+        "total": 55,
+        "detail": {
+          "tendance": 10,
+          "structure": 10,
+          "momentum": 10,
+          "volume": 5,
+          "liquidite": 10,
+          "multi_timeframe": 10,
+          "rendement_risque": 0
+        },
+        "note_volume": "volume non fourni par MoonX : 5 points par defaut",
+        "lecture": "aucune entree"
+      },
+      "volatilite_anormale": false,
+      "conditions_manquantes": [
+        "Un creux (achat) ou un sommet (vente) récent en 15 min permet un stop loss proche : entre 0,3 et 1 ATR 1 h, et assez loin pour que les frais restent sous 25 % du risque."
+      ],
+      "plan": {
+        "type": "au prix",
+        "entree": 27998.5,
+        "stop": 27883.1,
+        "cible": 28344.6,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.41,
+        "distance_stop_atr_1h": 1.51,
+        "stop_loss": "stop loss sous le creux 15 min de 27963 (elargi au minimum : bruit du marche et frais) : trop loin (1.51 ATR 1h, max 1.0)",
+        "plus_1r": 28113.9,
+        "plus_2r": 28229.2,
+        "take_profits": [
+          {
+            "nom": "TP1",
+            "prix": 28171.5,
+            "r": 1.5,
+            "part_pct": 40
+          },
+          {
+            "nom": "TP2",
+            "prix": 28344.6,
+            "r": 3.0,
+            "part_pct": 30
+          },
+          {
+            "nom": "TP3",
+            "prix": 28517.6,
+            "r": 4.5,
+            "part_pct": 30
+          }
+        ]
+      },
+      "session": "hors session, prochaine : US a 15:45",
+      "session_nom": null,
+      "fictif_seulement": false,
+      "filtres": [
+        "hors session, prochaine : US a 15:45",
+        "agenda du 2026-12-29 absent"
+      ],
+      "atr_1h_pct": 0.27,
+      "age_bougies_min": {
+        "1d": 462,
+        "4h": 222,
+        "1h": 42,
+        "15m": 12
+      },
+      "evalue_le": "2026-12-29T07:41:30+00:00"
+    },
+    {
+      "symbole": "SPX500",
+      "prix": 7432.549999999999,
+      "date": "2026-12-29",
+      "heure": "08:41",
+      "jour": "mardi",
+      "version_strategie": "2026-12-26",
+      "sens": "long",
+      "tendance_1d": "neutre",
+      "verdict": "pas de setup",
+      "conditions": {
+        "pas_contre_1d": true,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": false,
+        "repli_15m": true,
+        "elan_15m": true,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": false,
+      "bonus": 5,
+      "score": {
+        "total": 65,
+        "detail": {
+          "tendance": 10,
+          "structure": 10,
+          "momentum": 15,
+          "volume": 5,
+          "liquidite": 10,
+          "multi_timeframe": 15,
+          "rendement_risque": 0
+        },
+        "note_volume": "volume non fourni par MoonX : 5 points par defaut",
+        "lecture": "aucune entree"
+      },
+      "volatilite_anormale": false,
+      "conditions_manquantes": [
+        "Un creux (achat) ou un sommet (vente) récent en 15 min permet un stop loss proche : entre 0,3 et 1 ATR 1 h, et assez loin pour que les frais restent sous 25 % du risque."
+      ],
+      "plan": {
+        "type": "au prix",
+        "entree": 7432.55,
+        "stop": 7401.93,
+        "cible": 7524.42,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.41,
+        "distance_stop_atr_1h": 2.8,
+        "stop_loss": "stop loss sous le creux 15 min de 7425.2 (elargi au minimum : bruit du marche et frais) : trop loin (2.80 ATR 1h, max 1.0)",
+        "plus_1r": 7463.17,
+        "plus_2r": 7493.79,
+        "take_profits": [
+          {
+            "nom": "TP1",
+            "prix": 7478.48,
+            "r": 1.5,
+            "part_pct": 40
+          },
+          {
+            "nom": "TP2",
+            "prix": 7524.42,
+            "r": 3.0,
+            "part_pct": 30
+          },
+          {
+            "nom": "TP3",
+            "prix": 7570.35,
+            "r": 4.5,
+            "part_pct": 30
+          }
+        ]
+      },
+      "session": "hors session, prochaine : US a 15:45",
+      "session_nom": null,
+      "fictif_seulement": false,
+      "filtres": [
+        "hors session, prochaine : US a 15:45",
+        "agenda du 2026-12-29 absent"
+      ],
+      "atr_1h_pct": 0.15,
+      "age_bougies_min": {
+        "1d": 462,
+        "4h": 222,
+        "1h": 42,
+        "15m": 12
+      },
+      "evalue_le": "2026-12-29T07:41:30+00:00"
+    },
+    {
+      "symbole": "FRA40",
+      "prix": 8426.25,
+      "date": "2026-12-29",
+      "heure": "08:41",
+      "jour": "mardi",
+      "version_strategie": "2026-12-26",
+      "sens": "long",
+      "tendance_1d": "hausse",
+      "verdict": "pas de setup",
+      "conditions": {
+        "pas_contre_1d": true,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": false,
+        "repli_15m": true,
+        "elan_15m": false,
+        "elan_1h": false,
+        "force_1h": true,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": false,
+      "bonus": 3,
+      "score": {
+        "total": 65,
+        "detail": {
+          "tendance": 20,
+          "structure": 10,
+          "momentum": 5,
+          "volume": 5,
+          "liquidite": 10,
+          "multi_timeframe": 15,
+          "rendement_risque": 0
+        },
+        "note_volume": "volume non fourni par MoonX : 5 points par defaut",
+        "lecture": "aucune entree"
+      },
+      "volatilite_anormale": false,
+      "conditions_manquantes": [
+        "Un creux (achat) ou un sommet (vente) récent en 15 min permet un stop loss proche : entre 0,3 et 1 ATR 1 h, et assez loin pour que les frais restent sous 25 % du risque."
+      ],
+      "plan": {
+        "type": "au prix",
+        "entree": 8426.25,
+        "stop": 8391.53,
+        "cible": 8530.4,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.41,
+        "distance_stop_atr_1h": 3.64,
+        "stop_loss": "stop loss sous le creux 15 min de 8415.3 (elargi au minimum : bruit du marche et frais) : trop loin (3.64 ATR 1h, max 1.0)",
+        "plus_1r": 8460.97,
+        "plus_2r": 8495.68,
+        "take_profits": [
+          {
+            "nom": "TP1",
+            "prix": 8478.32,
+            "r": 1.5,
+            "part_pct": 40
+          },
+          {
+            "nom": "TP2",
+            "prix": 8530.4,
+            "r": 3.0,
+            "part_pct": 30
+          },
+          {
+            "nom": "TP3",
+            "prix": 8582.47,
+            "r": 4.5,
+            "part_pct": 30
+          }
+        ]
+      },
+      "session": "hors session, prochaine : Europe a 09:15",
+      "session_nom": null,
+      "fictif_seulement": true,
+      "filtres": [
+        "hors session, prochaine : Europe a 09:15",
+        "agenda du 2026-12-29 absent"
+      ],
+      "atr_1h_pct": 0.11,
+      "age_bougies_min": {
+        "1d": 462,
+        "4h": 222,
+        "1h": 42,
+        "15m": 12
+      },
+      "evalue_le": "2026-12-29T07:41:30+00:00"
+    },
+    {
+      "symbole": "UK100",
+      "prix": 11002.400000000001,
+      "date": "2026-12-29",
+      "heure": "08:41",
+      "jour": "mardi",
+      "version_strategie": "2026-12-26",
+      "verdict": "donnees perimees",
+      "sens": null,
+      "age_bougies_min": {
+        "1d": 6222,
+        "4h": 222,
+        "1h": 42,
+        "15m": 12
+      },
+      "notes": [
+        "1d : derniere bougie fermee il y a 6222 min (max 1560), donnees perimees",
+        "rappelle MoonX : aucun verdict sur des donnees anciennes"
+      ],
+      "evalue_le": "2026-12-29T07:41:30+00:00"
+    }
+  ]
+}
