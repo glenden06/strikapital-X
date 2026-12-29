@@ -1,11 +1,12 @@
 {
-  "maj": "2026-12-29T09:56:02+00:00",
+  "maj": "2026-12-29T14:50:59+00:00",
   "overview": {
     "spotBalances": {
       "USDT": 0.2992
     },
     "futuresBalances": {
-      "LOCKED_MARGIN": 64.68
+      "LOCKED_MARGIN": 49.68,
+      "USDT": 14.88
     },
     "forexWallet": {
       "balance": 0,
@@ -18,19 +19,17 @@
     },
     "unifiedBalance": {
       "enabled": true,
-      "total": 64.9792,
+      "total": 64.8592,
       "availableFor": {
-        "spot": 0.2992,
-        "futures": 0.2992,
-        "forex": 0.2992
+        "spot": 15.1792,
+        "futures": 15.1792,
+        "forex": 15.1792
       }
     }
   },
   "positions_futures": [
     {
-      "_id": "6b3382af5c33155eaf1134a3",
       "symbol": "SUI",
-      "tokenAddress": "SUI",
       "side": "short",
       "size": 26.916039827987127,
       "entryPrice": 0.55728852,
@@ -39,30 +38,14 @@
       "marginMode": "isolated",
       "status": "open",
       "createdAt": "2026-12-29T09:51:43.203Z",
+      "markPrice": 0.5528,
+      "unrealizedPnl": 0.12081318308871666,
       "mode": "futures",
-      "markPrice": 0.5577,
-      "unrealizedPnl": -0.011075412068420672
+      "_id": "6b3382af5c33155eaf1134a3",
+      "id": "6b3382af5c33155eaf1134a3"
     },
     {
-      "_id": "6b3382685c33155eaf112e45",
-      "symbol": "LTC",
-      "tokenAddress": "LTC",
-      "side": "short",
-      "size": 0.3778289945970454,
-      "entryPrice": 39.7005,
-      "leverage": 1,
-      "margin": 15,
-      "marginMode": "isolated",
-      "status": "open",
-      "createdAt": "2026-12-29T09:50:32.829Z",
-      "mode": "futures",
-      "markPrice": 39.95,
-      "unrealizedPnl": -0.0942683341519646
-    },
-    {
-      "_id": "6b3381c45c33155eaf111bc7",
       "symbol": "AVAX",
-      "tokenAddress": "AVAX",
       "side": "short",
       "size": 3.3042641350246504,
       "entryPrice": 5.6048788,
@@ -71,14 +54,14 @@
       "marginMode": "isolated",
       "status": "open",
       "createdAt": "2026-12-29T09:47:48.698Z",
+      "markPrice": 5.578,
+      "unrealizedPnl": 0.08881465483249905,
       "mode": "futures",
-      "markPrice": 5.60076146,
-      "unrealizedPnl": 0.013604778893701193
+      "_id": "6b3381c45c33155eaf111bc7",
+      "id": "6b3381c45c33155eaf111bc7"
     },
     {
-      "_id": "6b33816f5c33155eaf111011",
       "symbol": "ADA",
-      "tokenAddress": "ADA",
       "side": "short",
       "size": 130.87637770469075,
       "entryPrice": 0.1234753,
@@ -87,9 +70,11 @@
       "marginMode": "isolated",
       "status": "open",
       "createdAt": "2026-12-29T09:46:23.291Z",
+      "markPrice": 0.12311153,
+      "unrealizedPnl": 0.047608899917635276,
       "mode": "futures",
-      "markPrice": 0.1237,
-      "unrealizedPnl": -0.02940792207024509
+      "_id": "6b33816f5c33155eaf111011",
+      "id": "6b33816f5c33155eaf111011"
     }
   ],
   "positions_forex": [],
@@ -98,62 +83,54 @@
       "positionId": "6b3382af5c33155eaf1134a3",
       "type": "take_profit",
       "triggerPrice": 0.54182,
-      "percentage": 100,
-      "status": "active"
+      "status": "active",
+      "symbol": "SUI",
+      "tokenAddress": "SUI"
     },
     {
       "positionId": "6b3382af5c33155eaf1134a3",
       "type": "stop_loss",
       "triggerPrice": 0.56339,
-      "percentage": 100,
-      "status": "active"
-    },
-    {
-      "positionId": "6b3382685c33155eaf112e45",
-      "type": "take_profit",
-      "triggerPrice": 39.466,
-      "percentage": 100,
-      "status": "active"
-    },
-    {
-      "positionId": "6b3382685c33155eaf112e45",
-      "type": "stop_loss",
-      "triggerPrice": 40.125,
-      "percentage": 100,
-      "status": "active"
-    },
-    {
-      "positionId": "6b3381c45c33155eaf111bc7",
-      "type": "take_profit",
-      "triggerPrice": 5.4742,
-      "percentage": 100,
-      "status": "active"
+      "status": "active",
+      "symbol": "SUI",
+      "tokenAddress": "SUI"
     },
     {
       "positionId": "6b3381c45c33155eaf111bc7",
       "type": "stop_loss",
       "triggerPrice": 5.6486,
-      "percentage": 100,
-      "status": "active"
+      "status": "active",
+      "symbol": "AVAX",
+      "tokenAddress": "AVAX"
     },
     {
-      "positionId": "6b33816f5c33155eaf111011",
+      "positionId": "6b3381c45c33155eaf111bc7",
       "type": "take_profit",
-      "triggerPrice": 0.12024,
-      "percentage": 100,
-      "status": "active"
+      "triggerPrice": 5.4742,
+      "status": "active",
+      "symbol": "AVAX",
+      "tokenAddress": "AVAX"
     },
     {
       "positionId": "6b33816f5c33155eaf111011",
       "type": "stop_loss",
       "triggerPrice": 0.12472,
-      "percentage": 100,
-      "status": "active"
+      "status": "active",
+      "symbol": "ADA",
+      "tokenAddress": "ADA"
+    },
+    {
+      "positionId": "6b33816f5c33155eaf111011",
+      "type": "take_profit",
+      "triggerPrice": 0.12024,
+      "status": "active",
+      "symbol": "ADA",
+      "tokenAddress": "ADA"
     }
   ],
   "resume": {
-    "solde_unifie_usdt": 64.9792,
+    "solde_unifie_usdt": 64.8592,
     "forex_equity": 0,
-    "positions_ouvertes": 4
+    "positions_ouvertes": 3
   }
 }
