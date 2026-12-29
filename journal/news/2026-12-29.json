@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-29",
+ "news": [
+  {
+   "titre": "Wall Street recule un peu lundi",
+   "resume": "Les grands indices US ont terminé en légère baisse. Des frappes américaines contre Cuba et la faiblesse des fabricants de puces ont pesé.",
+   "impact": "Le Nasdaq et le S&P 500 restent proches de leurs niveaux d'achat surveillés, sans les avoir franchis.",
+   "source": "Yahoo Finance",
+   "date": "2026-12-28",
+   "lien": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-futures-fall-135250883.html",
+   "categorie": "indices",
+   "marches": [
+    "NAS100",
+    "SPX500"
+   ],
+   "image": ""
+  },
+  {
+   "titre": "Le bitcoin repasse sous 50 000 $",
+   "resume": "Le bitcoin n'a pas tenu les 50 000 $. Les fonds bitcoin cotés (ETF) vont vers leur première année de sorties d'argent.",
+   "impact": "Le rebond des cryptos manque de force.",
+   "source": "FXStreet",
+   "date": "2026-12-28",
+   "lien": "https://www.fxstreet.com/cryptocurrencies/news/bitcoin-price-forecast-btc-slips-below-50k-as-etfs-face-first-annual-outflows-202612282153",
+   "categorie": "crypto",
+   "marches": [
+    "BTC",
+    "ETH"
+   ],
+   "image": ""
+  },
+  {
+   "titre": "L'or se reprend un peu avant la Fed",
+   "resume": "L'or remonte légèrement après sa baisse de lundi, car le dollar fait une pause. Le marché attend le compte rendu de la banque centrale US (Fed).",
+   "impact": "Mercredi à 20 h, l'or peut bouger brusquement dans les deux sens.",
+   "source": "Business Recorder",
+   "date": "2026-12-29",
+   "lien": "https://www.brecorder.com/news/40455784/gold-ticks-up-as-dollar-rally-pauses",
+   "categorie": "or",
+   "marches": [
+    "XAUUSD",
+    "XAGUSD"
+   ],
+   "image": ""
+  },
+  {
+   "titre": "Pétrole stable, discussions bloquées avec l'Iran",
+   "resume": "Les discussions entre les États-Unis et l'Iran n'avancent pas. Les navires restent menacés près du détroit d'Ormuz.",
+   "impact": "Le pétrole peut bouger brusquement à chaque annonce sur l'Iran.",
+   "source": "Investing.com",
+   "date": "2026-12-29",
+   "lien": "https://uk.investing.com/news/commodities-news/oil-steadies-as-hormuz-shipping-risks-persist-iran-talks-remain-stalled-5053521",
+   "categorie": "petrole",
+   "marches": [
+    "USOIL"
+   ],
+   "image": ""
+  },
+  {
+   "titre": "L'euro proche de son plus bas depuis mars 2025",
+   "resume": "Le dollar est soutenu par l'attente de nouvelles hausses de taux US. Les vendeurs attendent que l'euro passe sous son plancher récent.",
+   "impact": "L'euro-dollar touche presque son niveau de vente, en fictif seulement.",
+   "source": "FXStreet via TMGM",
+   "date": "2026-12-29",
+   "lien": "https://www.tmgm.com/en-eu/analysis/market-news/article/eur-usd-price-forecast-bears-await-break-below-trading-range-support-near-10660-202612290547",
+   "categorie": "forex",
+   "marches": [
+    "EURUSD"
+   ],
+   "image": ""
+  }
+ ]
+}

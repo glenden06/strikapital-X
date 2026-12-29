@@ -1,7 +1,7 @@
 {
   "BTC": {
     "symbole": "BTC",
-    "prix": 49043.59,
+    "prix": 49035.56,
     "sens": "short",
     "verdict": "pas de setup",
     "conditions": {
@@ -16,11 +16,11 @@
     "notes": [
       "pas de cassure : il faut une cloture 1d sous 42 507,00 (a 13,3 % du prix)"
     ],
-    "evalue_le": "2026-12-29T06:08:13+00:00"
+    "evalue_le": "2026-12-29T06:34:15+00:00"
   },
   "ETH": {
     "symbole": "ETH",
-    "prix": 1577.17,
+    "prix": 1575.63,
     "sens": "short",
     "verdict": "pas de setup",
     "conditions": {
@@ -33,13 +33,13 @@
     "plan": null,
     "reel": true,
     "notes": [
-      "pas de cassure : il faut une cloture 1d sous 1 304,55 (a 17,3 % du prix)"
+      "pas de cassure : il faut une cloture 1d sous 1 304,55 (a 17,2 % du prix)"
     ],
-    "evalue_le": "2026-12-29T06:09:39+00:00"
+    "evalue_le": "2026-12-29T06:34:15+00:00"
   },
   "SOL": {
     "symbole": "SOL",
-    "prix": 60.2,
+    "prix": 60.22,
     "sens": "short",
     "verdict": "pas de setup",
     "conditions": {
@@ -55,11 +55,11 @@
       "pas de cassure : il faut une cloture 1d sous 52,97 (a 12,0 % du prix)",
       "hors de tes marches reels : information seulement"
     ],
-    "evalue_le": "2026-12-29T06:09:40+00:00"
+    "evalue_le": "2026-12-29T06:34:15+00:00"
   },
   "XAUUSD": {
     "symbole": "XAUUSD",
-    "prix": 3614.295,
+    "prix": 3615.25,
     "sens": "short",
     "verdict": "a surveiller",
     "conditions": {
@@ -80,11 +80,11 @@
     "notes": [
       "pas de cassure : il faut une cloture 1d sous 3 567,93 (a 1,3 % du prix)"
     ],
-    "evalue_le": "2026-12-29T06:09:40+00:00"
+    "evalue_le": "2026-12-29T06:34:15+00:00"
   },
   "XAGUSD": {
     "symbole": "XAGUSD",
-    "prix": 42.4715,
+    "prix": 42.451499999999996,
     "sens": "short",
     "verdict": "pas de setup",
     "conditions": {
@@ -97,14 +97,14 @@
     "plan": null,
     "reel": false,
     "notes": [
-      "pas de cassure : il faut une cloture 1d sous 40,70 (a 4,2 % du prix)",
+      "pas de cassure : il faut une cloture 1d sous 40,70 (a 4,1 % du prix)",
       "hors de tes marches reels : information seulement"
     ],
-    "evalue_le": "2026-12-29T06:09:40+00:00"
+    "evalue_le": "2026-12-29T06:34:15+00:00"
   },
   "NAS100": {
     "symbole": "NAS100",
-    "prix": 27985.85,
+    "prix": 27999.85,
     "sens": "long",
     "verdict": "a surveiller",
     "conditions": {
@@ -125,11 +125,11 @@
     "notes": [
       "pas de cassure : il faut une cloture 1d au-dessus de 28 139,45 (a 0,5 % du prix)"
     ],
-    "evalue_le": "2026-12-29T06:09:40+00:00"
+    "evalue_le": "2026-12-29T06:34:15+00:00"
   },
   "SPX500": {
     "symbole": "SPX500",
-    "prix": 7428.200000000001,
+    "prix": 7432.049999999999,
     "sens": "long",
     "verdict": "a surveiller",
     "conditions": {
@@ -148,9 +148,9 @@
     },
     "reel": true,
     "notes": [
-      "pas de cassure : il faut une cloture 1d au-dessus de 7 442,35 (a 0,2 % du prix)"
+      "pas de cassure : il faut une cloture 1d au-dessus de 7 442,35 (a 0,1 % du prix)"
     ],
-    "evalue_le": "2026-12-29T06:09:40+00:00"
+    "evalue_le": "2026-12-29T06:34:15+00:00"
   },
   "EURUSD": {
     "symbole": "EURUSD",
@@ -176,11 +176,11 @@
       "pas de cassure : il faut une cloture 1d sous 1,0663 (a 0,0 % du prix)",
       "hors de tes marches reels : information seulement"
     ],
-    "evalue_le": "2026-12-29T06:09:40+00:00"
+    "evalue_le": "2026-12-29T06:34:15+00:00"
   },
   "USOIL": {
     "symbole": "USOIL",
-    "prix": 80.62,
+    "prix": 80.255,
     "sens": "short",
     "verdict": "pas de setup",
     "conditions": {
@@ -193,9 +193,9 @@
     "plan": null,
     "reel": false,
     "notes": [
-      "pas de cassure : il faut une cloture 1d sous 75,19 (a 6,7 % du prix)",
+      "pas de cassure : il faut une cloture 1d sous 75,19 (a 6,3 % du prix)",
       "hors de tes marches reels : information seulement"
     ],
-    "evalue_le": "2026-12-29T06:09:40+00:00"
+    "evalue_le": "2026-12-29T06:34:15+00:00"
   }
 }
