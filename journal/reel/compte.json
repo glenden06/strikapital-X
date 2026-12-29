@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-28T14:50:43+00:00",
+  "maj": "2026-12-29T06:07:51+00:00",
   "overview": {
     "spotBalances": {
       "USDT": 65.0245
@@ -12,18 +12,11 @@
       "equity": 0,
       "margin": 0,
       "freeMargin": 0,
-      "marginLevel": 0,
-      "transferableBalance": 0,
-      "minRequiredBalance": 0
+      "marginLevel": 0
     },
     "unifiedBalance": {
       "enabled": true,
-      "total": 65.0245,
-      "availableFor": {
-        "spot": 65.0245,
-        "futures": 65.0245,
-        "forex": 65.0245
-      }
+      "total": 65.0245
     }
   },
   "positions_futures": [],
