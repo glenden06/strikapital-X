@@ -384,6 +384,192 @@
         "rappelle MoonX : aucun verdict sur des donnees anciennes"
       ],
       "evalue_le": "2026-12-30T07:41:23+00:00"
+    },
+    {
+      "symbole": "LTC",
+      "prix": 39.88,
+      "date": "2026-12-30",
+      "heure": "09:51",
+      "jour": "mercredi",
+      "version_strategie": "2026-12-26",
+      "sens": "short",
+      "tendance_1d": "baisse",
+      "verdict": "a surveiller",
+      "conditions": {
+        "pas_contre_1d": true,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": true,
+        "repli_15m": false,
+        "elan_15m": false,
+        "elan_1h": false,
+        "force_1h": false,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": true,
+      "bonus": 1,
+      "score": {
+        "total": 75,
+        "detail": {
+          "tendance": 20,
+          "structure": 10,
+          "momentum": 5,
+          "volume": 10,
+          "liquidite": 10,
+          "multi_timeframe": 10,
+          "rendement_risque": 10
+        },
+        "note_volume": "volume 15 min a 129 % de la moyenne",
+        "lecture": "a surveiller"
+      },
+      "volatilite_anormale": false,
+      "conditions_manquantes": [],
+      "plan": {
+        "type": "au prix",
+        "entree": 39.88,
+        "stop": 40.044,
+        "cible": 39.387,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.41,
+        "distance_stop_atr_1h": 0.43,
+        "stop_loss": "stop loss au-dessus du sommet 15 min de 39.89 (elargi au minimum : bruit du marche et frais)",
+        "plus_1r": 39.716,
+        "plus_2r": 39.551,
+        "take_profits": [
+          {
+            "nom": "TP1",
+            "prix": 39.634,
+            "r": 1.5,
+            "part_pct": 40
+          },
+          {
+            "nom": "TP2",
+            "prix": 39.387,
+            "r": 3.0,
+            "part_pct": 30
+          },
+          {
+            "nom": "TP3",
+            "prix": 39.141,
+            "r": 4.5,
+            "part_pct": 30
+          }
+        ]
+      },
+      "session": "session ouverte (Europe 09:15-12:00)",
+      "session_nom": "Europe",
+      "fictif_seulement": true,
+      "filtres": [],
+      "atr_1h_pct": 0.96,
+      "age_bougies_min": {
+        "1d": 532,
+        "4h": 52,
+        "1h": 52,
+        "15m": 7
+      },
+      "evalue_le": "2026-12-30T08:51:56+00:00"
+    }
+  ],
+  "tris": [
+    {
+      "date": "2026-12-30",
+      "heure": "09:51",
+      "a_analyser": [
+        {
+          "symbole": "LTC",
+          "force": 1.77,
+          "position_ouverte": false,
+          "marche_reel": false
+        }
+      ],
+      "ecartes": [
+        {
+          "symbole": "BTC",
+          "raison": "contre la tendance de fond (baisse en 1d)"
+        },
+        {
+          "symbole": "ETH",
+          "raison": "contre la tendance de fond (baisse en 1d)"
+        },
+        {
+          "symbole": "SOL",
+          "raison": "contre la tendance de fond (baisse en 1d)"
+        },
+        {
+          "symbole": "BNB",
+          "raison": "contre la tendance de fond (baisse en 1d)"
+        },
+        {
+          "symbole": "DOGE",
+          "raison": "1h pas d'accord avec le 4h"
+        },
+        {
+          "symbole": "ADA",
+          "raison": "1h pas d'accord avec le 4h"
+        },
+        {
+          "symbole": "AVAX",
+          "raison": "1h pas d'accord avec le 4h"
+        },
+        {
+          "symbole": "LINK",
+          "raison": "1h pas d'accord avec le 4h"
+        },
+        {
+          "symbole": "SUI",
+          "raison": "1h pas d'accord avec le 4h"
+        },
+        {
+          "symbole": "DOT",
+          "raison": "1h pas d'accord avec le 4h"
+        },
+        {
+          "symbole": "XAUUSD",
+          "raison": "bouge trop peu : 0.37 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "EURUSD",
+          "raison": "bouge trop peu : 0.09 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "GBPUSD",
+          "raison": "bouge trop peu : 0.1 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "USDJPY",
+          "raison": "1h pas d'accord avec le 4h"
+        },
+        {
+          "symbole": "AUDUSD",
+          "raison": "pas de tendance 4h claire"
+        },
+        {
+          "symbole": "USDCAD",
+          "raison": "bouge trop peu : 0.08 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "USDCHF",
+          "raison": "bouge trop peu : 0.12 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "EURGBP",
+          "raison": "bouge trop peu : 0.07 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "GBPJPY",
+          "raison": "pas de tendance 4h claire"
+        },
+        {
+          "symbole": "FRA40",
+          "raison": "bouge trop peu : 0.13 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "UK100",
+          "raison": "bouge trop peu : 0.14 % par heure, il faut 0.4 % pour couvrir les frais"
+        }
+      ]
     }
   ]
 }
