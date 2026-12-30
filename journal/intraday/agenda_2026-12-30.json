@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-30",
+  "jour": "mercredi",
+  "enregistre_le": "2026-12-30T07:42:12+00:00",
+  "evenements": [
+    {
+      "heure": "09:00",
+      "titre": "Espagne : inflation provisoire de decembre (09:00 Madrid, 08:00 UTC)",
+      "importance": "moyen",
+      "marches": [
+        "EURUSD",
+        "EURGBP",
+        "FRA40"
+      ],
+      "source": "Catalunya Info (dates INE), https://www.catalunyainfo.com/en/calculators/spain-inflation-cpi/ ; Newsquawk (semaine), https://www.newsquawk.com/headlines/weekly-economic-calendar-28th---1st-january-2027"
+    },
+    {
+      "heure": "15:45",
+      "titre": "US : activite de Chicago, PMI de decembre (09:45 New York, 14:45 UTC)",
+      "importance": "moyen",
+      "marches": [
+        "NAS100",
+        "SPX500",
+        "XAUUSD",
+        "EURUSD",
+        "USDJPY"
+      ],
+      "source": "Agenda Macro Zonebourse du 30/12, https://www.boursorama.com/bourse/actualites/agenda-macro-zonebourse-le-30-decembre-2026-8d97ba85e83a973c852f83d9effe1899 ; Thrive in Markets, https://thriveinmarkets.com/market-insights/week-ahead-2026-12-28/"
+    },
+    {
+      "heure": "16:30",
+      "titre": "US : stocks de petrole brut EIA (10:30 New York, 15:30 UTC)",
+      "importance": "moyen",
+      "marches": [
+        "USDCAD"
+      ],
+      "source": "Agenda Macro Zonebourse du 30/12, https://www.boursorama.com/bourse/actualites/agenda-macro-zonebourse-le-30-decembre-2026-8d97ba85e83a973c852f83d9effe1899 ; ActionForex, https://actionforex.com/economic-calendar/665169-summary-12-28-1-1"
+    },
+    {
+      "heure": "20:00",
+      "titre": "US : compte rendu (minutes) de la reunion de la Fed des 8 et 9 decembre (14:00 New York, 19:00 UTC)",
+      "importance": "majeur",
+      "marches": [
+        "TOUS"
+      ],
+      "source": "Agenda Macro Zonebourse du 30/12, https://www.boursorama.com/bourse/actualites/agenda-macro-zonebourse-le-30-decembre-2026-8d97ba85e83a973c852f83d9effe1899 ; Finance Calendar, https://www.financecalendar.com/event/fomc-minutes-december-2026/"
+    }
+  ]
+}
