@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-30",
+ "news": [
+  {
+   "titre": "L'or perd 1,5 % avant la Fed",
+   "resume": "L'or a nettement reculé mardi. Le dollar et les taux US montent, ce qui rend l'or moins attirant.",
+   "impact": "L'or a cassé son plancher de 20 jours, mais la Fed parle ce soir à 20 h : pas de vente aujourd'hui.",
+   "source": "Jiji / The Nation",
+   "date": "2026-12-30",
+   "lien": "https://jen.jiji.com/partners/nation/20261230NATION-40075220/",
+   "categorie": "or",
+   "marches": [
+    "XAUUSD",
+    "XAGUSD"
+   ],
+   "image": ""
+  },
+  {
+   "titre": "Wall Street baisse encore, la technologie pèse",
+   "resume": "Le S&P 500 perd 0,3 % et le Nasdaq 0,6 %. Les taux US montent et les valeurs technologiques reculent.",
+   "impact": "Le S&P 500 et le Nasdaq s'éloignent un peu de leurs niveaux d'achat surveillés.",
+   "source": "AP via LMT Online",
+   "date": "2026-12-29",
+   "lien": "https://www.lmtonline.com/business/article/how-major-us-stock-indexes-fared-tuesday-22601829.php",
+   "categorie": "indices",
+   "marches": [
+    "NAS100",
+    "SPX500"
+   ],
+   "image": ""
+  },
+  {
+   "titre": "L'euro et la livre au plus bas de l'année",
+   "resume": "Le dollar monte avant le compte rendu de la banque centrale US (Fed). Le marché attend d'autres hausses de taux.",
+   "impact": "L'euro-dollar a cassé son plancher de 20 jours. En fictif seulement, et pas avant la Fed.",
+   "source": "FXStreet",
+   "date": "2026-12-29",
+   "lien": "https://www.fxstreet.com/news/forex-today-euro-and-pound-hit-fresh-2026-lows-ahead-of-fed-minutes-202612292040",
+   "categorie": "forex",
+   "marches": [
+    "EURUSD"
+   ],
+   "image": ""
+  },
+  {
+   "titre": "Le pétrole baisse malgré des attaques de pétroliers",
+   "resume": "Des pétroliers ont été attaqués près du détroit d'Ormuz. Le pétrole a quand même terminé mardi en baisse.",
+   "impact": "Le pétrole peut bouger brusquement à chaque annonce sur l'Iran.",
+   "source": "CNBC",
+   "date": "2026-12-29",
+   "lien": "https://www.cnbc.com/2026/12/29/oil-price-today-wti-brent-hormuz.html",
+   "categorie": "petrole",
+   "marches": [
+    "USOIL"
+   ],
+   "image": ""
+  },
+  {
+   "titre": "Le bitcoin repasse 49 000 $ sans tenir",
+   "resume": "Le bitcoin est repassé au-dessus de 49 000 $ mardi. Il est redescendu un peu dessous depuis.",
+   "impact": "Pas de signal sur les cryptos : la tendance de fond reste à la baisse.",
+   "source": "Crypto Times",
+   "date": "2026-12-29",
+   "lien": "https://www.cryptotimes.io/2026/12/29/crypto-market-today-btc-reclaims-49k-etf-inflows-return-zec-leads-gains/",
+   "categorie": "crypto",
+   "marches": [
+    "BTC",
+    "ETH"
+   ],
+   "image": ""
+  }
+ ]
+}
