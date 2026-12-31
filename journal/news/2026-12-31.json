@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-31",
+ "news": [
+  {
+   "titre": "La Fed prépare d'autres hausses de taux",
+   "resume": "Presque tous les membres de la banque centrale US attendent de nouvelles hausses de taux. L'or a encore reculé mercredi.",
+   "impact": "L'or garde un signal de vente, mais il y a trop peu d'échanges avant lundi pour entrer.",
+   "source": "The Nation Thailand",
+   "date": "2026-12-30",
+   "lien": "https://www.nationthailand.com/business/trading-investment/40075255",
+   "image": "",
+   "categorie": "banques centrales",
+   "marches": [
+    "XAUUSD",
+    "XAGUSD"
+   ]
+  },
+  {
+   "titre": "Wall Street baisse pour la troisième fois de suite",
+   "resume": "Le S&P 500 et le Nasdaq perdent chacun 0,8 % mercredi. Les valeurs technologiques, comme Nvidia, pèsent le plus.",
+   "impact": "Les idées d'achat d'hier sur le S&P 500 et le Nasdaq sont retirées.",
+   "source": "AP via Yahoo Finance",
+   "date": "2026-12-30",
+   "lien": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214225572.html",
+   "image": "",
+   "categorie": "indices",
+   "marches": [
+    "NAS100",
+    "SPX500"
+   ]
+  },
+  {
+   "titre": "Le bitcoin repasse au-dessus de 51 000 $",
+   "resume": "Le bitcoin monte fortement. Beaucoup de vendeurs à découvert ont été forcés de racheter, ce qui accélère la hausse.",
+   "impact": "La tendance de fond reste à la baisse : pas de signal d'achat pour l'instant.",
+   "source": "crypto.news",
+   "date": "2026-12-31",
+   "lien": "https://crypto.news/bitcoin-price-rally-quantum-upgrade-short-liquidations/",
+   "image": "",
+   "categorie": "crypto",
+   "marches": [
+    "BTC",
+    "ETH"
+   ]
+  },
+  {
+   "titre": "L'euro teste 1,06 dollar",
+   "resume": "L'euro recule après le compte rendu de la banque centrale US. Le dollar est au plus haut depuis 22 mois.",
+   "impact": "L'euro-dollar a un signal de vente, en fictif seulement et pas avant lundi.",
+   "source": "FXStreet",
+   "date": "2026-12-30",
+   "lien": "https://www.fxstreet.com/news/euro-tests-10600-as-fed-minutes-signal-more-hikes-ahead-202612301913",
+   "image": "",
+   "categorie": "forex",
+   "marches": [
+    "EURUSD"
+   ]
+  },
+  {
+   "titre": "Le pétrole rebondit avec les tensions au Moyen-Orient",
+   "resume": "Le pétrole américain remonte après un plus bas de deux semaines. Des attaques de pétroliers inquiètent le marché.",
+   "impact": "Le pétrole peut bouger brusquement à chaque annonce, surtout avec peu d'échanges.",
+   "source": "FXStreet",
+   "date": "2026-12-31",
+   "lien": "https://fxstreet.com/news/wti-recovers-from-two-week-low-climbs-back-to-mid-7800s-amid-middle-east-jitters-202612310241",
+   "image": "",
+   "categorie": "petrole",
+   "marches": [
+    "USOIL"
+   ]
+  }
+ ]
+}

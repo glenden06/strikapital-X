@@ -1,0 +1,110 @@
+[
+  {
+    "symbole": "BTC",
+    "biais": "neutre",
+    "conviction": "faible",
+    "prix": 51223.74,
+    "niveaux": {
+      "support": 47194.972,
+      "resistance": 50203.833,
+      "invalidation": null
+    },
+    "action_fictive": "aucune"
+  },
+  {
+    "symbole": "ETH",
+    "biais": "neutre",
+    "conviction": "faible",
+    "prix": 1649.97,
+    "niveaux": {
+      "support": 1507.7004,
+      "resistance": 1616.7656,
+      "invalidation": null
+    },
+    "action_fictive": "aucune"
+  },
+  {
+    "symbole": "SOL",
+    "biais": "baissier",
+    "conviction": "faible",
+    "prix": 61.35,
+    "niveaux": {
+      "support": 58.226213,
+      "resistance": 60.949787,
+      "invalidation": null
+    },
+    "action_fictive": "aucune"
+  },
+  {
+    "symbole": "XAUUSD",
+    "biais": "baissier",
+    "conviction": "moyenne",
+    "prix": 3567.6499999999996,
+    "niveaux": {
+      "support": 3508.688,
+      "resistance": 3652.065,
+      "invalidation": 3626.31
+    },
+    "action_fictive": "aucune"
+  },
+  {
+    "symbole": "XAGUSD",
+    "biais": "baissier",
+    "conviction": "faible",
+    "prix": 42.025999999999996,
+    "niveaux": {
+      "support": 40.312483,
+      "resistance": 43.073367,
+      "invalidation": 42.8336
+    },
+    "action_fictive": "aucune"
+  },
+  {
+    "symbole": "NAS100",
+    "biais": "neutre",
+    "conviction": "faible",
+    "prix": 27533.550000000003,
+    "niveaux": {
+      "support": 27531.035,
+      "resistance": 28119.905,
+      "invalidation": null
+    },
+    "action_fictive": "aucune"
+  },
+  {
+    "symbole": "SPX500",
+    "biais": "neutre",
+    "conviction": "faible",
+    "prix": 7319.6,
+    "niveaux": {
+      "support": 7331.8567,
+      "resistance": 7465.4033,
+      "invalidation": null
+    },
+    "action_fictive": "aucune"
+  },
+  {
+    "symbole": "EURUSD",
+    "biais": "baissier",
+    "conviction": "moyenne",
+    "prix": 1.0588549999999999,
+    "niveaux": {
+      "support": 1.0581888,
+      "resistance": 1.0727277,
+      "invalidation": 1.06708
+    },
+    "action_fictive": "aucune"
+  },
+  {
+    "symbole": "USOIL",
+    "biais": "baissier",
+    "conviction": "faible",
+    "prix": 79.17,
+    "niveaux": {
+      "support": 76.146528,
+      "resistance": 81.754472,
+      "invalidation": null
+    },
+    "action_fictive": "aucune"
+  }
+]

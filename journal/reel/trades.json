@@ -2,7 +2,6 @@
   "futures": [
     {
       "_id": "6b25298bf81a84231d57a3ad",
-      "memberId": "ahoglenden@gmail.com",
       "tokenAddress": "BTC",
       "symbol": "BTC",
       "side": "short",
@@ -28,7 +27,6 @@
     },
     {
       "_id": "6b2918d24b3b8549da5db3f0",
-      "memberId": "ahoglenden@gmail.com",
       "tokenAddress": "SOL",
       "symbol": "SOL",
       "side": "short",
@@ -52,7 +50,6 @@
     },
     {
       "_id": "6b300b7277bdfb9a7803ac53",
-      "memberId": "ahoglenden@gmail.com",
       "tokenAddress": "AVAX",
       "symbol": "AVAX",
       "side": "long",
@@ -76,7 +73,6 @@
     },
     {
       "_id": "6b3089d277bdfb9a7804e7c2",
-      "memberId": "ahoglenden@gmail.com",
       "tokenAddress": "BTC",
       "symbol": "BTC",
       "side": "long",
@@ -101,7 +97,6 @@
     },
     {
       "_id": "6b30634177bdfb9a78045665",
-      "memberId": "ahoglenden@gmail.com",
       "tokenAddress": "SOL",
       "symbol": "SOL",
       "side": "short",
@@ -125,7 +120,6 @@
     },
     {
       "_id": "6b30603377bdfb9a780424d2",
-      "memberId": "ahoglenden@gmail.com",
       "tokenAddress": "LINK",
       "symbol": "LINK",
       "side": "short",
@@ -152,7 +146,6 @@
     },
     {
       "_id": "6b305d8877bdfb9a78042312",
-      "memberId": "ahoglenden@gmail.com",
       "tokenAddress": "ETH",
       "symbol": "ETH",
       "side": "long",
@@ -176,7 +169,6 @@
     },
     {
       "_id": "6b303c7d77bdfb9a78040c93",
-      "memberId": "ahoglenden@gmail.com",
       "tokenAddress": "INJ",
       "symbol": "INJ",
       "side": "long",
@@ -201,7 +193,6 @@
     },
     {
       "_id": "6b300de677bdfb9a7803ae64",
-      "memberId": "ahoglenden@gmail.com",
       "tokenAddress": "LINK",
       "symbol": "LINK",
       "side": "long",
@@ -225,7 +216,6 @@
     },
     {
       "_id": "6b31528477bdfb9a78089dce",
-      "memberId": "ahoglenden@gmail.com",
       "tokenAddress": "BTC",
       "symbol": "BTC",
       "side": "long",
@@ -249,7 +239,6 @@
     },
     {
       "_id": "6b311eae77bdfb9a7807ae07",
-      "memberId": "ahoglenden@gmail.com",
       "tokenAddress": "HYPE",
       "symbol": "HYPE",
       "side": "long",
@@ -278,7 +267,6 @@
     {
       "_id": "6b31526377bdfb9a780899bc",
       "positionId": "6b311eae77bdfb9a7807ae07",
-      "memberId": "ahoglenden@gmail.com",
       "symbol": "HYPE",
       "tokenAddress": "HYPE",
       "side": "long",
@@ -298,7 +286,6 @@
     },
     {
       "_id": "6b31167b77bdfb9a78076c81",
-      "memberId": "ahoglenden@gmail.com",
       "tokenAddress": "HYPE",
       "symbol": "HYPE",
       "side": "short",
@@ -323,7 +310,6 @@
     },
     {
       "_id": "6b3104ef77bdfb9a780727c6",
-      "memberId": "ahoglenden@gmail.com",
       "tokenAddress": "HYPE",
       "symbol": "HYPE",
       "side": "short",
@@ -348,7 +334,6 @@
     },
     {
       "_id": "6b30f6ed77bdfb9a78069ec7",
-      "memberId": "ahoglenden@gmail.com",
       "tokenAddress": "HYPE",
       "symbol": "HYPE",
       "side": "short",
@@ -373,7 +358,6 @@
     },
     {
       "_id": "6b30a5f777bdfb9a7805a50c",
-      "memberId": "ahoglenden@gmail.com",
       "tokenAddress": "BTC",
       "symbol": "BTC",
       "side": "long",
@@ -403,7 +387,6 @@
     {
       "_id": "6b30cf0e77bdfb9a78063015",
       "positionId": "6b30a5f777bdfb9a7805a50c",
-      "memberId": "ahoglenden@gmail.com",
       "symbol": "BTC",
       "tokenAddress": "BTC",
       "side": "long",
@@ -435,7 +418,9 @@
       "status": "closed",
       "createdAt": "2026-12-29T09:46:23.291Z",
       "updatedAt": "2026-12-29T20:30:51.476Z",
+      "maintenanceMarginRateAtOpen": 0.005,
       "mode": "futures",
+      "__v": 0,
       "markPrice": 0.1223,
       "unrealizedPnl": 0.15381900671632176,
       "closedAt": "2026-12-29T20:30:51.472Z",
@@ -456,7 +441,9 @@
       "status": "closed",
       "createdAt": "2026-12-29T09:47:48.698Z",
       "updatedAt": "2026-12-29T20:30:39.286Z",
+      "maintenanceMarginRateAtOpen": 0.005,
       "mode": "futures",
+      "__v": 0,
       "markPrice": 5.511,
       "unrealizedPnl": 0.3102003518791512,
       "closedAt": "2026-12-29T20:30:39.282Z",
@@ -477,7 +464,9 @@
       "status": "closed",
       "createdAt": "2026-12-29T09:51:43.203Z",
       "updatedAt": "2026-12-29T20:30:33.687Z",
+      "maintenanceMarginRateAtOpen": 0.005,
       "mode": "futures",
+      "__v": 0,
       "markPrice": 0.5452,
       "unrealizedPnl": 0.3253750857814172,
       "closedAt": "2026-12-29T20:30:33.683Z",
@@ -498,7 +487,9 @@
       "status": "closed",
       "createdAt": "2026-12-29T09:50:32.829Z",
       "updatedAt": "2026-12-29T12:43:09.819Z",
+      "maintenanceMarginRateAtOpen": 0.005,
       "mode": "futures",
+      "__v": 0,
       "markPrice": 39.99,
       "unrealizedPnl": -0.1093814939358461,
       "closedAt": "2026-12-29T12:43:09.815Z",
@@ -507,5 +498,5 @@
     }
   ],
   "forex": [],
-  "maj": "2026-12-30T20:47:03+00:00"
+  "maj": "2026-12-31T06:34:21+00:00"
 }
