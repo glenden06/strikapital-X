@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-31",
+  "jour": "jeudi",
+  "enregistre_le": "2026-12-31T07:42:19+00:00",
+  "evenements": [
+    {
+      "heure": "02:30",
+      "titre": "Chine : activite des usines, PMI officiel de decembre (01:30 UTC), deja publie : 49,5",
+      "importance": "moyen",
+      "marches": [
+        "AUDUSD",
+        "XAUUSD",
+        "FRA40"
+      ],
+      "source": "Newsquawk (semaine), https://www.newsquawk.com/headlines/weekly-economic-calendar-28th---1st-january-2027 ; Seeking Alpha du 31/12, https://seekingalpha.com/news/4687728-asian-markets-trade-mixed-on-final-day-of-2026-as-china-pmi-stabilizes-trump-sets-15-copper-tariff"
+    },
+    {
+      "heure": "13:30",
+      "titre": "Londres : cloture avancee de la Bourse, Saint-Sylvestre (12:30 Londres, 12:30 UTC)",
+      "importance": "moyen",
+      "marches": [
+        "UK100"
+      ],
+      "source": "Admiral Markets, https://admiralmarkets.com/analytics/traders-blog/stock-market-holiday-hours-christmas-new-year-2026 ; Cboe Europe, https://www.cboe.com/en/about/hours/european-equities/"
+    },
+    {
+      "heure": "14:05",
+      "titre": "Paris : cloture avancee de la Bourse (Euronext), Saint-Sylvestre (13:05 UTC)",
+      "importance": "moyen",
+      "marches": [
+        "FRA40"
+      ],
+      "source": "Finance Calendar, https://www.financecalendar.com/event/euronext-new-year-s-eve-half-trading-day-2026-early-close/ ; ICE, https://www.ice.com/publicdocs/futures/Christmas_And_New_Year_2026.pdf"
+    },
+    {
+      "heure": "14:30",
+      "titre": "US : inscriptions hebdomadaires au chomage, semaine au 26 decembre (08:30 New York, 13:30 UTC)",
+      "importance": "moyen",
+      "marches": [
+        "TOUS"
+      ],
+      "source": "Newsquawk (semaine), https://www.newsquawk.com/headlines/weekly-economic-calendar-28th---1st-january-2027 ; ZeroHedge (semaine), https://www.zerohedge.com/markets/key-events-holiday-shortened-week-fed-minutes-china-pmis-and-183-billion-treasury-supply"
+    },
+    {
+      "heure": "20:00",
+      "titre": "US : cloture avancee du marche obligataire, recommandation SIFMA (14:00 New York, 19:00 UTC)",
+      "importance": "moyen",
+      "marches": [
+        "XAUUSD",
+        "NAS100",
+        "SPX500",
+        "EURUSD",
+        "USDJPY"
+      ],
+      "source": "Kiplinger, https://www.kiplinger.com/investing/stock-market-holidays ; Finance Calendar, https://www.financecalendar.com/event/bond-market-new-year-s-eve-2026-early-close/"
+    }
+  ]
+}
