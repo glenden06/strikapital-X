@@ -877,6 +877,101 @@
           "raison": "bouge trop peu : 0.15 % par heure, il faut 0.4 % pour couvrir les frais"
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "heure": "15:51",
+      "a_analyser": [],
+      "ecartes": [
+        {
+          "symbole": "BTC",
+          "raison": "contre la tendance de fond (baisse en 1d)"
+        },
+        {
+          "symbole": "ETH",
+          "raison": "contre la tendance de fond (baisse en 1d)"
+        },
+        {
+          "symbole": "SOL",
+          "raison": "contre la tendance de fond (baisse en 1d)"
+        },
+        {
+          "symbole": "BNB",
+          "raison": "contre la tendance de fond (baisse en 1d)"
+        },
+        {
+          "symbole": "DOGE",
+          "raison": "1h pas d'accord avec le 4h"
+        },
+        {
+          "symbole": "ADA",
+          "raison": "pas de tendance 4h claire"
+        },
+        {
+          "symbole": "AVAX",
+          "raison": "1h pas d'accord avec le 4h"
+        },
+        {
+          "symbole": "LINK",
+          "raison": "pas de tendance 4h claire"
+        },
+        {
+          "symbole": "LTC",
+          "raison": "pas de tendance 4h claire"
+        },
+        {
+          "symbole": "SUI",
+          "raison": "pas de tendance 4h claire"
+        },
+        {
+          "symbole": "DOT",
+          "raison": "1h pas d'accord avec le 4h"
+        },
+        {
+          "symbole": "XAUUSD",
+          "raison": "1h pas d'accord avec le 4h"
+        },
+        {
+          "symbole": "NAS100",
+          "raison": "bouge trop peu : 0.29 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "SPX500",
+          "raison": "bouge trop peu : 0.18 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "EURUSD",
+          "raison": "bouge trop peu : 0.12 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "GBPUSD",
+          "raison": "bouge trop peu : 0.12 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "USDJPY",
+          "raison": "bouge trop peu : 0.06 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "AUDUSD",
+          "raison": "bouge trop peu : 0.13 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "USDCAD",
+          "raison": "bouge trop peu : 0.1 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "USDCHF",
+          "raison": "bouge trop peu : 0.14 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "EURGBP",
+          "raison": "bouge trop peu : 0.06 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "GBPJPY",
+          "raison": "1h pas d'accord avec le 4h"
+        }
+      ]
     }
   ]
 }
