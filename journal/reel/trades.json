@@ -406,7 +406,6 @@
     },
     {
       "_id": "6b33816f5c33155eaf111011",
-      "tokenAddress": "ADA",
       "symbol": "ADA",
       "side": "short",
       "size": 130.87637770469075,
@@ -414,22 +413,15 @@
       "leverage": 1,
       "margin": 16.16,
       "marginMode": "isolated",
-      "orderType": "market",
       "status": "closed",
       "createdAt": "2026-12-29T09:46:23.291Z",
-      "updatedAt": "2026-12-29T20:30:51.476Z",
-      "maintenanceMarginRateAtOpen": 0.005,
-      "mode": "futures",
-      "__v": 0,
-      "markPrice": 0.1223,
-      "unrealizedPnl": 0.15381900671632176,
       "closedAt": "2026-12-29T20:30:51.472Z",
       "exitPrice": 0.1223,
-      "pnl": 0.15381900671632176
+      "pnl": 0.15381900671632176,
+      "mode": "futures"
     },
     {
       "_id": "6b3381c45c33155eaf111bc7",
-      "tokenAddress": "AVAX",
       "symbol": "AVAX",
       "side": "short",
       "size": 3.3042641350246504,
@@ -437,22 +429,15 @@
       "leverage": 1,
       "margin": 18.52,
       "marginMode": "isolated",
-      "orderType": "market",
       "status": "closed",
       "createdAt": "2026-12-29T09:47:48.698Z",
-      "updatedAt": "2026-12-29T20:30:39.286Z",
-      "maintenanceMarginRateAtOpen": 0.005,
-      "mode": "futures",
-      "__v": 0,
-      "markPrice": 5.511,
-      "unrealizedPnl": 0.3102003518791512,
       "closedAt": "2026-12-29T20:30:39.282Z",
       "exitPrice": 5.511,
-      "pnl": 0.3102003518791512
+      "pnl": 0.3102003518791512,
+      "mode": "futures"
     },
     {
       "_id": "6b3382af5c33155eaf1134a3",
-      "tokenAddress": "SUI",
       "symbol": "SUI",
       "side": "short",
       "size": 26.916039827987127,
@@ -460,22 +445,15 @@
       "leverage": 1,
       "margin": 15,
       "marginMode": "isolated",
-      "orderType": "market",
       "status": "closed",
       "createdAt": "2026-12-29T09:51:43.203Z",
-      "updatedAt": "2026-12-29T20:30:33.687Z",
-      "maintenanceMarginRateAtOpen": 0.005,
-      "mode": "futures",
-      "__v": 0,
-      "markPrice": 0.5452,
-      "unrealizedPnl": 0.3253750857814172,
       "closedAt": "2026-12-29T20:30:33.683Z",
       "exitPrice": 0.5451,
-      "pnl": 0.32806668976421566
+      "pnl": 0.32806668976421566,
+      "mode": "futures"
     },
     {
       "_id": "6b3382685c33155eaf112e45",
-      "tokenAddress": "LTC",
       "symbol": "LTC",
       "side": "short",
       "size": 0.3778289945970454,
@@ -483,20 +461,14 @@
       "leverage": 1,
       "margin": 15,
       "marginMode": "isolated",
-      "orderType": "market",
       "status": "closed",
       "createdAt": "2026-12-29T09:50:32.829Z",
-      "updatedAt": "2026-12-29T12:43:09.819Z",
-      "maintenanceMarginRateAtOpen": 0.005,
-      "mode": "futures",
-      "__v": 0,
-      "markPrice": 39.99,
-      "unrealizedPnl": -0.1093814939358461,
       "closedAt": "2026-12-29T12:43:09.815Z",
       "exitPrice": 39.99,
-      "pnl": -0.1093814939358461
+      "pnl": -0.1093814939358461,
+      "mode": "futures"
     }
   ],
   "forex": [],
-  "maj": "2026-12-31T06:34:21+00:00"
+  "maj": "2026-12-31T20:47:06+00:00"
 }
