@@ -1,0 +1,19 @@
+{
+  "date": "2027-01-01",
+  "jour": "vendredi",
+  "enregistre_le": "2027-01-01T07:42:46+00:00",
+  "evenements": [
+    {
+      "heure": "06:01",
+      "titre": "US : entree en vigueur de la taxe de 15 % sur le cuivre raffine importe (00:01 New York, 05:01 UTC), deja passe",
+      "importance": "moyen",
+      "marches": [
+        "XAUUSD",
+        "NAS100",
+        "SPX500",
+        "AUDUSD"
+      ],
+      "source": "Maison Blanche, https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/ ; Yahoo Finance, https://finance.yahoo.com/economy/policy/articles/trump-signs-proclamation-imposing-15-025544416.html"
+    }
+  ]
+}
