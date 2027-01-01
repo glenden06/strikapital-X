@@ -1,7 +1,7 @@
 {
   "BTC": {
     "symbole": "BTC",
-    "prix": 49197.54,
+    "prix": 49398.79,
     "sens": "short",
     "verdict": "pas de setup",
     "conditions": {
@@ -14,13 +14,13 @@
     "plan": null,
     "reel": true,
     "notes": [
-      "pas de cassure : il faut une cloture 1d sous 42 507,00 (a 13,6 % du prix)"
+      "pas de cassure : il faut une cloture 1d sous 42 507,00 (a 14,0 % du prix)"
     ],
-    "evalue_le": "2027-01-01T06:09:45+00:00"
+    "evalue_le": "2027-01-01T06:34:19+00:00"
   },
   "ETH": {
     "symbole": "ETH",
-    "prix": 1595.09,
+    "prix": 1603.62,
     "sens": "short",
     "verdict": "pas de setup",
     "conditions": {
@@ -33,13 +33,13 @@
     "plan": null,
     "reel": true,
     "notes": [
-      "pas de cassure : il faut une cloture 1d sous 1 304,55 (a 18,2 % du prix)"
+      "pas de cassure : il faut une cloture 1d sous 1 304,55 (a 18,6 % du prix)"
     ],
-    "evalue_le": "2027-01-01T06:09:45+00:00"
+    "evalue_le": "2027-01-01T06:34:19+00:00"
   },
   "SOL": {
     "symbole": "SOL",
-    "prix": 59.94,
+    "prix": 60.1,
     "sens": "short",
     "verdict": "pas de setup",
     "conditions": {
@@ -52,10 +52,10 @@
     "plan": null,
     "reel": false,
     "notes": [
-      "pas de cassure : il faut une cloture 1d sous 52,97 (a 11,6 % du prix)",
+      "pas de cassure : il faut une cloture 1d sous 52,97 (a 11,9 % du prix)",
       "hors de tes marches reels : information seulement"
     ],
-    "evalue_le": "2027-01-01T06:09:45+00:00"
+    "evalue_le": "2027-01-01T06:34:19+00:00"
   },
   "XAUUSD": {
     "symbole": "XAUUSD",
@@ -80,7 +80,7 @@
     "notes": [
       "pas de cassure : il faut une cloture 1d sous 3 513,59 (a 1,8 % du prix)"
     ],
-    "evalue_le": "2027-01-01T06:09:45+00:00"
+    "evalue_le": "2027-01-01T06:34:19+00:00"
   },
   "XAGUSD": {
     "symbole": "XAGUSD",
@@ -100,7 +100,7 @@
       "pas de cassure : il faut une cloture 1d sous 40,27 (a 4,8 % du prix)",
       "hors de tes marches reels : information seulement"
     ],
-    "evalue_le": "2027-01-01T06:09:45+00:00"
+    "evalue_le": "2027-01-01T06:34:19+00:00"
   },
   "NAS100": {
     "symbole": "NAS100",
@@ -119,7 +119,7 @@
     "notes": [
       "pas de cassure : il faut une cloture 1d sous 25 561,00 (a 6,2 % du prix)"
     ],
-    "evalue_le": "2027-01-01T06:09:45+00:00"
+    "evalue_le": "2027-01-01T06:34:20+00:00"
   },
   "SPX500": {
     "symbole": "SPX500",
@@ -138,11 +138,11 @@
     "notes": [
       "pas de cassure : il faut une cloture 1d sous 6 858,40 (a 5,5 % du prix)"
     ],
-    "evalue_le": "2027-01-01T06:09:45+00:00"
+    "evalue_le": "2027-01-01T06:34:20+00:00"
   },
   "EURUSD": {
     "symbole": "EURUSD",
-    "prix": 1.05416,
+    "prix": 1.054155,
     "sens": "short",
     "verdict": "setup valide",
     "conditions": {
@@ -154,9 +154,9 @@
     "niveau": 1.059525,
     "plan": {
       "type": "au prix",
-      "entree": 1.05416,
-      "stop": 1.0619765219,
-      "cible": 1.0307104343,
+      "entree": 1.054155,
+      "stop": 1.0619715218999999,
+      "cible": 1.0307054343,
       "ratio": 3.0
     },
     "reel": false,
@@ -165,7 +165,7 @@
       "hors de tes marches reels : information seulement",
       "hors de la fenetre d'entree (lundi-vendredi 9 h-16 h) : attends l'ouverture de Londres"
     ],
-    "evalue_le": "2027-01-01T06:09:45+00:00"
+    "evalue_le": "2027-01-01T06:34:20+00:00"
   },
   "USOIL": {
     "symbole": "USOIL",
@@ -185,6 +185,6 @@
       "pas de cassure : il faut une cloture 1d sous 75,19 (a 6,8 % du prix)",
       "hors de tes marches reels : information seulement"
     ],
-    "evalue_le": "2027-01-01T06:09:45+00:00"
+    "evalue_le": "2027-01-01T06:34:20+00:00"
   }
 }

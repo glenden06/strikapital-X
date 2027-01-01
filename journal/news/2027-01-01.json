@@ -1,0 +1,74 @@
+{
+ "date": "2027-01-01",
+ "news": [
+  {
+   "titre": "Wall Street finit l'année sur une 4e baisse de suite",
+   "resume": "Le S&P 500 perd 0,9 % jeudi et le Nasdaq environ 1 %. Sur toute l'année 2026, le S&P 500 gagne quand même environ 6 %.",
+   "impact": "Les deux indices sont passés sous leur prix moyen de 200 jours : la tendance de fond devient fragile.",
+   "source": "AP via Yahoo Finance",
+   "date": "2026-12-31",
+   "lien": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-220624000.html",
+   "image": "",
+   "categorie": "indices",
+   "marches": [
+    "NAS100",
+    "SPX500"
+   ]
+  },
+  {
+   "titre": "Le pétrole bondit avec la tension autour de l'Iran",
+   "resume": "Le pétrole américain gagne 5,9 % jeudi. Selon la presse, Donald Trump envisage de nouvelles frappes sur l'Iran.",
+   "impact": "Le pétrole peut sauter brusquement à la réouverture, et l'or et les indices peuvent réagir aussi.",
+   "source": "CNBC",
+   "date": "2026-12-31",
+   "lien": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
+   "image": "",
+   "categorie": "petrole",
+   "marches": [
+    "USOIL",
+    "XAUUSD"
+   ]
+  },
+  {
+   "titre": "L'or et l'argent rebondissent le dernier jour de 2026",
+   "resume": "L'or remonte d'environ 1,5 % et l'argent de plus de 4 %. Sur l'année, l'or perd quand même environ 17 %.",
+   "impact": "Le signal de vente sur l'or est annulé : il faut attendre une nouvelle cassure.",
+   "source": "Kitco",
+   "date": "2026-12-31",
+   "lien": "https://www.kitco.com/news/article/2026-12-31/precious-metals-rally-final-trading-day-2026-copper-tariffs-and",
+   "image": "",
+   "categorie": "or",
+   "marches": [
+    "XAUUSD",
+    "XAGUSD"
+   ]
+  },
+  {
+   "titre": "Le bitcoin repasse sous 50 000 $",
+   "resume": "La hausse au-dessus de 51 000 $ n'a pas tenu. La montée des taux d'intérêt américains pèse sur les cryptos.",
+   "impact": "Pas de signal : la tendance de fond reste à la baisse et le court terme hésite.",
+   "source": "Nasdaq.com",
+   "date": "2026-12-31",
+   "lien": "https://nasdaq.com/articles/crypto-market-today-dec-31-bitcoins-rally-fizzles-prices-slip-below-50000-can-crypto",
+   "image": "",
+   "categorie": "crypto",
+   "marches": [
+    "BTC",
+    "ETH"
+   ]
+  },
+  {
+   "titre": "Le dollar finit sa meilleure année depuis 2015",
+   "resume": "L'euro touche son plus bas depuis mars 2025. Les marchés attendent d'autres hausses de taux aux États-Unis.",
+   "impact": "L'euro-dollar garde un signal de vente, mais rien à faire un jour férié.",
+   "source": "Global View",
+   "date": "2026-12-31",
+   "lien": "https://global-view.com/market-desk/evening-wrap-last-close-of-2026/",
+   "image": "",
+   "categorie": "forex",
+   "marches": [
+    "EURUSD"
+   ]
+  }
+ ]
+}
