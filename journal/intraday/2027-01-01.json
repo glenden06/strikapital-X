@@ -794,6 +794,178 @@
         "15m": 9
       },
       "evalue_le": "2027-01-01T08:54:06+00:00"
+    },
+    {
+      "symbole": "DOGE",
+      "prix": 0.04654,
+      "date": "2027-01-01",
+      "heure": "10:51",
+      "jour": "vendredi",
+      "version_strategie": "2026-12-26",
+      "sens": "short",
+      "tendance_1d": "baisse",
+      "verdict": "a surveiller",
+      "conditions": {
+        "pas_contre_1d": true,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": true,
+        "repli_15m": false,
+        "elan_15m": false,
+        "elan_1h": false,
+        "force_1h": false,
+        "rsi_sain": false
+      },
+      "obligatoires_ok": true,
+      "bonus": 0,
+      "score": {
+        "total": 70,
+        "detail": {
+          "tendance": 20,
+          "structure": 10,
+          "momentum": 0,
+          "volume": 10,
+          "liquidite": 10,
+          "multi_timeframe": 10,
+          "rendement_risque": 10
+        },
+        "note_volume": "volume 15 min a 116 % de la moyenne",
+        "lecture": "a surveiller"
+      },
+      "volatilite_anormale": false,
+      "conditions_manquantes": [],
+      "plan": {
+        "type": "au prix",
+        "entree": 0.04654,
+        "stop": 0.04673,
+        "cible": 0.04596,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.41,
+        "distance_stop_atr_1h": 0.52,
+        "stop_loss": "stop loss au-dessus du sommet 15 min de 0.04656 (elargi au minimum : bruit du marche et frais)",
+        "plus_1r": 0.04635,
+        "plus_2r": 0.04616,
+        "take_profits": [
+          {
+            "nom": "TP1",
+            "prix": 0.04625,
+            "r": 1.5,
+            "part_pct": 40
+          },
+          {
+            "nom": "TP2",
+            "prix": 0.04596,
+            "r": 3.0,
+            "part_pct": 30
+          },
+          {
+            "nom": "TP3",
+            "prix": 0.04568,
+            "r": 4.5,
+            "part_pct": 30
+          }
+        ]
+      },
+      "session": "session ouverte (Europe 09:15-12:00)",
+      "session_nom": "Europe",
+      "fictif_seulement": true,
+      "filtres": [],
+      "atr_1h_pct": 0.8,
+      "age_bougies_min": {
+        "1d": 592,
+        "4h": 112,
+        "1h": 52,
+        "15m": 7
+      },
+      "evalue_le": "2027-01-01T09:51:52+00:00"
+    },
+    {
+      "symbole": "LTC",
+      "prix": 39.9,
+      "date": "2027-01-01",
+      "heure": "10:52",
+      "jour": "vendredi",
+      "version_strategie": "2026-12-26",
+      "sens": "short",
+      "tendance_1d": "baisse",
+      "verdict": "setup valide",
+      "conditions": {
+        "pas_contre_1d": true,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": true,
+        "repli_15m": false,
+        "elan_15m": false,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": true,
+      "bonus": 3,
+      "score": {
+        "total": 85,
+        "detail": {
+          "tendance": 20,
+          "structure": 10,
+          "momentum": 10,
+          "volume": 10,
+          "liquidite": 10,
+          "multi_timeframe": 15,
+          "rendement_risque": 10
+        },
+        "note_volume": "volume 15 min a 130 % de la moyenne",
+        "lecture": "interessante"
+      },
+      "volatilite_anormale": false,
+      "conditions_manquantes": [],
+      "plan": {
+        "type": "au prix",
+        "entree": 39.9,
+        "stop": 40.064,
+        "cible": 39.407,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.41,
+        "distance_stop_atr_1h": 0.49,
+        "stop_loss": "stop loss au-dessus du sommet 15 min de 39.91 (elargi au minimum : bruit du marche et frais)",
+        "plus_1r": 39.736,
+        "plus_2r": 39.571,
+        "take_profits": [
+          {
+            "nom": "TP1",
+            "prix": 39.653,
+            "r": 1.5,
+            "part_pct": 40
+          },
+          {
+            "nom": "TP2",
+            "prix": 39.407,
+            "r": 3.0,
+            "part_pct": 30
+          },
+          {
+            "nom": "TP3",
+            "prix": 39.16,
+            "r": 4.5,
+            "part_pct": 30
+          }
+        ]
+      },
+      "session": "session ouverte (Europe 09:15-12:00)",
+      "session_nom": "Europe",
+      "fictif_seulement": true,
+      "filtres": [],
+      "atr_1h_pct": 0.84,
+      "age_bougies_min": {
+        "1d": 592,
+        "4h": 112,
+        "1h": 52,
+        "15m": 7
+      },
+      "evalue_le": "2027-01-01T09:52:12+00:00"
     }
   ],
   "tris": [
@@ -902,6 +1074,106 @@
         {
           "symbole": "UK100",
           "raison": "donnees perimees (bougie 1h fermee il y a 1192 min)"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "heure": "10:51",
+      "a_analyser": [
+        {
+          "symbole": "DOGE",
+          "force": 1.78,
+          "position_ouverte": false,
+          "marche_reel": false
+        },
+        {
+          "symbole": "LTC",
+          "force": 1.42,
+          "position_ouverte": false,
+          "marche_reel": false
+        }
+      ],
+      "ecartes": [
+        {
+          "symbole": "BTC",
+          "raison": "contre la tendance de fond (baisse en 1d)"
+        },
+        {
+          "symbole": "ETH",
+          "raison": "contre la tendance de fond (baisse en 1d)"
+        },
+        {
+          "symbole": "SOL",
+          "raison": "contre la tendance de fond (baisse en 1d)"
+        },
+        {
+          "symbole": "BNB",
+          "raison": "contre la tendance de fond (baisse en 1d)"
+        },
+        {
+          "symbole": "ADA",
+          "raison": "pas de tendance 4h claire"
+        },
+        {
+          "symbole": "AVAX",
+          "raison": "1h pas d'accord avec le 4h"
+        },
+        {
+          "symbole": "LINK",
+          "raison": "1h pas d'accord avec le 4h"
+        },
+        {
+          "symbole": "SUI",
+          "raison": "1h pas d'accord avec le 4h"
+        },
+        {
+          "symbole": "DOT",
+          "raison": "1h pas d'accord avec le 4h"
+        },
+        {
+          "symbole": "XAUUSD",
+          "raison": "donnees perimees (bougie 1h fermee il y a 712 min)"
+        },
+        {
+          "symbole": "EURUSD",
+          "raison": "bouge trop peu : 0.05 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "GBPUSD",
+          "raison": "bouge trop peu : 0.06 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "USDJPY",
+          "raison": "bouge trop peu : 0.03 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "AUDUSD",
+          "raison": "bouge trop peu : 0.06 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "USDCAD",
+          "raison": "bouge trop peu : 0.05 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "USDCHF",
+          "raison": "bouge trop peu : 0.06 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "EURGBP",
+          "raison": "bouge trop peu : 0.03 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "GBPJPY",
+          "raison": "bouge trop peu : 0.05 % par heure, il faut 0.4 % pour couvrir les frais"
+        },
+        {
+          "symbole": "FRA40",
+          "raison": "donnees perimees (bougie 1h fermee il y a 1312 min)"
+        },
+        {
+          "symbole": "UK100",
+          "raison": "donnees perimees (bougie 1h fermee il y a 1252 min)"
         }
       ]
     }
