@@ -1,0 +1,64 @@
+{
+ "date": "2027-01-02",
+ "news": [
+  {
+   "titre": "Les États-Unis et Israël frappent de nouveau l'Iran",
+   "resume": "Donald Trump annonce des frappes menées avec Israël. L'opération pourrait durer et l'Iran promet de répondre.",
+   "impact": "Le pétrole, l'or et les indices peuvent faire un saut de prix à leur réouverture.",
+   "source": "CNN",
+   "date": "2027-01-01",
+   "lien": "https://www.cnn.com/2027/01/01/world/live-news/us-iran-strikes",
+   "image": "",
+   "categorie": "geopolitique",
+   "marches": [
+    "USOIL",
+    "XAUUSD",
+    "SPX500"
+   ]
+  },
+  {
+   "titre": "Le bitcoin commence 2027 par une chute d'environ 4 %",
+   "resume": "Le bitcoin recule vers 47 300 $ le 1er janvier, pendant que Wall Street est fermée. C'est son deuxième jour de baisse.",
+   "impact": "La tendance baisse à court terme et sur le fond, mais il n'y a pas de signal de vente.",
+   "source": "The Rio Times",
+   "date": "2027-01-01",
+   "lien": "https://www.riotimesonline.com/crypto-markets-bitcoin-majors-friday-january-1-2027/",
+   "image": "",
+   "categorie": "crypto",
+   "marches": [
+    "BTC",
+    "ETH"
+   ]
+  },
+  {
+   "titre": "Pétrole : la réaction aux frappes reste à venir",
+   "resume": "Le marché du pétrole était fermé au moment des frappes. Des analystes craignent une forte hausse à la réouverture.",
+   "impact": "Un pétrole plus cher peut faire monter l'inflation et peser sur les actions.",
+   "source": "Yahoo Finance",
+   "date": "2027-01-01",
+   "lien": "https://finance.yahoo.com/energy/articles/trump-escalates-iran-attacks-sending-005706116.html",
+   "image": "",
+   "categorie": "petrole",
+   "marches": [
+    "USOIL",
+    "NAS100"
+   ]
+  },
+  {
+   "titre": "L'emploi américain au centre de la semaine",
+   "resume": "Plusieurs chiffres sur l'activité et l'emploi arrivent à partir de mardi. Le plus important est celui de l'emploi, vendredi 8 janvier à 14 h 30.",
+   "impact": "Ces chiffres comptent pour la prochaine décision de la banque centrale américaine, fin janvier.",
+   "source": "FX Leaders",
+   "date": "2027-01-01",
+   "lien": "https://www.fxleaders.com/news/2027/01/01/week-ahead-us-jobs-report-nfp-ism-eurozone-inflation/",
+   "image": "",
+   "categorie": "banques centrales",
+   "marches": [
+    "NAS100",
+    "SPX500",
+    "XAUUSD",
+    "EURUSD"
+   ]
+  }
+ ]
+}
