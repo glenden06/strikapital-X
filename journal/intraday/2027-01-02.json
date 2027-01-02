@@ -69,6 +69,590 @@
         "4h sans sens clair (prix et EMA 20 de part et d'autre de l'EMA 50) : on ne trade pas ce marche aujourd'hui"
       ],
       "evalue_le": "2027-01-02T07:41:10+00:00"
+    },
+    {
+      "symbole": "DOGE",
+      "prix": 0.04364,
+      "date": "2027-01-02",
+      "heure": "09:51",
+      "jour": "samedi",
+      "version_strategie": "2026-12-26",
+      "sens": "short",
+      "tendance_1d": "baisse",
+      "verdict": "setup valide",
+      "conditions": {
+        "pas_contre_1d": true,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": true,
+        "repli_15m": true,
+        "elan_15m": false,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": true,
+      "bonus": 4,
+      "score": {
+        "total": 85,
+        "detail": {
+          "tendance": 20,
+          "structure": 20,
+          "momentum": 10,
+          "volume": 0,
+          "liquidite": 10,
+          "multi_timeframe": 15,
+          "rendement_risque": 10
+        },
+        "note_volume": "volume 15 min a 43 % de la moyenne",
+        "lecture": "interessante"
+      },
+      "volatilite_anormale": false,
+      "conditions_manquantes": [],
+      "plan": {
+        "type": "au prix",
+        "entree": 0.04364,
+        "stop": 0.04396,
+        "cible": 0.04269,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.73,
+        "distance_stop_atr_1h": 0.68,
+        "stop_loss": "stop loss au-dessus du sommet 15 min de 0.04391",
+        "plus_1r": 0.04332,
+        "plus_2r": 0.04301,
+        "take_profits": [
+          {
+            "nom": "TP1",
+            "prix": 0.04316,
+            "r": 1.5,
+            "part_pct": 40
+          },
+          {
+            "nom": "TP2",
+            "prix": 0.04269,
+            "r": 3.0,
+            "part_pct": 30
+          },
+          {
+            "nom": "TP3",
+            "prix": 0.04221,
+            "r": 4.5,
+            "part_pct": 30
+          }
+        ]
+      },
+      "session": "session ouverte (Europe 09:15-12:00)",
+      "session_nom": "Europe",
+      "fictif_seulement": true,
+      "filtres": [],
+      "atr_1h_pct": 1.07,
+      "age_bougies_min": {
+        "1d": 532,
+        "4h": 52,
+        "1h": 52,
+        "15m": 7
+      },
+      "evalue_le": "2027-01-02T08:51:31+00:00"
+    },
+    {
+      "symbole": "AVAX",
+      "prix": 5.299,
+      "date": "2027-01-02",
+      "heure": "09:51",
+      "jour": "samedi",
+      "version_strategie": "2026-12-26",
+      "sens": "short",
+      "tendance_1d": "baisse",
+      "verdict": "a surveiller",
+      "conditions": {
+        "pas_contre_1d": true,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": true,
+        "repli_15m": false,
+        "elan_15m": false,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": true
+      },
+      "obligatoires_ok": true,
+      "bonus": 3,
+      "score": {
+        "total": 75,
+        "detail": {
+          "tendance": 20,
+          "structure": 10,
+          "momentum": 10,
+          "volume": 0,
+          "liquidite": 10,
+          "multi_timeframe": 15,
+          "rendement_risque": 10
+        },
+        "note_volume": "volume 15 min a 18 % de la moyenne",
+        "lecture": "a surveiller"
+      },
+      "volatilite_anormale": false,
+      "conditions_manquantes": [],
+      "plan": {
+        "type": "ordre limite sur l'EMA 20 15 min",
+        "entree": 5.32947,
+        "stop": 5.36667,
+        "cible": 5.21785,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.7,
+        "distance_stop_atr_1h": 0.66,
+        "stop_loss": "stop loss au-dessus du sommet 15 min de 5.361",
+        "plus_1r": 5.29226,
+        "plus_2r": 5.25506,
+        "take_profits": [
+          {
+            "nom": "TP1",
+            "prix": 5.27366,
+            "r": 1.5,
+            "part_pct": 40
+          },
+          {
+            "nom": "TP2",
+            "prix": 5.21785,
+            "r": 3.0,
+            "part_pct": 30
+          },
+          {
+            "nom": "TP3",
+            "prix": 5.16204,
+            "r": 4.5,
+            "part_pct": 30
+          }
+        ]
+      },
+      "session": "session ouverte (Europe 09:15-12:00)",
+      "session_nom": "Europe",
+      "fictif_seulement": true,
+      "filtres": [],
+      "atr_1h_pct": 1.07,
+      "age_bougies_min": {
+        "1d": 532,
+        "4h": 52,
+        "1h": 52,
+        "15m": 7
+      },
+      "evalue_le": "2027-01-02T08:51:56+00:00"
+    },
+    {
+      "symbole": "LINK",
+      "prix": 7.056,
+      "date": "2027-01-02",
+      "heure": "09:52",
+      "jour": "samedi",
+      "version_strategie": "2026-12-26",
+      "sens": "short",
+      "tendance_1d": "baisse",
+      "verdict": "a surveiller",
+      "conditions": {
+        "pas_contre_1d": true,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": true,
+        "repli_15m": false,
+        "elan_15m": false,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": false
+      },
+      "obligatoires_ok": true,
+      "bonus": 2,
+      "score": {
+        "total": 70,
+        "detail": {
+          "tendance": 20,
+          "structure": 10,
+          "momentum": 5,
+          "volume": 0,
+          "liquidite": 10,
+          "multi_timeframe": 15,
+          "rendement_risque": 10
+        },
+        "note_volume": "volume 15 min a 64 % de la moyenne",
+        "lecture": "a surveiller"
+      },
+      "volatilite_anormale": false,
+      "conditions_manquantes": [],
+      "plan": {
+        "type": "ordre limite sur l'EMA 20 15 min",
+        "entree": 7.09935,
+        "stop": 7.13605,
+        "cible": 6.98924,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.52,
+        "distance_stop_atr_1h": 0.46,
+        "stop_loss": "stop loss au-dessus du sommet 15 min de 7.128",
+        "plus_1r": 7.06264,
+        "plus_2r": 7.02594,
+        "take_profits": [
+          {
+            "nom": "TP1",
+            "prix": 7.04429,
+            "r": 1.5,
+            "part_pct": 40
+          },
+          {
+            "nom": "TP2",
+            "prix": 6.98924,
+            "r": 3.0,
+            "part_pct": 30
+          },
+          {
+            "nom": "TP3",
+            "prix": 6.93419,
+            "r": 4.5,
+            "part_pct": 30
+          }
+        ]
+      },
+      "session": "session ouverte (Europe 09:15-12:00)",
+      "session_nom": "Europe",
+      "fictif_seulement": true,
+      "filtres": [],
+      "atr_1h_pct": 1.14,
+      "age_bougies_min": {
+        "1d": 532,
+        "4h": 52,
+        "1h": 52,
+        "15m": 7
+      },
+      "evalue_le": "2027-01-02T08:52:20+00:00"
+    },
+    {
+      "symbole": "LTC",
+      "prix": 38.12,
+      "date": "2027-01-02",
+      "heure": "09:52",
+      "jour": "samedi",
+      "version_strategie": "2026-12-26",
+      "sens": "short",
+      "tendance_1d": "baisse",
+      "verdict": "a surveiller",
+      "conditions": {
+        "pas_contre_1d": true,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": true,
+        "repli_15m": false,
+        "elan_15m": false,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": false
+      },
+      "obligatoires_ok": true,
+      "bonus": 2,
+      "score": {
+        "total": 75,
+        "detail": {
+          "tendance": 20,
+          "structure": 10,
+          "momentum": 5,
+          "volume": 5,
+          "liquidite": 10,
+          "multi_timeframe": 15,
+          "rendement_risque": 10
+        },
+        "note_volume": "volume 15 min a 94 % de la moyenne",
+        "lecture": "a surveiller"
+      },
+      "volatilite_anormale": false,
+      "conditions_manquantes": [],
+      "plan": {
+        "type": "ordre limite sur l'EMA 20 15 min",
+        "entree": 38.36,
+        "stop": 38.574,
+        "cible": 37.719,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.56,
+        "distance_stop_atr_1h": 0.49,
+        "stop_loss": "stop loss au-dessus du sommet 15 min de 38.53",
+        "plus_1r": 38.147,
+        "plus_2r": 37.933,
+        "take_profits": [
+          {
+            "nom": "TP1",
+            "prix": 38.04,
+            "r": 1.5,
+            "part_pct": 40
+          },
+          {
+            "nom": "TP2",
+            "prix": 37.719,
+            "r": 3.0,
+            "part_pct": 30
+          },
+          {
+            "nom": "TP3",
+            "prix": 37.399,
+            "r": 4.5,
+            "part_pct": 30
+          }
+        ]
+      },
+      "session": "session ouverte (Europe 09:15-12:00)",
+      "session_nom": "Europe",
+      "fictif_seulement": true,
+      "filtres": [],
+      "atr_1h_pct": 1.15,
+      "age_bougies_min": {
+        "1d": 533,
+        "4h": 53,
+        "1h": 53,
+        "15m": 8
+      },
+      "evalue_le": "2027-01-02T08:52:42+00:00"
+    },
+    {
+      "symbole": "SUI",
+      "prix": 0.5184,
+      "date": "2027-01-02",
+      "heure": "09:53",
+      "jour": "samedi",
+      "version_strategie": "2026-12-26",
+      "sens": "short",
+      "tendance_1d": "baisse",
+      "verdict": "pas de setup",
+      "conditions": {
+        "pas_contre_1d": true,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": false,
+        "volatilite": true,
+        "stop_structure": true,
+        "repli_15m": false,
+        "elan_15m": false,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": false
+      },
+      "obligatoires_ok": false,
+      "bonus": 2,
+      "score": {
+        "total": 70,
+        "detail": {
+          "tendance": 20,
+          "structure": 10,
+          "momentum": 5,
+          "volume": 0,
+          "liquidite": 10,
+          "multi_timeframe": 15,
+          "rendement_risque": 10
+        },
+        "note_volume": "volume 15 min a 39 % de la moyenne",
+        "lecture": "a surveiller"
+      },
+      "volatilite_anormale": false,
+      "conditions_manquantes": [
+        "Pas de course après le prix en 15 min : stochastique sous 80 et RSI sous 70 pour un achat (au-dessus de 20 et de 30 pour une vente)."
+      ],
+      "plan": {
+        "type": "ordre limite sur l'EMA 20 15 min",
+        "entree": 0.52198,
+        "stop": 0.52518,
+        "cible": 0.51237,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.61,
+        "distance_stop_atr_1h": 0.47,
+        "stop_loss": "stop loss au-dessus du sommet 15 min de 0.5245",
+        "plus_1r": 0.51877,
+        "plus_2r": 0.51557,
+        "take_profits": [
+          {
+            "nom": "TP1",
+            "prix": 0.51717,
+            "r": 1.5,
+            "part_pct": 40
+          },
+          {
+            "nom": "TP2",
+            "prix": 0.51237,
+            "r": 3.0,
+            "part_pct": 30
+          },
+          {
+            "nom": "TP3",
+            "prix": 0.50756,
+            "r": 4.5,
+            "part_pct": 30
+          }
+        ]
+      },
+      "session": "session ouverte (Europe 09:15-12:00)",
+      "session_nom": "Europe",
+      "fictif_seulement": true,
+      "filtres": [],
+      "atr_1h_pct": 1.32,
+      "age_bougies_min": {
+        "1d": 533,
+        "4h": 53,
+        "1h": 53,
+        "15m": 8
+      },
+      "evalue_le": "2027-01-02T08:53:04+00:00"
+    },
+    {
+      "symbole": "DOT",
+      "prix": 0.496,
+      "date": "2027-01-02",
+      "heure": "09:53",
+      "jour": "samedi",
+      "version_strategie": "2026-12-26",
+      "sens": "short",
+      "tendance_1d": "baisse",
+      "verdict": "setup valide",
+      "conditions": {
+        "pas_contre_1d": true,
+        "sens_4h": true,
+        "aligne_1h": true,
+        "pas_etire": true,
+        "volatilite": true,
+        "stop_structure": true,
+        "repli_15m": true,
+        "elan_15m": false,
+        "elan_1h": true,
+        "force_1h": true,
+        "rsi_sain": false
+      },
+      "obligatoires_ok": true,
+      "bonus": 3,
+      "score": {
+        "total": 80,
+        "detail": {
+          "tendance": 20,
+          "structure": 20,
+          "momentum": 5,
+          "volume": 0,
+          "liquidite": 10,
+          "multi_timeframe": 15,
+          "rendement_risque": 10
+        },
+        "note_volume": "volume 15 min a 36 % de la moyenne",
+        "lecture": "interessante"
+      },
+      "volatilite_anormale": false,
+      "conditions_manquantes": [],
+      "plan": {
+        "type": "au prix",
+        "entree": 0.496,
+        "stop": 0.49968,
+        "cible": 0.48497,
+        "ratio": 3.0,
+        "distance_stop_pct": 0.74,
+        "distance_stop_atr_1h": 0.54,
+        "stop_loss": "stop loss au-dessus du sommet 15 min de 0.499",
+        "plus_1r": 0.49232,
+        "plus_2r": 0.48865,
+        "take_profits": [
+          {
+            "nom": "TP1",
+            "prix": 0.49048,
+            "r": 1.5,
+            "part_pct": 40
+          },
+          {
+            "nom": "TP2",
+            "prix": 0.48497,
+            "r": 3.0,
+            "part_pct": 30
+          },
+          {
+            "nom": "TP3",
+            "prix": 0.47945,
+            "r": 4.5,
+            "part_pct": 30
+          }
+        ]
+      },
+      "session": "session ouverte (Europe 09:15-12:00)",
+      "session_nom": "Europe",
+      "fictif_seulement": true,
+      "filtres": [],
+      "atr_1h_pct": 1.37,
+      "age_bougies_min": {
+        "1d": 533,
+        "4h": 53,
+        "1h": 53,
+        "15m": 8
+      },
+      "evalue_le": "2027-01-02T08:53:24+00:00"
+    }
+  ],
+  "tris": [
+    {
+      "date": "2027-01-02",
+      "heure": "09:51",
+      "a_analyser": [
+        {
+          "symbole": "DOGE",
+          "force": 2.21,
+          "position_ouverte": false,
+          "marche_reel": false
+        },
+        {
+          "symbole": "AVAX",
+          "force": 1.58,
+          "position_ouverte": false,
+          "marche_reel": false
+        },
+        {
+          "symbole": "LINK",
+          "force": 1.44,
+          "position_ouverte": false,
+          "marche_reel": false
+        },
+        {
+          "symbole": "LTC",
+          "force": 1.44,
+          "position_ouverte": false,
+          "marche_reel": false
+        },
+        {
+          "symbole": "SUI",
+          "force": 1.2,
+          "position_ouverte": false,
+          "marche_reel": false
+        },
+        {
+          "symbole": "DOT",
+          "force": 1.19,
+          "position_ouverte": false,
+          "marche_reel": false
+        }
+      ],
+      "ecartes": [
+        {
+          "symbole": "BTC",
+          "raison": "pas de tendance 4h claire"
+        },
+        {
+          "symbole": "ETH",
+          "raison": "pas de tendance 4h claire"
+        },
+        {
+          "symbole": "ADA",
+          "raison": "tendance moins nette que les 6 marches analyses"
+        },
+        {
+          "symbole": "SOL",
+          "raison": "tendance moins nette que les 6 marches analyses"
+        },
+        {
+          "symbole": "BNB",
+          "raison": "tendance moins nette que les 6 marches analyses"
+        }
+      ]
     }
   ]
 }
