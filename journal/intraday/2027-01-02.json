@@ -1,0 +1,74 @@
+{
+  "date": "2027-01-02",
+  "scans": [
+    {
+      "symbole": "BTC",
+      "prix": 46834.4,
+      "date": "2027-01-02",
+      "heure": "08:41",
+      "jour": "samedi",
+      "version_strategie": "2026-12-26",
+      "verdict": "pas de tendance",
+      "sens": null,
+      "age_bougies_min": {
+        "1d": 461,
+        "4h": 221,
+        "1h": 41,
+        "15m": 11
+      },
+      "tendance_1d": "baisse",
+      "session": "hors session, prochaine : Europe a 09:15",
+      "filtres": [],
+      "notes": [
+        "4h sans sens clair (prix et EMA 20 de part et d'autre de l'EMA 50) : on ne trade pas ce marche aujourd'hui"
+      ],
+      "evalue_le": "2027-01-02T07:41:10+00:00"
+    },
+    {
+      "symbole": "ETH",
+      "prix": 1523.04,
+      "date": "2027-01-02",
+      "heure": "08:41",
+      "jour": "samedi",
+      "version_strategie": "2026-12-26",
+      "verdict": "pas de tendance",
+      "sens": null,
+      "age_bougies_min": {
+        "1d": 461,
+        "4h": 221,
+        "1h": 41,
+        "15m": 11
+      },
+      "tendance_1d": "baisse",
+      "session": "hors session, prochaine : Europe a 09:15",
+      "filtres": [],
+      "notes": [
+        "4h sans sens clair (prix et EMA 20 de part et d'autre de l'EMA 50) : on ne trade pas ce marche aujourd'hui"
+      ],
+      "evalue_le": "2027-01-02T07:41:10+00:00"
+    },
+    {
+      "symbole": "SOL",
+      "prix": 57.35,
+      "date": "2027-01-02",
+      "heure": "08:41",
+      "jour": "samedi",
+      "version_strategie": "2026-12-26",
+      "verdict": "pas de tendance",
+      "sens": null,
+      "age_bougies_min": {
+        "1d": 461,
+        "4h": 221,
+        "1h": 41,
+        "15m": 11
+      },
+      "tendance_1d": "baisse",
+      "session": "hors session, prochaine : Europe a 09:15",
+      "filtres": [],
+      "notes": [
+        "4h sans sens clair (prix et EMA 20 de part et d'autre de l'EMA 50) : on ne trade pas ce marche aujourd'hui"
+      ],
+      "evalue_le": "2027-01-02T07:41:10+00:00"
+    }
+  ]
+}
